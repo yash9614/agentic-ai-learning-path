@@ -20,7 +20,7 @@ The loop is only as good as the retrieval underneath it. Combine with:
 - Hybrid search (dense + BM25) + Reciprocal Rank Fusion
 - Cross-encoder reranking / MMR
 - Metadata filters
-- Query transformation (rewrite, expansion, decomposition, HyDE)
+- Query transformation (rewrite, expansion, decomposition, step-back, HyDE, multi-query + RRF)
 - Parent-child / contextual / semantic chunking
 - Citations in the final answer
 - Incremental index updates (detect change → index new → delete old)
@@ -28,7 +28,9 @@ The loop is only as good as the retrieval underneath it. Combine with:
 
 **Step-by-step pipeline:** [reference/PRODUCTION-RAG-PIPELINE.md](../reference/PRODUCTION-RAG-PIPELINE.md)
 
-**Bootcamp dump mapping:** [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](../reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — notebooks and PDFs for Agentic/Corrective/Adaptive RAG, HyDE, dense+sparse, reranking, evaluation, data ingestion, graphdb, and end-to-end Streamlit project.
+**Bootcamp dump mapping:** [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](../reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md)
+
+**d-hackmt resources:** [reference/D-HACKMT-RESOURCES.md](../reference/D-HACKMT-RESOURCES.md) — 9 query transformation techniques, progressive langgraph-life path, and enterprise agentic RAG (guardrails + FlashRank + RAGAS).
 
 **Production guide:** [PRODUCTION-RAG-GUIDE.md](https://github.com/yash9614/generative-ai-learning-path/blob/main/03-RAG-Systems/PRODUCTION-RAG-GUIDE.md)
 
@@ -40,6 +42,8 @@ The loop is only as good as the retrieval underneath it. Combine with:
 
 - RAGAS: [divesh-sse/RAGAS](https://github.com/divesh-sse/RAGAS)
 - Query transformations: [d-hackmt/query-transformations](https://github.com/d-hackmt/query-transformations)
+- Progressive LangGraph: [d-hackmt/langgraph-life](https://github.com/d-hackmt/langgraph-life)
+- Enterprise agentic RAG: [d-hackmt/8hr-MARATHON](https://github.com/d-hackmt/8hr-MARATHON)
 - Production toolkit: [laxmimerit/RAGWire](https://github.com/laxmimerit/RAGWire)
 - Local agentic RAG: [laxmimerit/Agentic-RAG-with-LangGraph-and-Ollama](https://github.com/laxmimerit/Agentic-RAG-with-LangGraph-and-Ollama)
 - CRAG / Self-RAG: [entbappy/Complete-Agentic-AI-Course](https://github.com/entbappy/Complete-Agentic-AI-Course)
@@ -85,10 +89,13 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 12. If an answer is wrong, how do you tell whether the failure is retrieval or generation? (Hit@K vs Faithfulness)
 13. What is HyDE and when is it useful?
 14. What does MMR do and how does it differ from simple reranking?
+15. What is step-back prompting and multi-query + RRF?
+16. Why put guardrails before retrieval in a production agentic RAG system?
 
 ## Must-Do
 
 1. Implement a grade → rewrite → retrieve loop. Compare to simple RAG.
 2. Upgrade with hybrid search + reranking (or MMR) and measure with Hit@K + Faithfulness.
-3. Optionally add HyDE or query expansion, citations, and incremental index updates.
+3. Optionally add HyDE, step-back, or multi-query + RRF, citations, and incremental index updates.
 4. Reference the endtoendproject Streamlit app for packaging.
+5. Study the 8hr-MARATHON two-stage retrieval + guardrails pattern.
