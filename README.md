@@ -65,6 +65,7 @@ Never hardcode API keys. Use `.env`.
 
 ## Extra References (optional)
 
+- [reference/PRODUCTION-RAG-PIPELINE.md](reference/PRODUCTION-RAG-PIPELINE.md) — Step-by-step production RAG (hybrid RRF, rerank, citations, index updates, evaluation split)
 - [reference/RAGAS-METRICS.md](reference/RAGAS-METRICS.md) — Evaluation metrics
 - [reference/TELUSKO-SESSION-MAP.md](reference/TELUSKO-SESSION-MAP.md) — Course session mapping
 - [reference/5-STAR-MUST-DOS.md](reference/5-STAR-MUST-DOS.md) — Highest-ROI external projects
