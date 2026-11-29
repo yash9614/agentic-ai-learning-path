@@ -2,79 +2,72 @@
 
 Source dump: [yash9614/bode_casics_aigen](https://github.com/yash9614/bode_casics_aigen)
 
-Cleaned versions of many of these already live in [genai-learning-lab](https://github.com/yash9614/genai-learning-lab). This file highlights the highest-value agentic and GenAI pieces and points to the original code.
+Cleaned versions of many of these already live in [genai-learning-lab](https://github.com/yash9614/genai-learning-lab). This file highlights the highest-value agentic and GenAI pieces, tech stacks, and must-do projects.
 
-## Highest-Priority for Agentic Path
+## Must-Do Projects (Highlighted)
 
-### 1. LangGraph Crash Course
-**Folder:** `langgraph-crash-course-main/`
+| Priority | Project | Tech Stack | Why Must-Do |
+|----------|---------|------------|-------------|
+| **1** | E-commerce Chatbot (Project 2) | Streamlit + Llama 3.3 via Groq + semantic router (FAQ vs SQL) + real-time DB | Classic production pattern: intent routing + structured queries |
+| **2** | HR Assist / Leave Management (Project 3 + Leave App) | MCP server + Claude Desktop client + uv + email tools | Direct MCP experience with real tools |
+| **3** | CrewAI Marketing / Email Crew | CrewAI + tools + YAML config + memory | Multi-agent collaboration pattern |
+| **4** | LangGraph Crash Course sequence | LangGraph (graphs, tools, memory, HITL) + LangSmith | Core agent fundamentals |
+| **5** | Travel Assistant Assignment | Agent + tools (assignment structure) | Practical tool-using assistant |
 
-| Notebook / File | Topic |
-|-----------------|-------|
-| `1_simple_graph.ipynb` | Basic StateGraph |
-| `2_graph_with_condition.ipynb` | Conditional edges |
-| `3_chatbot.ipynb` | Chatbot |
-| `4_tool_call.ipynb` | Tool calling |
-| `5_tool_call_agent.ipynb` | Tool-calling agent |
-| `6_memory.ipynb` | Memory |
-| `7_langsmith_tracing.ipynb` | LangSmith tracing |
-| `8_HITL.py` | Human-in-the-loop |
+## Project Deep Dive
 
-Maps to stages 02, 03, and 05.
+### E-commerce Chatbot (GenAI_Project2_resources)
+- **Goal:** Intelligent chatbot that routes between FAQ (RAG-style) and SQL product queries.
+- **Intents:** `faq` (platform questions) and `sql` (e.g. "Nike shoes under Rs. 3000").
+- **Tech:** Streamlit UI, Llama 3.3 via Groq, semantic routing, real-time database access.
+- **Run:** `streamlit run app/main.py` (after setting GROQ keys in `.env`).
+- **Value:** Router + structured data access is a high-frequency interview pattern.
 
-### 2. CrewAI Crash Course
-**Folder:** `Gen_AI_CrewAI_Crash_Course/`
+### HR Assist MCP Server (GenAI_Project3_Resources + GenAI_Leave_Management_APP)
+- **Goal:** Agentic system that automates HR workflows (onboarding / leave) via MCP tools.
+- **Tech:** Python MCP server (`server.py`), Claude Desktop as client, uv, email tools (`emails.py`).
+- **Value:** Real MCP server + client pattern with practical tools.
 
-| File | Topic |
-|------|-------|
-| `1_email_agent.ipynb` | Simple email agent |
-| `2_email_agent_with_tool.ipynb` | Email agent + tool |
-| `3_crew.ipynb` | Crew basics |
-| `4_crew_with_tools.ipynb` | Crew with tools |
-| `5_yaml.py` | YAML config |
-| `6_memory.py` | Memory |
-| `marketing-crew/` | Marketing crew example |
+### CrewAI Crash Course (Gen_AI_CrewAI_Crash_Course)
+- **Goal:** Role-based multi-agent collaboration.
+- **Tech:** CrewAI, tools, YAML config, memory, marketing-crew example.
+- **Notebooks:** email agent → email + tool → crew → crew with tools → YAML → memory.
+- **Value:** Clear multi-agent alternative to LangGraph supervisor.
 
-Maps to multi-agent patterns (stage 06) and genai-learning-lab stage 5.
+### LangGraph Crash Course (langgraph-crash-course-main)
+- **Tech:** LangGraph + LangSmith.
+- **Sequence:** simple graph → conditional → chatbot → tool call → tool agent → memory → tracing → HITL (`8_HITL.py`).
+- **Value:** Fastest path to working LangGraph agents with HITL.
 
-### 3. MCP Exercise
-**Folder:** `MCP_wala_excercise/`
+### MCP Exercise (MCP_wala_excercise)
+- **Tech:** MCP server + client scripts.
+- **Value:** Minimal MCP example before the larger HR server.
 
-- `mcp_server.py` — MCP server
-- `01_mcp_client.py` — MCP client
-- `data/` and `solution/`
-
-Maps to stage 07 (MCP integration).
-
-### 4. Travel Assistant Assignment
-**Folder:** `Assignment_Travel_Assistant/`
-
-Practical agent assignment (app.py + notebook + solution). Good project reference for a tool-using assistant.
+### Travel Assistant (Assignment_Travel_Assistant)
+- **Tech:** Agent assignment structure (app.py + notebook + solution).
+- **Value:** Practical tool-using assistant project.
 
 ## Strong GenAI / RAG Foundations
 
-| Folder | Focus |
-|--------|-------|
-| `GenAI_LLM_Call_Resources` | Basic LLM calls |
-| `GenAI_Key_Parameters_Resources` | Temperature, etc. |
-| `GenAI_PromptTemplate_Chain_Resources` | Prompt templates and chains |
-| `GenAI_ChromaDB_Intro_Resources` | Chroma + embeddings |
-| `GenAI_Metadata_Filtering_Resources` | Metadata filtering |
-| `GenAI_Queries_Resources` | Query patterns |
-| `GenAI_Exercise5` / `GenAI_Exercise6` | Real Estate RAG and E-commerce style projects |
-| `GenAI_Leave_Management_APP` | Leave management (MCP-related) |
-| `GenAI_Finance_App_Resources` | Finance data extractor |
-| `GenAI_Project1_resources` / `Project2` / `Project3` | Project resources |
-| `course-gen-ai-main` | Structured agent course materials |
-| `agentcore-crash-course-main` | AgentCore patterns |
+| Folder | Focus | Tech |
+|--------|-------|------|
+| `GenAI_LLM_Call_Resources` | Basic LLM calls | Groq / OpenAI-compatible |
+| `GenAI_Key_Parameters_Resources` | Temperature, etc. | LLM params |
+| `GenAI_PromptTemplate_Chain_Resources` | Prompt templates and chains | LangChain |
+| `GenAI_ChromaDB_Intro_Resources` | Chroma + embeddings | ChromaDB |
+| `GenAI_Metadata_Filtering_Resources` | Metadata filtering | Chroma |
+| `GenAI_Exercise5` / `Exercise6` | Real Estate RAG style | Streamlit + RAG |
+| `GenAI_Finance_App_Resources` | Finance data extractor | GenAI pipeline |
+| `course-gen-ai-main` | Structured agent course | Agents |
+| `agentcore-crash-course-main` | AgentCore patterns | AWS AgentCore |
 
 ## How to Use
 
-1. For LangGraph basics and HITL → start with `langgraph-crash-course-main/`.
-2. For multi-agent → `Gen_AI_CrewAI_Crash_Course/`.
-3. For MCP → `MCP_wala_excercise/`.
-4. For hands-on projects → use the cleaned versions in [genai-learning-lab](https://github.com/yash9614/genai-learning-lab) (Real Estate, E-commerce, Leave Management, CrewAI, Finance).
-5. Cross-reference the agentic stages in this repo.
+1. **Must-do first:** E-commerce chatbot (router + SQL) and HR MCP server.
+2. Then CrewAI marketing/email crew.
+3. Parallel: work through LangGraph crash course (especially tool agent + HITL).
+4. Use cleaned versions in [genai-learning-lab](https://github.com/yash9614/genai-learning-lab) for structured READMEs; refer to the dump for original code.
+5. Cross-reference stages in this repo.
 
 ## Mapping to Learning Path
 
@@ -84,7 +77,7 @@ Practical agent assignment (app.py + notebook + solution). Good project referenc
 | 03 ReAct & Tools | tool_call + tool_call_agent notebooks |
 | 05 HITL | 8_HITL.py |
 | 06 Workflows / Multi-agent | CrewAI crash course |
-| 07 MCP | MCP_wala_excercise |
-| Projects | Travel Assistant + GenAI projects |
+| 07 MCP | MCP_wala_excercise + HR Assist MCP server |
+| Projects | E-commerce chatbot, Leave/HR MCP, Travel Assistant |
 
 Related: [genai-learning-lab ROADMAP](https://github.com/yash9614/genai-learning-lab/blob/main/ROADMAP.md)
