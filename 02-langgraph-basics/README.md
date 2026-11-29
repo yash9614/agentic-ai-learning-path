@@ -30,6 +30,7 @@ This is what enables cycles, branching, and persistent agent behavior.
 - Telusko course folders: `Getting Started with LangGraph 17-10-2026` through `Advance LangGraph (part - 2) 15-11-2026`
 - Progressive tutorials: [sourangshupal/langraph-tutorials](https://github.com/sourangshupal/langraph-tutorials) (10 notebooks: intro → conditional routing → tools → persistence → HITL → parallel/subgraphs → production → Command/functional API/long-term memory → multi-agent → testing/observability)
 - Hands-on notebooks + diagrams: [d-hackmt/langgraph-life](https://github.com/d-hackmt/langgraph-life) (basics, components, debugging/Studio, workflows, HITL, RAG, multimodal)
+- Codebasics LangGraph crash course: `bode_casics_aigen/langgraph-crash-course-main/` (simple graph, condition, chatbot, tool call, agent, memory, LangSmith, HITL) — see [reference/BODE-CASICS-AIGEN-EXTRACT.md](../reference/BODE-CASICS-AIGEN-EXTRACT.md)
 - Original dump notebooks: `1-simplegraph.ipynb`, state schema examples
 
 ## Interview Questions
@@ -46,4 +47,4 @@ This is what enables cycles, branching, and persistent agent behavior.
 
 ## Must-Do
 
-Build a graph with parallel nodes + a reducer, then add a subgraph with its own memory, and finally add one interrupt that survives a process restart (SqliteSaver). Compare with the progressive notebooks in the two tutorial repos above.
+Build a graph with parallel nodes + a reducer, then add a subgraph with its own memory, and finally add one interrupt that survives a process restart (SqliteSaver). Compare with the progressive notebooks in the two tutorial repos above and the bode_casics crash course.
