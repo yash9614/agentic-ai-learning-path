@@ -2,6 +2,8 @@
 
 Complete these in order. Highest interview ROI first.
 
+## Core Agentic Sequence
+
 1. **Simple State Graph** — Conditional edge. Source: Telusko programs 1–6.
 2. **Parallel + Reducer** — Fan-out that merges. Source: Telusko 7, 11–15.
 3. **ReAct Tool Agent** — 2+ tools, stops correctly. Source: Telusko agents project.
@@ -13,6 +15,18 @@ Complete these in order. Highest interview ROI first.
 8. **MCP Agent** — Tools via MCP.
 9. **Memory + Streaming** — Checkpointer + streaming modes.
 10. **Telusko Final Project** — Multi-agent supervisor + RAG (pgvector) + MCP + Postgres memory + FastAPI.
+
+## From bode_casics_aigen (Practical Projects)
+
+These are high-ROI practical builds from the Codebasics dump. See [reference/BODE-CASICS-AIGEN-EXTRACT.md](reference/BODE-CASICS-AIGEN-EXTRACT.md) for details and original code.
+
+| Priority | Project | Tech | Why |
+|----------|---------|------|-----|
+| **Must** | E-commerce Chatbot | Streamlit + Llama 3.3 (Groq) + semantic router (FAQ vs SQL) | Intent routing + structured queries |
+| **Must** | HR Assist / Leave MCP Server | MCP server + Claude Desktop + uv + email tools | Real MCP tools |
+| **High** | CrewAI Marketing / Email Crew | CrewAI + tools + YAML + memory | Multi-agent collaboration |
+| **High** | LangGraph Crash Course sequence | LangGraph + LangSmith (tool agent + HITL) | Fast fundamentals |
+| **Medium** | Travel Assistant | Agent + tools | Practical assistant |
 
 Full details and sources: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-interview/MUST-DO-PROJECTS.md).
 
