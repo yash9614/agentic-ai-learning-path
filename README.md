@@ -66,6 +66,7 @@ Never hardcode API keys. Use `.env`.
 
 ## Extra References (optional)
 
+- [reference/BODE-CASICS-AIGEN-EXTRACT.md](reference/BODE-CASICS-AIGEN-EXTRACT.md) — Best materials from bode_casics_aigen (LangGraph crash course, CrewAI, MCP exercise, projects)
 - [reference/D-HACKMT-RESOURCES.md](reference/D-HACKMT-RESOURCES.md) — Query transformations, langgraph-life, enterprise agentic RAG
 - [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — Ultimate RAG Bootcamp dump mapping
 - [reference/PRODUCTION-RAG-PIPELINE.md](reference/PRODUCTION-RAG-PIPELINE.md) — Step-by-step production RAG
