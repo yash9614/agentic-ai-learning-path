@@ -2,17 +2,18 @@
 
 **Beginner-friendly path for LangGraph, agents, Agentic RAG, HITL, and MCP.**
 
-Start with concepts and interview questions. Then follow the stages.
-
 ---
 
 ## Start Here
 
-1. **[CONCEPTS.md](CONCEPTS.md)** — Core ideas with diagrams (agent loop, LangGraph, ReAct, Agentic RAG, HITL, memory).
-2. **[INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md)** — Practice these out loud.
-3. **[PROJECTS.md](PROJECTS.md)** — Must-do projects in order.
+**[ROADMAP.md](ROADMAP.md)** — Full Agentic + GenAI roadmap with concepts, must-do projects, interview questions, and links for every phase.
 
-Then work the stages below.
+Then:
+1. [CONCEPTS.md](CONCEPTS.md) — Core ideas with diagrams
+2. [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) — Practice these out loud
+3. [PROJECTS.md](PROJECTS.md) — Must-do projects in order
+
+Work the stages below after reading the roadmap.
 
 ---
 
@@ -65,8 +66,8 @@ Never hardcode API keys. Use `.env`.
 
 ## Extra References (optional)
 
-- [reference/D-HACKMT-RESOURCES.md](reference/D-HACKMT-RESOURCES.md) — Query transformations (9 techniques), progressive langgraph-life path, enterprise agentic RAG (guardrails + FlashRank)
-- [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — Mapping of the raw Ultimate RAG Bootcamp dump
+- [reference/D-HACKMT-RESOURCES.md](reference/D-HACKMT-RESOURCES.md) — Query transformations, langgraph-life, enterprise agentic RAG
+- [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — Ultimate RAG Bootcamp dump mapping
 - [reference/PRODUCTION-RAG-PIPELINE.md](reference/PRODUCTION-RAG-PIPELINE.md) — Step-by-step production RAG
 - [reference/RAGAS-METRICS.md](reference/RAGAS-METRICS.md) — Evaluation metrics
 - [reference/TELUSKO-SESSION-MAP.md](reference/TELUSKO-SESSION-MAP.md) — Course session mapping
@@ -77,4 +78,4 @@ Related repos: [generative-ai-learning-path](https://github.com/yash9614/generat
 
 ---
 
-**Next step:** Open [CONCEPTS.md](CONCEPTS.md).
+**Next step:** Open [ROADMAP.md](ROADMAP.md).
