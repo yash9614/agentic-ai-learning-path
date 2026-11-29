@@ -16,8 +16,9 @@ Raw course dump. Use this file to find the highest-value notebooks and PDFs. Pre
 | Agents & multi-agent | `2-ReAct.ipynb`, `7-ReActAgents.ipynb`, `8-multiagent.ipynb` |
 | LangGraph basics | `1-simplegraph.ipynb`, `5-ChainsLangGraph.ipynb`, state schema notebooks |
 | Vector stores | `1-chromadb.ipynb`, `2-faiss.ipynb`, Pinecone notebooks |
-| Graph / advanced | `graphdb` folder, `Final+Graphdb.pdf` |
-| End-to-end | `endtoendproject` folder |
+| Data ingestion | `0-DataIngestParsing/` (PDF, DOC, CSV, Excel, JSON, database parsing) |
+| Graph / advanced | `graphdb/` (`experiments.ipynb`, `promptstatergies.ipynb`), `Final+Graphdb.pdf` |
+| End-to-end | `endtoendproject/` (main.py, streamlit_app.py, uv) |
 
 ## Key PDFs (Concepts)
 
@@ -32,8 +33,21 @@ Raw course dump. Use this file to find the highest-value notebooks and PDFs. Pre
 - `48-HyDE+Technique.pdf`
 - `78-83-Autonomousrag.pdf`
 - `83-86-Multiagent+RAG.pdf`
+- `89-90+CAG.pdf` (Corrective / Adaptive related)
 - `91-95+RAG+Evaluation.pdf`
 - `33-Semantic+Chunking.pdf`
+- `49-Multimodal.pdf`
+
+## Folder Details
+
+### 0-DataIngestParsing
+Notebooks for loading and parsing multiple formats (PDF, DOC, CSV/Excel, JSON, database) plus architecture diagrams. Useful before building any RAG pipeline.
+
+### endtoendproject
+Full Streamlit + Python project structure (main.py, streamlit_app.py, pyproject.toml, uv.lock). Good reference for packaging a RAG app.
+
+### graphdb
+Experiments and prompt strategies notebooks plus Final+Graphdb.pdf. Complements GraphRAG concepts.
 
 ## How to Use with the Learning Path
 
@@ -42,17 +56,19 @@ Raw course dump. Use this file to find the highest-value notebooks and PDFs. Pre
 | 01 Foundations | Agents vs Agentic AI PDF |
 | 02 LangGraph | simplegraph, ChainsLangGraph, state schema notebooks |
 | 03 ReAct & Tools | ReAct, ReActAgents notebooks |
-| 04 Agentic RAG | AgenticRAG, CorrectiveRAG, AdaptiveRAG, HyDE, dense+sparse, reranking, evaluation |
+| 04 Agentic RAG | AgenticRAG, CorrectiveRAG, AdaptiveRAG, HyDE, dense+sparse, reranking, evaluation, semantic chunking |
 | 06 Workflows | multiagent, multi-agent RAG PDF |
 | 08 Projects | endtoendproject folder |
 
 ## Recommended Practice Order
 
-1. Simple graph + ReAct agent
-2. Agentic RAG + Corrective RAG
-3. Hybrid (dense + sparse) + reranking
-4. HyDE / query expansion / decomposition
-5. Evaluation notebook (Hit@K + generation metrics)
-6. Multi-agent RAG or end-to-end project
+1. Data ingestion notebooks (0-DataIngestParsing) — understand loaders
+2. Simple graph + ReAct agent
+3. Agentic RAG + Corrective RAG
+4. Hybrid (dense + sparse) + reranking + MMR
+5. HyDE / query expansion / decomposition
+6. Evaluation notebook (Hit@K + generation metrics)
+7. Multi-agent RAG or endtoendproject (Streamlit)
+8. Optional: graphdb experiments + Final+Graphdb.pdf
 
 Cross-reference: [PRODUCTION-RAG-PIPELINE.md](PRODUCTION-RAG-PIPELINE.md), [RAGAS-METRICS.md](RAGAS-METRICS.md), [EXTERNAL-RAG-RESOURCES.md](EXTERNAL-RAG-RESOURCES.md).
