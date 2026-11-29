@@ -65,13 +65,14 @@ Never hardcode API keys. Use `.env`.
 
 ## Extra References (optional)
 
+- [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — Mapping of the raw Ultimate RAG Bootcamp dump (Agentic/Corrective/Adaptive RAG, HyDE, hybrid, rerank, evaluation)
 - [reference/PRODUCTION-RAG-PIPELINE.md](reference/PRODUCTION-RAG-PIPELINE.md) — Step-by-step production RAG (hybrid RRF, rerank, citations, index updates, evaluation split)
 - [reference/RAGAS-METRICS.md](reference/RAGAS-METRICS.md) — Evaluation metrics
 - [reference/TELUSKO-SESSION-MAP.md](reference/TELUSKO-SESSION-MAP.md) — Course session mapping
 - [reference/5-STAR-MUST-DOS.md](reference/5-STAR-MUST-DOS.md) — Highest-ROI external projects
 - [reference/PYTHON-FOR-GENAI-CONCEPTS.md](reference/PYTHON-FOR-GENAI-CONCEPTS.md) — Clean handbook extract
 
-Related repos: [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path), [genai-learning-lab](https://github.com/yash9614/genai-learning-lab).
+Related repos: [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path), [genai-learning-lab](https://github.com/yash9614/genai-learning-lab), [Ultimate-RAG-Bootcamp](https://github.com/yash9614/Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith).
 
 ---
 
