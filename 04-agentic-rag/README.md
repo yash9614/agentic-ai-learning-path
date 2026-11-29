@@ -11,22 +11,24 @@ Naive RAG = retrieve once → generate.
 - Optionally fall back to web search
 - Self-reflect on the answer
 
-Common variants: Corrective RAG (CRAG), Adaptive RAG, Self-RAG.
+Common variants: Corrective RAG (CRAG), Adaptive RAG, Self-RAG, CoT RAG.
 
 ## Production Retrieval Inside Agentic Loops
 
 The loop is only as good as the retrieval underneath it. Combine with:
 
 - Hybrid search (dense + BM25) + Reciprocal Rank Fusion
-- Cross-encoder reranking
+- Cross-encoder reranking / MMR
 - Metadata filters
-- Query transformation (rewrite, step-back, multi-query, decomposition)
-- Parent-child / contextual chunking
+- Query transformation (rewrite, expansion, decomposition, HyDE)
+- Parent-child / contextual / semantic chunking
 - Citations in the final answer
 - Incremental index updates (detect change → index new → delete old)
 - Evaluation split: retrieval (Hit@K, Recall@K, MRR, Context Precision) vs generation (Faithfulness, Relevancy, Groundedness, Citation Correctness)
 
-**Step-by-step pipeline extract:** [reference/PRODUCTION-RAG-PIPELINE.md](../reference/PRODUCTION-RAG-PIPELINE.md) (scripts 01–12: ingestion → chunking → hybrid + RRF → query transform → rerank → citations → index updates → evaluation).
+**Step-by-step pipeline:** [reference/PRODUCTION-RAG-PIPELINE.md](../reference/PRODUCTION-RAG-PIPELINE.md)
+
+**Bootcamp dump mapping:** [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](../reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — direct links to AgenticRAG, CorrectiveRAG, AdaptiveRAG, HyDE, dense+sparse, reranking, evaluation notebooks and PDFs.
 
 **Production guide:** [PRODUCTION-RAG-GUIDE.md](https://github.com/yash9614/generative-ai-learning-path/blob/main/03-RAG-Systems/PRODUCTION-RAG-GUIDE.md)
 
@@ -53,13 +55,16 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 - `Building a Complete RAG Application 04-10-2026`
 - `Secure Enterprise RAG Assistant 10-10-2026`
 
-## Key Notebooks
+## Key Notebooks (from dump)
 
-- `1-AgenticRAG.ipynb`
+- `1-AgenticRAG.ipynb` / `1-agenticrag.ipynb`
 - `2-CorrectiveRAG.ipynb`
 - `4-AdaptiveRAG.ipynb`
+- `3-HyDE.ipynb`, `1-queryexpansion.ipynb`, `2-querydecomposition.ipynb`
+- `1-densesparse.ipynb`, `2-reranking.ipynb`, `3-mmr.ipynb`
+- `1-rag_evaluation.ipynb`
 
-**Cross-link:** [Ultimate-RAG-Bootcamp](https://github.com/yash9614/Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith)
+**Cross-link:** [Ultimate-RAG-Bootcamp](https://github.com/yash9614/Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith) (cleaned) and the raw dump.
 
 ## Interview Questions
 
@@ -72,11 +77,12 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 7. How does hybrid search + reranking improve the documents you grade?
 8. Why are stable chunk IDs and metadata important in production?
 9. Name three query transformation techniques and when to use each.
-10. What is parent-child chunking and when does it help?
+10. What is parent-child or semantic chunking and when does it help?
 11. How do you handle document updates so the index does not return conflicting old and new versions?
 12. If an answer is wrong, how do you tell whether the failure is retrieval or generation? (Hit@K vs Faithfulness)
+13. What is HyDE and when is it useful?
 
 ## Must-Do
 
 Implement a grade → rewrite → retrieve loop. Compare to simple RAG.  
-Upgrade with hybrid search + cross-encoder reranking and measure with Hit@K + RAGAS. Optionally add multi-query, citations, and incremental index updates.
+Upgrade with hybrid search + reranking and measure with Hit@K + RAGAS. Optionally add HyDE or query expansion, citations, and incremental index updates.
