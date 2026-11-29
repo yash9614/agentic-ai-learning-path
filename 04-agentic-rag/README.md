@@ -28,7 +28,7 @@ The loop is only as good as the retrieval underneath it. Combine with:
 
 **Step-by-step pipeline:** [reference/PRODUCTION-RAG-PIPELINE.md](../reference/PRODUCTION-RAG-PIPELINE.md)
 
-**Bootcamp dump mapping:** [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](../reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — direct links to AgenticRAG, CorrectiveRAG, AdaptiveRAG, HyDE, dense+sparse, reranking, evaluation notebooks and PDFs.
+**Bootcamp dump mapping:** [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](../reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) — notebooks and PDFs for Agentic/Corrective/Adaptive RAG, HyDE, dense+sparse, reranking, evaluation, data ingestion, graphdb, and end-to-end Streamlit project.
 
 **Production guide:** [PRODUCTION-RAG-GUIDE.md](https://github.com/yash9614/generative-ai-learning-path/blob/main/03-RAG-Systems/PRODUCTION-RAG-GUIDE.md)
 
@@ -55,14 +55,17 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 - `Building a Complete RAG Application 04-10-2026`
 - `Secure Enterprise RAG Assistant 10-10-2026`
 
-## Key Notebooks (from dump)
+## Key Notebooks & Folders (from dump)
 
-- `1-AgenticRAG.ipynb` / `1-agenticrag.ipynb`
-- `2-CorrectiveRAG.ipynb`
-- `4-AdaptiveRAG.ipynb`
-- `3-HyDE.ipynb`, `1-queryexpansion.ipynb`, `2-querydecomposition.ipynb`
-- `1-densesparse.ipynb`, `2-reranking.ipynb`, `3-mmr.ipynb`
-- `1-rag_evaluation.ipynb`
+**Core loops:** `1-AgenticRAG.ipynb`, `2-CorrectiveRAG.ipynb`, `4-AdaptiveRAG.ipynb`, `3-COTRag.ipynb`
+
+**Query techniques:** `3-HyDE.ipynb`, `1-queryexpansion.ipynb`, `2-querydecomposition.ipynb`, `5-QueryPlanningdecomposition.ipynb`
+
+**Retrieval quality:** `1-densesparse.ipynb`, `2-reranking.ipynb`, `3-mmr.ipynb`, `6-Iterativeretrieval.ipynb`
+
+**Evaluation:** `1-rag_evaluation.ipynb`
+
+**Supporting:** `0-DataIngestParsing/` (loaders), `endtoendproject/` (Streamlit app), `graphdb/` + `Final+Graphdb.pdf`
 
 **Cross-link:** [Ultimate-RAG-Bootcamp](https://github.com/yash9614/Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith) (cleaned) and the raw dump.
 
@@ -81,8 +84,11 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 11. How do you handle document updates so the index does not return conflicting old and new versions?
 12. If an answer is wrong, how do you tell whether the failure is retrieval or generation? (Hit@K vs Faithfulness)
 13. What is HyDE and when is it useful?
+14. What does MMR do and how does it differ from simple reranking?
 
 ## Must-Do
 
-Implement a grade → rewrite → retrieve loop. Compare to simple RAG.  
-Upgrade with hybrid search + reranking and measure with Hit@K + RAGAS. Optionally add HyDE or query expansion, citations, and incremental index updates.
+1. Implement a grade → rewrite → retrieve loop. Compare to simple RAG.
+2. Upgrade with hybrid search + reranking (or MMR) and measure with Hit@K + Faithfulness.
+3. Optionally add HyDE or query expansion, citations, and incremental index updates.
+4. Reference the endtoendproject Streamlit app for packaging.
