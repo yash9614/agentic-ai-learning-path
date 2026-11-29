@@ -49,7 +49,27 @@ Naive RAG: retrieve once → generate.
 
 Agentic RAG: grade → rewrite query → re-retrieve → (optional web fallback) → generate.
 
-Production additions: hybrid search (dense + BM25 + RRF), reranking, parent-child chunking, citations, RAGAS evaluation.
+### Production RAG Pipeline
+
+```mermaid
+graph TD
+    A[Query] --> B[Query Transform]
+    B --> C[Hybrid Search<br/>Dense + BM25 + RRF]
+    C --> D[Rerank]
+    D --> E[Metadata Filter]
+    E --> F[LLM + Citations]
+    F --> G[Evaluate<br/>Retrieval vs Generation]
+```
+
+Production additions:
+- Hybrid search (dense + BM25 + Reciprocal Rank Fusion)
+- Reranking, metadata filters, query transformation
+- Parent-child / contextual chunking
+- Citations + source attribution
+- Incremental index updates (detect change → index new → delete old)
+- Evaluation split: retrieval (Hit@K, Recall@K, MRR) vs generation (Faithfulness, Relevancy)
+
+Full stage list: [reference/PRODUCTION-RAG-PIPELINE.md](reference/PRODUCTION-RAG-PIPELINE.md)
 
 ## Human-in-the-Loop (HITL)
 
