@@ -22,20 +22,25 @@ Practice these out loud. Draw the graph when possible.
 13. Corrective RAG (CRAG) flow?
 14. Name three RAGAS metrics and what they measure.
 15. How do you prevent infinite agent loops?
+16. Hybrid search (BM25 + dense + RRF) vs pure vector — when does it help?
+17. If an answer is wrong, how do you tell whether the failure is retrieval or generation?
+18. How do you keep the vector index current when source documents change?
 
 ## Multi-Agent & Production
-16. Supervisor vs handoffs — when to use each?
-17. Human-in-the-loop: when and how (including parallel interrupts)?
-18. Short-term vs long-term memory isolation?
-19. What is MCP and why use it?
-20. How do you add observability and control cost/latency?
+19. Supervisor vs handoffs — when to use each?
+20. Human-in-the-loop: when and how (including parallel interrupts)?
+21. Short-term vs long-term memory isolation?
+22. What is MCP and why use it?
+23. How do you add observability and control cost/latency?
 
 ## Advanced
-21. Hybrid search (BM25 + dense + RRF) vs pure vector?
-22. Parent-child chunking — when does it help?
-23. GraphRAG multi-hop vs standard vector RAG?
-24. LoRA/QLoRA vs full fine-tuning trade-offs?
+24. Parent-child chunking — when does it help?
+25. GraphRAG multi-hop vs standard vector RAG?
+26. LoRA/QLoRA vs full fine-tuning trade-offs?
+27. What is Reciprocal Rank Fusion and how does it combine dense and sparse results?
 
 ---
 
 Full bank (including project-specific questions) is in [08-projects-and-interview/INTERVIEW-QUESTIONS.md](08-projects-and-interview/INTERVIEW-QUESTIONS.md).
+
+Production pipeline details: [reference/PRODUCTION-RAG-PIPELINE.md](reference/PRODUCTION-RAG-PIPELINE.md).
