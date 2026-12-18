@@ -80,3 +80,8 @@ Good for seeing complete project shapes once the core concepts are clear.
 - https://github.com/sunnysavita10/langgraph-end-to-end
 
 **Status:** Curated best-of list. Does not replace the Telusko spine.
+
+---
+
+## Deeper Dive
+[DEEPER-EXTERNAL-PATTERNS.md](DEEPER-EXTERNAL-PATTERNS.md) — streaming, routing, fusion/rerank, RAGAS, and multi-agent shapes with direct mapping to Project 1 and Project 2.
