@@ -104,3 +104,9 @@ Questions Q25–Q42 and Spot-the-Bug scenarios S19–S28: [DEBUGGING-SCENARIOS.m
 ## From the Sourangshu Pal (Krish Naik Academy) LangChain Tutorials
 
 Answered questions Q55–Q76 (Runnables, loaders, splitters, vector stores, external retrievers, legacy ReAct vs tool calling, `create_agent` memory and structured output, HITL and summarization middleware, Deep Agents, fusion/reranking/query transforms, RAGAS) and Spot-the-Bug scenarios S34–S43: [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part E](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials). Source mapping: [reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md](../reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md).
+
+
+## From the Bootcamp Course Dumps (Rounds 2 & 3)
+
+- Round 2 — answered questions Q77–Q90 (Vectorless RAG, CAG, GraphRAG, autonomous & multimodal RAG, guardrails, LLM gateways) + Spot-the-Bug scenarios S44–S49: [DEBUGGING-SCENARIOS.md — Part F](DEBUGGING-SCENARIOS.md#part-f--bootcamp-advanced-rag-guardrails--llm-gateway-questions).
+- Round 3 — answered questions Q91–Q112 (LangSmith evaluation & LLM-as-judge, vector store vs vector database, retriever modes, semantic chunking, HITL breakpoints, `update_state`, time travel, streaming modes, the five workflow patterns, Claude Code harness building blocks, MCP transports, LiteLLM callback pitfall) + Spot-the-Bug scenarios S50–S57: [DEBUGGING-SCENARIOS.md — Part G](DEBUGGING-SCENARIOS.md#part-g--bootcamp-evaluation-hitl-state-workflows-vector-stores--agent-harness-questions).

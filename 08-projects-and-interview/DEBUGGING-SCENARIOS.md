@@ -584,3 +584,111 @@ It exposes your compiled LangGraph app to LangGraph Studio and LangSmith so you 
 **S49 — Single-Provider Hard Dependency Without Fallbacks:**  
 *Bug:* Hardcoding one hosted model endpoint directly in every LangGraph node; a single 429 rate-limit spike takes down the whole app.  
 *Fix:* Route calls through a LiteLLM Gateway with a fallback chain (e.g., `groq/llama-3.3-70b-versatile -> groq/llama-3.1-8b-instant -> ollama/llama3.2`).
+
+---
+
+## Part G — Bootcamp Evaluation, HITL State, Workflows, Vector Stores & Agent Harness Questions
+
+### Interview Questions (Q91–Q112)
+
+**Q91. Walk through a LangSmith evaluation run for a chatbot.**  
+Create a dataset of `inputs`/`outputs` examples, write evaluator functions (e.g., LLM-as-judge `correctness`, heuristic `concision`), wrap the app in a target function `ls_target(inputs) -> {"response": ...}`, then call `client.evaluate(target, data=dataset, evaluators=[...], experiment_prefix=...)`. Repeat with one change (model, prompt) and compare experiments on the same dataset.
+
+**Q92. What is the difference between an LLM-as-a-judge evaluator and a heuristic evaluator?**  
+A heuristic evaluator (e.g., `len(response) < 2 * len(reference)`) is deterministic, free and fast but only measures surface properties. An LLM judge can grade meaning (correctness, groundedness) but costs tokens, varies between runs and can be biased. Use heuristics for cheap checks and judges for semantic quality, with `temperature=0` and spot checks.
+
+**Q93. In RAG evaluation, why grade correctness, relevance, groundedness and retrieval relevance separately?**  
+Each isolates a different failure: correctness compares the answer to ground truth; relevance checks the answer addresses the question; groundedness checks the answer is supported by retrieved docs; retrieval relevance checks the retrieved docs relate to the question. Together they tell you whether to fix the retriever or the generator.
+
+**Q94. Which evaluators need a reference answer?**  
+Correctness needs a ground-truth reference. Relevance, groundedness and retrieval relevance are reference-free, so they can also run on production traffic (online evaluation).
+
+**Q95. Why put `explanation` before the boolean grade in a judge schema?**  
+The judge must write its reasoning before committing to a verdict, which works like chain-of-thought and usually improves grading consistency. It also gives you an audit trail for reviewing grades.
+
+**Q96. What does `@traceable()` do on a RAG function?**  
+It records each call (inputs, outputs, nested steps, latency) as a LangSmith trace, so evaluation results can be inspected run by run.
+
+**Q97. Vector store vs vector database — how do you choose?**  
+A vector store (FAISS, Annoy) is a lightweight library for similarity search, usually in-memory or local, best for prototypes and small datasets. A vector database (Pinecone, Weaviate, Qdrant, Milvus, Astra DB) adds metadata filtering, CRUD, persistence, replication and scaling, best for production and multi-tenant systems. Start simple and graduate when you need production features.
+
+**Q98. What do `similarity_search`, `similarity_search_with_score` and `as_retriever` have in common across stores?**  
+They form the shared LangChain vector-store interface: return documents, return documents with scores, and wrap the store as a Runnable retriever with `search_type` (`similarity`, `mmr`, `similarity_score_threshold`) and `search_kwargs` (`k`, `score_threshold`, `filter`). This lets you swap FAISS, Chroma, Pinecone or Astra DB with little code change.
+
+**Q99. What happens if a Pinecone index dimension does not match the embedding model?**  
+Upserts and queries fail with a dimension mismatch. Create the index with the model's output dimension, or request a matching dimension from models that support it (as the Astra notebook does with `dimensions=1024`).
+
+**Q100. How does semantic chunking decide where to split?**  
+It embeds consecutive sentences and splits where similarity drops below a threshold (or is unusually low for the document). Chunks follow topic changes instead of fixed sizes, at the cost of one embedding per sentence and variable chunk sizes.
+
+**Q101. Why does semantic chunking typically use zero overlap?**  
+Boundaries fall between topics, so repeating text from the previous chunk adds noise rather than context. Fixed-size splitters use overlap because they can cut mid-thought.
+
+**Q102. What is the difference between `interrupt_before` breakpoints and `interrupt()`?**  
+`interrupt_before=["tools"]` is a static pause before a named node, set at compile time. `interrupt(payload)` pauses dynamically inside a node or tool and returns the human's resume value. Use breakpoints for debugging or fixed review points; use `interrupt()` for conditional approvals.
+
+**Q103. How do you resume a graph paused at a breakpoint?**  
+Call `graph.stream(None, thread, ...)` or `invoke(None, thread)` with the same `thread_id`. `None` tells LangGraph to continue from the saved checkpoint instead of starting a new run.
+
+**Q104. What does `update_state` do, and what is `as_node` for?**  
+`update_state(thread, values)` writes new values into the thread's state, creating a new checkpoint; with `add_messages`, messages are appended. `as_node="human_feedback"` records the update as if that node produced it, so the graph follows that node's outgoing edges next.
+
+**Q105. What is time travel in LangGraph?**  
+Using `get_state_history(thread)` to list past checkpoints, selecting one by `checkpoint_id`, and resuming (optionally after editing state) to explore an alternative path or debug a bad step. Side-effecting nodes after that checkpoint run again, so tools must be idempotent or approval-gated.
+
+**Q106. Compare `stream_mode="values"`, `"updates"` and `"messages"`.**  
+`values` emits the full state after each node; `updates` emits only each node's delta; `messages` emits LLM tokens with metadata for chat UIs. `astream_events` adds fine-grained lifecycle events such as `on_chat_model_stream` and `on_tool_start`.
+
+**Q107. Orchestrator-worker vs parallelization — what is the difference?**  
+Parallelization runs a fixed set of independent branches defined in the graph. In orchestrator-worker, the orchestrator decides the subtasks at runtime and fans them out dynamically with `Send`, then a synthesizer combines the results.
+
+**Q108. Why does `completed_sections` need `Annotated[list, operator.add]` in orchestrator-worker?**  
+Workers run in parallel and all write to the same key. Without a reducer, LangGraph raises an error on concurrent updates; `operator.add` concatenates the lists.
+
+**Q109. When is an evaluator-optimizer workflow a good fit, and what safety measure does it need?**  
+When there are clear evaluation criteria, feedback measurably improves outputs, and the evaluator can give useful feedback. It needs an iteration cap (and ideally a best-so-far fallback) so a strict evaluator cannot loop forever.
+
+**Q110. In an agent harness like Claude Code, how do `CLAUDE.md`, skills, subagents and hooks differ?**  
+`CLAUDE.md` is always-loaded project context and conventions. Skills are reusable procedures loaded on demand. Subagents run specialised tasks in an isolated context and report back. Hooks are deterministic scripts triggered by lifecycle events (e.g., `PostToolUse` logging) that do not rely on the model remembering to act.
+
+**Q111. Can one LangGraph agent use MCP servers over different transports?**  
+Yes. `MultiServerMCPClient` can define one server with `transport: "stdio"` (local subprocess) and another with `transport: "streamable_http"` (remote URL). `get_tools()` returns LangChain tools for all of them.
+
+**Q112. Why should blocking guardrails not be implemented in a LiteLLM `input_callback`?**  
+Callbacks are meant for logging and mutation and can swallow exceptions, so a `GuardrailViolation` raised there may not stop the request. Validate in a wrapper before calling `completion()` and reject there.
+
+---
+
+### Spot-the-Bug Scenarios (S50–S57)
+
+**S50 — Judge grades without reference but claims correctness:**  
+*Bug:* An evaluator named `correctness` ignores `reference_outputs` and only checks whether the answer sounds plausible.  
+*Fix:* Pass the ground-truth answer into the judge prompt, or rename the metric to relevance and add a separate correctness check.
+
+**S51 — Score scales differ across stores:**  
+*Bug:* A `score_threshold=0.5` tuned on one store is reused unchanged after switching to another store or distance metric, and results vanish or flood in.  
+*Fix:* Check whether the store returns similarity or distance, and retune thresholds on a labelled sample after any store or metric change.
+
+**S52 — Resume starts a new run:**  
+*Bug:* After a breakpoint, the code calls `graph.stream(initial_input, thread)` again, re-running from `START`.  
+*Fix:* Resume with `None` as input and the same `thread_id`.
+
+**S53 — Evaluator-optimizer without a cap:**  
+*Bug:* The evaluator keeps returning "not funny" and the loop never ends.  
+*Fix:* Track `iterations` in state, stop at `max_iterations`, and return the best candidate so far.
+
+**S54 — Parallel worker writes without a reducer:**  
+*Bug:* `completed_sections: list[str]` is written by several `Send` workers and LangGraph raises an invalid concurrent update error.  
+*Fix:* Declare `completed_sections: Annotated[list, operator.add]`.
+
+**S55 — Time travel repeats a side effect:**  
+*Bug:* Replaying from a checkpoint before `send_email` sends the email a second time.  
+*Fix:* Make side-effecting tools idempotent (dedupe keys) or require approval before re-execution.
+
+**S56 — Semantic chunks too large:**  
+*Bug:* A low threshold merges many sentences, producing chunks that exceed the embedding model's input limit and get truncated.  
+*Fix:* Add a maximum chunk size and split oversized semantic chunks with a recursive splitter.
+
+**S57 — Blocking guardrail in a callback:**  
+*Bug:* Injection checks raise inside `litellm.input_callback`, but the LLM still answers.  
+*Fix:* Run blocking checks in a wrapper before `completion()` and keep callbacks for logging and cost tracking only.

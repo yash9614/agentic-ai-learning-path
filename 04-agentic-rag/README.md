@@ -131,3 +131,9 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 | [VECTORLESS-CAG-AND-GRAPHRAG.md](VECTORLESS-CAG-AND-GRAPHRAG.md) | Vectorless RAG (PageIndex hierarchical ToC tree search), Cache-Augmented Generation (KV/prompt preloading + LangGraph semantic cache with RBAC/TTL & latency math), and GraphRAG (Neo4j + `GraphCypherQAChain` + Few-Shot Cypher + multi-hop hybrid retrieval) |
 | [AUTONOMOUS-AND-MULTIMODAL-RAG.md](AUTONOMOUS-AND-MULTIMODAL-RAG.md) | CoT RAG, Self-Reflection RAG, Query Planning & Decomposition, Iterative Retrieval, Multi-Source Synthesis, Multi-Agent RAG topologies, Persistent RAG Memory (`ragmemory`), Multimodal PDF+CLIP RAG, and structured ingestion (`0-DataIngestParsing`) |
 | [scripts/verify_advanced_rag_patterns.py](../scripts/verify_advanced_rag_patterns.py) | Offline Python verification script checking PageIndex tree search, CAG latency & scoped semantic cache, 2-hop GraphRAG, bounded iterative reflection, guardrails, and LLM Gateway routing/fallbacks |
+
+---
+
+## Bootcamp Round 3: Evaluation, Vector Stores & Semantic Chunking
+
+- [LANGSMITH-EVALUATION-VECTOR-STORES-AND-SEMANTIC-CHUNKING.md](LANGSMITH-EVALUATION-VECTOR-STORES-AND-SEMANTIC-CHUNKING.md) — LangSmith datasets, LLM-as-judge and heuristic evaluators, the four RAG judges, vector store vs vector database, FAISS/Chroma/InMemory/Pinecone/Astra DB retriever modes, and semantic chunking.

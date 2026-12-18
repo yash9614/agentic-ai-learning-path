@@ -42,3 +42,9 @@ Add an approval interrupt to a sensitive tool, then make the same graph survive 
 - Approval gates belong on sensitive tools — see the [`run_command` safety warning](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md#3-lessons-and-pitfalls-from-the-reference) and the [tool safety checklist](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md#6-tool-safety-checklist).
 
 - LangChain middleware approval: [`HumanInTheLoopMiddleware` pause and resume](../03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md#human-in-the-loop-approval) (`interrupt_on`, `version="v2"`, `Command(resume=...)`, same `thread_id`).
+
+---
+
+## Bootcamp Round 3: HITL State, Time Travel & Streaming
+
+- [HITL-STATE-TIME-TRAVEL-AND-STREAMING.md](HITL-STATE-TIME-TRAVEL-AND-STREAMING.md) — `interrupt_before` breakpoints, `get_state`/`get_state_history`, `update_state` with `as_node`, time-travel replay, and `stream`/`astream`/`astream_events` modes.
