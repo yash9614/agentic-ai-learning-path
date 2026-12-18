@@ -47,3 +47,7 @@ In LangGraph this is typically a model node (with `bind_tools`) + a `ToolNode` +
 ## Must-Do Project
 
 Build a ReAct agent with at least two tools. Add conditional routing so it stops when done. Optionally add memory, streaming, and a simple supervisor or handoff.
+
+## New: Building a Tool-Calling Agent from Scratch
+
+[FROM-SCRATCH-TOOL-AGENT.md](FROM-SCRATCH-TOOL-AGENT.md) — chain-of-thought steps to START → PLAN → TOOL → OBSERVE → OUTPUT, Pydantic structured steps, tool registry, loop pitfalls (no step limit, unknown tool names, `run_command` shell risk), prompted loop vs native tool calling vs LangGraph, `eval` risk in legacy function calling, and LangChain ReAct agents.

@@ -27,7 +27,7 @@ Before advanced agents, strengthen Transformer intuition:
 - **sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0** → `Class-09-19-Apr-Transformer-Intution` (handwritten + Notion notes PDFs)
 - Continue with Class-10 and later self-attention / multi-head classes in the same bootcamp.
 
-See full class mapping: [reference/SUNNYSAVITA-FULLSTACK-GENAI-BOOTCAMP.md](reference/SUNNYSAVITA-FULLSTACK-GENAI-BOOTCAMP.md)
+See full class mapping: [reference/SUNNYSAVITA-FULLSTACK-GENAI-BOOTCAMP.md](../reference/SUNNYSAVITA-FULLSTACK-GENAI-BOOTCAMP.md)
 
 ## What to Study
 
@@ -51,3 +51,8 @@ Original repo: [D-Downloads-sagenic-ri-btcamp-with-alngjraph-and-raghen](https:/
 ## Must-Learn Takeaway
 
 Agents are not magic. They are loops: think → act → observe → think again, with explicit control over when to stop or ask a human. Strong Transformer intuition makes the "brain" of the agent clearer.
+
+## Related
+
+- See the agent loop built step by step: [From-Scratch Tool Agent](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md)
+- Diagrams and decision matrices: [Diagrams & Decision Matrices](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md)

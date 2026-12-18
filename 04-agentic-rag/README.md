@@ -99,3 +99,7 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 3. Optionally add HyDE, step-back, or multi-query + RRF, citations, and incremental index updates.
 4. Reference the endtoendproject Streamlit app for packaging.
 5. Study the 8hr-MARATHON two-stage retrieval + guardrails pattern.
+
+## New: Retrieval as a Tool & Queued RAG
+
+[RETRIEVAL-TOOLS-AND-QUEUED-RAG.md](RETRIEVAL-TOOLS-AND-QUEUED-RAG.md) — Qdrant retrieval with page metadata wrapped as an agent tool, FastAPI + RQ queued processing with worker/status bugs and fixes, multi-source knowledge agents (vector, hybrid, web, tables, graph), and DataFrame agents vs text-to-SQL with sandboxing.

@@ -44,3 +44,8 @@ Practice these out loud. Draw the graph when possible.
 Full bank (including project-specific questions) is in [08-projects-and-interview/INTERVIEW-QUESTIONS.md](08-projects-and-interview/INTERVIEW-QUESTIONS.md).
 
 Production pipeline details: [reference/PRODUCTION-RAG-PIPELINE.md](reference/PRODUCTION-RAG-PIPELINE.md).
+
+## Answered Questions & Debugging Scenarios
+
+- [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) — 24 answered agent questions + 18 Spot-the-Bug scenarios from reference projects.
+- [08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md) — diagrams and decision tables.

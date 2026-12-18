@@ -88,7 +88,11 @@
 
 - Full curated set in this ecosystem: [makan_m/learning-concepts/15-interview-questions.md](https://github.com/yash9614/makan_m/blob/main/learning-concepts/15-interview-questions.md)
 - Project Streak analysis + questions: [makan_m/learning-concepts/sources/project-streak-notes.md](https://github.com/yash9614/makan_m/blob/main/learning-concepts/sources/project-streak-notes.md)
-- entbappy multi-agent and agentic RAG projects: [reference/ENTBAPPY-RESOURCES.md](reference/ENTBAPPY-RESOURCES.md)
-- Python for Gen AI clean concepts: [reference/PYTHON-FOR-GENAI-CONCEPTS.md](reference/PYTHON-FOR-GENAI-CONCEPTS.md)
+- entbappy multi-agent and agentic RAG projects: [reference/ENTBAPPY-RESOURCES.md](../reference/ENTBAPPY-RESOURCES.md)
+- Python for Gen AI clean concepts: [reference/PYTHON-FOR-GENAI-CONCEPTS.md](../reference/PYTHON-FOR-GENAI-CONCEPTS.md)
 - Large AI Engineering cheat sheet (starred): [amitshekhariitbhu/ai-engineering-interview-questions](https://github.com/amitshekhariitbhu/ai-engineering-interview-questions)
 - See also `reference/STARRED-AND-FORKED-RESOURCES.md` for more project and tutorial sources.
+
+## From Nrish_Karik_SataDience (full-stack-ai-with-python + generative-ai-mastery)
+
+Answered questions (24) and 18 Spot-the-Bug agent debugging scenarios: [DEBUGGING-SCENARIOS.md](DEBUGGING-SCENARIOS.md). Diagrams and decision matrices: [DIAGRAMS-AND-DECISION-MATRICES.md](DIAGRAMS-AND-DECISION-MATRICES.md). Source mapping: [reference/NRISH-AGENTIC-EXTRACT.md](../reference/NRISH-AGENTIC-EXTRACT.md).

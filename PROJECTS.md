@@ -31,3 +31,15 @@ These are high-ROI practical builds from the Codebasics dump. See [reference/BOD
 Full details and sources: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-interview/MUST-DO-PROJECTS.md).
 
 External high-ROI: [reference/5-STAR-MUST-DOS.md](reference/5-STAR-MUST-DOS.md).
+
+## From Nrish_Karik_SataDience (Practical Agent Builds)
+
+| Priority | Project | Tech | Guide |
+|----------|---------|------|-------|
+| **High** | CoT tool-calling agent from scratch | OpenAI SDK + Pydantic | [From-Scratch Tool Agent](03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md) |
+| **High** | LangGraph chatbot with MongoDB checkpointing | LangGraph + MongoDB | [State, Routing & Checkpointing](02-langgraph-basics/STATE-ROUTING-CHECKPOINTING.md) |
+| **Medium** | Queued RAG / agent API | FastAPI + RQ + Qdrant | [Retrieval Tools & Queued RAG](04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md) |
+| **High** | Long-term memory agent | mem0 + Qdrant | [Memory, Voice & Session State](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md) |
+| **Medium** | Voice agent with tools | STT + LLM tools + TTS | [Memory, Voice & Session State](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md#4-voice-agents-voice_agent) |
+
+Details: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-interview/MUST-DO-PROJECTS.md#from-nrish_karik_satadience-practical-agent-builds).
