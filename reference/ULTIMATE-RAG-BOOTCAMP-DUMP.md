@@ -100,3 +100,17 @@ Both `Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith` and `D-Downloads-s
 Note: `89-90+CAG.pdf` covers Cache-Augmented Generation (see the Vectorless/CAG/GraphRAG guide), not Corrective/Adaptive RAG.
 
 Skipped as duplicates: all `(1)` copies, and repeated copies of `langchain_updated`/`lanchainupdated`/`claudecode/updatedlangchain` notebooks 1–6 and `1.1openai/` (already covered by the LangChain guides).
+
+---
+
+## Round 4 — Remaining Bootcamp Dump Materials
+
+| Dump Materials | Synthesized Guide in This Repo |
+|----------------|--------------------------------|
+| `1-queryexpansion.ipynb`, `2-querydecomposition.ipynb`, `3-HyDE.ipynb`, `1-densesparse.ipynb`, `2-reranking.ipynb`, `3-mmr.ipynb`, `45-Query+Expansion+Technique.pdf`, `47-Query+Decomposition.pdf`, `48-HyDE+Technique.pdf`, `37-Dense+And+Sparse+Retrieval.pdf`, `40-Reranking.pdf`, `42.1-MMR.pdf`, `endtoendproject/src/` | [Query Transforms & Retrieval Strategies](../04-agentic-rag/QUERY-TRANSFORMS-AND-RETRIEVAL-STRATEGIES.md) |
+| `2-CorrectiveRAG.ipynb`, `4-AdaptiveRAG.ipynb`, `1-agenticrag.ipynb`, `1-AgenticRAG (1).ipynb`, `35-39-RAGS.pdf`, `37.1-Corrective RAGs.pdf` | [Corrective, Adaptive & Agentic RAG Graphs](../04-agentic-rag/CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md) |
+| `1-chatbots.ipynb`, `ragmemory.ipynb`, `3-DataclassStateSchema.ipynb`, `4-pydantic.ipynb`, `ainewsagentic/src/` | [Conversation Memory & State Schemas](../02-langgraph-basics/CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md) |
+| `5-Promptvsfinetunignvsrag.pdf`, `1-2RAG.pdf`, `6-7Corecomponents+OF+RAG.pdf`, `1-+AI+agents+vs+agentic+AI.pdf` | [Customizing LLMs, RAG Phases & Agents vs Agentic AI](../01-foundations-agents/CUSTOMIZATION-RAG-PHASES-AND-AGENTIC-AI.md) |
+| Interview Q&As Q113–Q138, scenarios S58–S67, round 4 matrices, offline script | [Debugging Scenarios — Part H](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-h--bootcamp-query-transforms-retrieval-strategies-correctiveadaptive-rag-memory--state-schemas) |
+
+The cleaned [Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith](https://github.com/yash9614/Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith) reorganizes the same dump into modules `01-foundations` … `10-projects` plus `reference/`; no distinct new notebooks were found there beyond small helpers such as `04-retrieval/hybrid_rrf.py`.

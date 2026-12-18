@@ -60,3 +60,5 @@ Answered questions Q55–Q76 (Runnables, loaders, splitters, vector stores, exte
 
 - Round 2 — answered questions Q77–Q90 + scenarios S44–S49: [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part F](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-f--bootcamp-advanced-rag-guardrails--llm-gateway-questions).
 - Round 3 — answered questions Q91–Q112 + scenarios S50–S57: [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part G](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-g--bootcamp-evaluation-hitl-state-workflows-vector-stores--agent-harness-questions).
+
+- Round 4 — answered questions Q113–Q138 (query expansion, decomposition, HyDE, hybrid `EnsembleRetriever` weights, LLM listwise reranking, MMR parameters, Corrective / Adaptive / Agentic RAG graphs, `RunnableWithMessageHistory`, `trim_messages`, persistent RAG memory, TypedDict vs dataclass vs Pydantic state) + Spot-the-Bug scenarios S58–S67: [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part H](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-h--bootcamp-query-transforms-retrieval-strategies-correctiveadaptive-rag-memory--state-schemas).

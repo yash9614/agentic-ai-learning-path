@@ -137,3 +137,8 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 ## Bootcamp Round 3: Evaluation, Vector Stores & Semantic Chunking
 
 - [LANGSMITH-EVALUATION-VECTOR-STORES-AND-SEMANTIC-CHUNKING.md](LANGSMITH-EVALUATION-VECTOR-STORES-AND-SEMANTIC-CHUNKING.md) — LangSmith datasets, LLM-as-judge and heuristic evaluators, the four RAG judges, vector store vs vector database, FAISS/Chroma/InMemory/Pinecone/Astra DB retriever modes, and semantic chunking.
+
+## Bootcamp Round 4: Query Transforms, Retrieval Strategies & Corrective/Adaptive RAG Graphs
+
+- [QUERY-TRANSFORMS-AND-RETRIEVAL-STRATEGIES.md](QUERY-TRANSFORMS-AND-RETRIEVAL-STRATEGIES.md) — notebook-level walkthrough of query expansion, decomposition, HyDE, hybrid `EnsembleRetriever` (weighted RRF), LLM listwise reranking and MMR.
+- [CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md](CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md) — the actual nodes, structured graders and conditional edges of the Corrective, Adaptive and Agentic RAG notebooks.

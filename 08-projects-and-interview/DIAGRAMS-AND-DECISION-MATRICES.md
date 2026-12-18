@@ -336,3 +336,37 @@ sequenceDiagram
 | Specialised task with isolated context | Subagent |
 | Deterministic automation on events | Hook |
 | Share the above across projects | Plugin |
+
+## Bootcamp Round 4 Matrices
+
+### Query Transform Selector
+
+| Query symptom | Transform | Extra LLM calls |
+|---------------|-----------|-----------------|
+| Short or vague query, on-topic documents exist | Query expansion | 1 |
+| Multi-part or comparison question | Query decomposition (independent) | 1 + 1 per sub-question |
+| Multi-hop question with dependent steps | Sequential decomposition | 1 per step |
+| Question wording differs from document wording | HyDE | 1 |
+| Clear question, good retrieval | None | 0 |
+
+### Retrieval Strategy Selector
+
+| Situation | Strategy |
+|-----------|----------|
+| Mix of paraphrases and exact terms / codes | Hybrid `EnsembleRetriever` (tune `weights`) |
+| Top-k full of near-duplicates | MMR (`lambda_mult` < 1) |
+| Need precise final top-k | Rerank: local cross-encoder, or LLM listwise / pointwise |
+| Retrieved docs sometimes off-topic, web allowed | Corrective RAG (grade → rewrite → web search) |
+| Mix of chit-chat, in-domain and fresh questions | Adaptive RAG (router + self-correction) |
+| Several indexes / agent decides retrieval | Agentic RAG with retriever tools |
+
+### Memory & State Schema Selector
+
+| Need | Choice |
+|------|--------|
+| Memory for an LCEL chain | `RunnableWithMessageHistory` + `session_id` |
+| Memory for a LangGraph chatbot / RAG agent, HITL, time travel | Checkpointer (`MemorySaver`, SQLite, Postgres) + `thread_id` |
+| Long conversations exceeding context | `trim_messages` or summarization; long-term facts in a store |
+| Simple internal state | `TypedDict` |
+| Attribute-style access | `dataclass` |
+| Runtime validation of external input | Pydantic `BaseModel` |
