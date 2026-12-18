@@ -49,3 +49,8 @@ See [PROJECTS.md](PROJECTS.md) for specs.
 ## Optional / Archive
 All other sources (bootcamp dumps, Nrish, Sourangshu Pal, d-hackmt, Codebasics) are in `reference/`.  
 Use them only after the Telusko spine and the two projects are done.
+
+---
+
+## Best External Resources
+[reference/BEST-OF-EXTERNAL-REPOS.md](reference/BEST-OF-EXTERNAL-REPOS.md) — curated highest-signal notebooks and diagrams from sourangshupal, d-hackmt, and sunnysavita10.
