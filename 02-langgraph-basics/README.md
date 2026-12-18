@@ -48,3 +48,7 @@ This is what enables cycles, branching, and persistent agent behavior.
 ## Must-Do
 
 Build a graph with parallel nodes + a reducer, then add a subgraph with its own memory, and finally add one interrupt that survives a process restart (SqliteSaver). Compare with the progressive notebooks in the two tutorial repos above and the bode_casics crash course.
+
+## New: Worked Examples from full-stack-ai-with-python
+
+[STATE-ROUTING-CHECKPOINTING.md](STATE-ROUTING-CHECKPOINTING.md) — `add_messages` reducer and partial updates, conditional edges for evaluation/fallback routing (and why a hardcoded router is a bug), MongoDB checkpointing with `thread_id`, streaming modes, and short-term vs long-term memory.

@@ -1,0 +1,152 @@
+# Agentic AI Diagrams & Decision Matrices
+
+Visual mental models and quick decision tables for designing agents, based on the reference projects in [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience) (`full-stack-ai-with-python`, `generative-ai-mastery/Materials`) and this repo's stages.
+
+## Diagrams
+
+### 1. Agent loop with tools and limits
+
+```mermaid
+flowchart TD
+    U[User request] --> M[Model decides next step]
+    M -->|tool call| T[Execute tool<br/>validate args, timeout]
+    T --> O[Observation added to state]
+    O --> M
+    M -->|final answer| F[Respond]
+    M -. step limit / repeated calls .-> X[Stop safely]
+    T -. sensitive action .-> H[Human approval]
+    H --> T
+```
+
+### 2. LangGraph agent with checkpointing and memory
+
+```mermaid
+flowchart LR
+    IN[Input + thread_id] --> A[Agent node<br/>model with tools]
+    A -->|tool calls| TN[Tool node]
+    TN --> A
+    A -->|done| OUT[Response]
+    CP[(Checkpointer<br/>per thread_id)] <--> A
+    LT[(Long-term memory<br/>per user_id)] -->|relevant facts| A
+    A -->|new facts| LT
+```
+
+### 3. Routing / evaluator workflow
+
+```mermaid
+flowchart TD
+    S((START)) --> C[Classifier or first model]
+    C --> R{Conditional edge}
+    R -->|route A| A[Specialist A]
+    R -->|route B| B[Specialist B]
+    R -->|good answer| E[End]
+    A --> E
+    B --> E
+```
+
+### 4. Queued agent / RAG request
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant API as FastAPI
+    participant Q as Queue
+    participant W as Worker (agent / RAG)
+    C->>API: submit request
+    API->>Q: enqueue job
+    API-->>C: job_id
+    W->>Q: take job and run
+    W->>Q: store result or failure
+    C->>API: poll job status
+    API-->>C: status + result
+```
+
+### 5. Voice agent
+
+```mermaid
+flowchart LR
+    MIC[Microphone] --> STT[Speech-to-Text]
+    STT --> AG[Agent + tools + memory]
+    AG --> TTS[Text-to-Speech]
+    TTS --> SPK[Speaker]
+```
+
+### 6. Multi-source knowledge agent
+
+```mermaid
+flowchart TD
+    Q[Question] --> R{Agent chooses source}
+    R --> V[Vector / hybrid retrieval]
+    R --> D[DataFrame / SQL tool]
+    R --> W[Web search]
+    V --> G{Relevant?}
+    G -->|no, retries left| RW[Rewrite query] --> V
+    G -->|yes| A[Answer with citations]
+    D --> A
+    W --> A
+```
+
+## Decision matrices
+
+### 1. Workflow vs agent vs multi-agent
+
+| Option | Use when | Watch out for |
+|--------|----------|---------------|
+| Fixed chain / workflow | Steps are known in advance | Less flexible |
+| Single tool-calling agent | Steps depend on intermediate results | Loops, tool misuse; add limits |
+| LangGraph workflow with agent nodes | Mix of fixed paths and decisions | More design work |
+| Multi-agent (supervisor / handoffs) | Distinct specialities, separate tools or context | Cost, coordination, debugging |
+
+### 2. Prompted loop vs native tool calling vs LangGraph
+
+| Approach | Reliability of tool requests | State & memory | Best for |
+|----------|------------------------------|----------------|----------|
+| Prompted JSON loop | Depends on prompt + structured output | Manual history list | Learning mechanics, custom formats |
+| Native tool calling | High (schema-based) | Manual | Simple agents |
+| LangGraph | High | Built-in state, checkpointers, stores | Production agents, HITL, streaming |
+
+### 3. Memory layer selection
+
+| Need | Choice |
+|------|--------|
+| Remember current conversation | Checkpointer + `thread_id` |
+| Bound cost of long chats | Window memory or token trimming |
+| Very long chats with key facts | Summary memory |
+| Remember user facts across conversations | Long-term store / mem0 + `user_id` |
+| Relationships between entities | Graph memory (e.g. Neo4j) |
+
+### 4. Sync vs async vs queued execution
+
+| Pattern | Use when | Notes |
+|---------|----------|-------|
+| Synchronous request | Fast answers (seconds) | Simple; can time out on long tasks |
+| Async handlers | Many concurrent I/O-bound calls | Don't block the event loop with sync calls |
+| Streaming | Chat UIs needing tokens or step updates | LangGraph stream modes |
+| Queue + workers | Long jobs, bursts, retries | Return job id; poll status; handle failures |
+
+### 5. Knowledge source for an agent
+
+| Question type | Source |
+|---------------|--------|
+| About private documents | Retrieval tool over vector/hybrid index |
+| Counts, aggregates, comparisons on tables | SQL tool (read-only) or sandboxed DataFrame agent |
+| Latest information | Web search tool |
+| Relationships / multi-hop | Graph database |
+| Simple general knowledge | No tool; answer directly |
+
+### 6. Tool safety checklist
+
+- [ ] Least privilege: tools can do only what the task needs.
+- [ ] No arbitrary shell or code execution; if unavoidable, sandbox + allowlist + approval.
+- [ ] Validate tool arguments with schemas; parse JSON with `json.loads`, never `eval`.
+- [ ] Timeouts and error observations for every external call.
+- [ ] Step limits and repeated-call detection.
+- [ ] Human approval for irreversible actions (payments, deletes, sending messages).
+- [ ] Treat retrieved documents and tool outputs as untrusted (prompt injection).
+- [ ] Per-user isolation of memory and state.
+- [ ] Secrets only from environment variables.
+- [ ] Log decisions, tool calls and results for debugging.
+
+---
+
+**Back to:** [Debugging & Interview Questions](DEBUGGING-SCENARIOS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [README](../README.md)

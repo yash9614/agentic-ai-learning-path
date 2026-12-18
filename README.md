@@ -64,6 +64,22 @@ Never hardcode API keys. Use `.env`.
 
 ---
 
+## Agentic Materials from Nrish_Karik_SataDience
+
+Guides adapted from the agent-related parts of [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience) (`full-stack-ai-with-python`, `generative-ai-mastery/Materials`):
+
+| Guide | Topic |
+|-------|-------|
+| [03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md](03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md) | CoT tool agent loop, structured steps, tool safety, function calling |
+| [02-langgraph-basics/STATE-ROUTING-CHECKPOINTING.md](02-langgraph-basics/STATE-ROUTING-CHECKPOINTING.md) | `add_messages`, conditional routing, MongoDB checkpointing, streaming |
+| [04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md](04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md) | Retrieval tools, queued RAG (FastAPI + RQ), multi-source and DataFrame agents |
+| [06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md) | mem0 long-term memory, session isolation, voice agents, local backends |
+| [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) | Answered interview questions + Spot-the-Bug agent scenarios |
+| [08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md) | Mermaid diagrams + decision matrices + tool safety checklist |
+| [reference/NRISH-AGENTIC-EXTRACT.md](reference/NRISH-AGENTIC-EXTRACT.md) | Source-to-guide mapping |
+
+---
+
 ## Extra References (optional)
 
 - [reference/BODE-CASICS-AIGEN-EXTRACT.md](reference/BODE-CASICS-AIGEN-EXTRACT.md) — Best materials from bode_casics_aigen (LangGraph crash course, CrewAI, MCP exercise, projects)
@@ -74,6 +90,7 @@ Never hardcode API keys. Use `.env`.
 - [reference/TELUSKO-SESSION-MAP.md](reference/TELUSKO-SESSION-MAP.md) — Course session mapping
 - [reference/5-STAR-MUST-DOS.md](reference/5-STAR-MUST-DOS.md) — Highest-ROI external projects
 - [reference/PYTHON-FOR-GENAI-CONCEPTS.md](reference/PYTHON-FOR-GENAI-CONCEPTS.md) — Clean handbook extract
+- [reference/NRISH-AGENTIC-EXTRACT.md](reference/NRISH-AGENTIC-EXTRACT.md) — Agentic materials from Nrish_Karik_SataDience
 
 Related repos: [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path), [genai-learning-lab](https://github.com/yash9614/genai-learning-lab), [Ultimate-RAG-Bootcamp](https://github.com/yash9614/Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith).
 

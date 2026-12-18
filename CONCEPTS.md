@@ -108,3 +108,11 @@ See [reference/RAGAS-METRICS.md](reference/RAGAS-METRICS.md) for details.
 ---
 
 **Next:** Read [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) then follow the stages in the main README.
+
+## Reference-Based Deep Dives
+
+- [From-Scratch Tool Agent](03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md)
+- [LangGraph State, Routing & Checkpointing](02-langgraph-basics/STATE-ROUTING-CHECKPOINTING.md)
+- [Retrieval as a Tool & Queued RAG](04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md)
+- [Memory Agents, Voice Agents & Session State](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md)
+- [Diagrams & Decision Matrices](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md)

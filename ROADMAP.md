@@ -46,6 +46,7 @@
 
 **Links**
 - [02-langgraph-basics](02-langgraph-basics)
+- [State, Routing & Checkpointing examples](02-langgraph-basics/STATE-ROUTING-CHECKPOINTING.md)
 - [d-hackmt/langgraph-life](https://github.com/d-hackmt/langgraph-life) → 01-basics, 02-components
 - [sourangshupal/langraph-tutorials](https://github.com/sourangshupal/langraph-tutorials)
 
@@ -68,6 +69,7 @@
 
 **Links**
 - [03-react-and-tool-calling](03-react-and-tool-calling)
+- [From-Scratch Tool Agent](03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md)
 - Telusko agents project (see [TELUSKO-SESSION-MAP](reference/TELUSKO-SESSION-MAP.md))
 
 ---
@@ -186,3 +188,11 @@ Practice from:
 4. Track progress by checking off projects in [PROJECTS.md](PROJECTS.md).
 
 **Next step:** Open [CONCEPTS.md](CONCEPTS.md) then begin Phase 0.
+
+## Reference-Based Agent Guides
+
+- [Retrieval as a Tool & Queued RAG](04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md)
+- [Memory Agents, Voice Agents & Session State](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md)
+- [Answered Questions & Debugging Scenarios](08-projects-and-interview/DEBUGGING-SCENARIOS.md)
+- [Diagrams & Decision Matrices](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md)
+- [Source mapping](reference/NRISH-AGENTIC-EXTRACT.md)

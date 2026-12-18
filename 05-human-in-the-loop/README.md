@@ -36,3 +36,7 @@ LangGraph supports this via:
 ## Must-Do
 
 Add an approval interrupt to a sensitive tool, then make the same graph survive a process restart using SqliteSaver and a thread_id.
+
+## Related
+
+- Approval gates belong on sensitive tools — see the [`run_command` safety warning](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md#3-lessons-and-pitfalls-from-the-reference) and the [tool safety checklist](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md#6-tool-safety-checklist).

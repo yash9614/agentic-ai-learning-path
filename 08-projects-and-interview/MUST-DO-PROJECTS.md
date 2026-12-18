@@ -69,3 +69,29 @@ See [PRODUCTION-RAG-GUIDE.md](https://github.com/yash9614/generative-ai-learning
 ---
 
 **Interview tip:** Be ready to explain design decisions, failure modes, and how you would productionize each project (observability, evaluation, cost control, guardrails, durable checkpoints, hybrid retrieval, reranking).
+
+## From Nrish_Karik_SataDience (Practical Agent Builds)
+
+### 12. CoT Tool-Calling Agent from Scratch
+**Guide:** [FROM-SCRATCH-TOOL-AGENT.md](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md)  
+**Deliverable:** START → PLAN → TOOL → OBSERVE → OUTPUT loop with structured steps, a step limit, safe tool lookup, and no arbitrary shell tool. Re-implement with native tool calling and compare.
+
+### 13. LangGraph Chatbot with MongoDB Checkpointing
+**Guide:** [STATE-ROUTING-CHECKPOINTING.md](../02-langgraph-basics/STATE-ROUTING-CHECKPOINTING.md)  
+**Deliverable:** Chatbot that remembers per `thread_id` across restarts; add an evaluator/fallback route that actually checks answer quality.
+
+### 14. Queued RAG / Agent API
+**Guide:** [RETRIEVAL-TOOLS-AND-QUEUED-RAG.md](../04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md)  
+**Deliverable:** FastAPI + RQ service where retrieval is a tool; fix the async worker and job-status bugs; return status and 404 for unknown jobs.
+
+### 15. Long-Term Memory Agent (mem0)
+**Guide:** [MEMORY-VOICE-DATA-AGENTS.md](../06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md)  
+**Deliverable:** Search → inject → answer → save loop with per-user ids; verify two users stay isolated.
+
+### 16. Voice Agent with Tools
+**Guide:** [MEMORY-VOICE-DATA-AGENTS.md](../06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md#4-voice-agents-voice_agent)  
+**Deliverable:** STT → tool agent → TTS, with handling for unrecognised speech and short spoken answers.
+
+### 17. Agent Debugging Drill
+**Guide:** [DEBUGGING-SCENARIOS.md](DEBUGGING-SCENARIOS.md#part-b--spot-the-bug-agent-debugging-scenarios)  
+**Deliverable:** Reproduce three Spot-the-Bug scenarios and document root cause → fix.

@@ -1,0 +1,197 @@
+# Agentic AI Interview & Debugging Questions
+
+Crisp answers, trade-offs, and **Spot the Bug** scenarios drawn from real issues in the reference projects (`full-stack-ai-with-python` and `generative-ai-mastery/Materials` in [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)). Related guides:
+
+- [Building a Tool-Calling Agent from Scratch](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md)
+- [LangGraph State, Routing & Checkpointing](../02-langgraph-basics/STATE-ROUTING-CHECKPOINTING.md)
+- [Retrieval as a Tool & Queued RAG](../04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md)
+- [Memory Agents, Voice Agents & Session State](../06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md)
+- [Diagrams & Decision Matrices](DIAGRAMS-AND-DECISION-MATRICES.md)
+
+## Part A — Interview Questions with Answers
+
+### Agents & tool calling
+
+**Q1. What makes a system an agent rather than a chain?**  
+A chain follows a fixed sequence. An agent lets the model decide the next action — which tool to call, whether to continue, when to answer — based on observations. You still control limits, permissions and stopping conditions.
+
+**Q2. Explain the START → PLAN → TOOL → OBSERVE → OUTPUT loop.**  
+The user input is START. The model emits PLAN steps to reason, a TOOL step when it needs external data, your code runs the tool and appends an OBSERVE step with the result, and the loop repeats until OUTPUT. Structured outputs keep each step parseable.
+
+**Q3. Why use structured outputs (Pydantic + `parse`) for agent steps?**  
+They guarantee the response matches a schema, so you don't rely on the model producing valid JSON or write brittle parsers. Trade-off: provider/model support and a schema you must maintain.
+
+**Q4. Prompted agent loop vs native tool calling?**  
+A prompted loop asks for JSON steps and works with any model that follows the format, but you handle dispatch and validation. Native tool calling returns structured `tool_calls` with schema-validated arguments and supports parallel calls. LangGraph builds on native tool calling and adds state, checkpoints, streaming and HITL.
+
+**Q5. How do you stop infinite agent loops?**  
+Set a maximum step/recursion limit, add timeouts, detect repeated identical tool calls, and return a safe fallback answer when limits are hit.
+
+**Q6. How should an agent handle tool errors?**  
+Catch exceptions and return an error message as the observation, so the model can retry differently or explain the failure. Don't crash the loop or silently continue with empty results.
+
+**Q7. Why is a `run_command` tool that executes arbitrary shell commands dangerous?**  
+The model can be steered by prompt injection in user input or retrieved content to run destructive or data-leaking commands. Remove it, or restrict to an allowlist in a sandbox with human approval.
+
+**Q8. Why avoid `eval` on tool-call arguments?**  
+Arguments are model-generated text that can be influenced by untrusted input; `eval` would execute arbitrary Python. Use `json.loads` and validate with a schema.
+
+### LangGraph
+
+**Q9. What does the `add_messages` reducer do?**  
+It appends new messages to the existing list and updates messages with the same id, instead of replacing state. Without a reducer, each node update would overwrite the conversation.
+
+**Q10. What does a conditional edge function return?**  
+The name (or names) of the next node(s). It reads state and decides the route, e.g. fallback model, tool node, or end.
+
+**Q11. Why avoid mutating state inside nodes?**  
+Returning a partial update lets LangGraph apply reducers and checkpoint consistently. In-place mutation can cause surprising results with parallel branches or replay.
+
+**Q12. How does checkpointing give a chatbot memory?**  
+State is saved after each step under a `thread_id`. The next invocation with the same `thread_id` loads previous messages. Different threads are separate conversations.
+
+**Q13. `thread_id` vs `user_id`?**  
+`thread_id` identifies one conversation (short-term memory). `user_id` identifies a person across conversations (long-term memory). One user can have many threads.
+
+**Q14. What do LangGraph streaming modes give you?**  
+`values` streams full state after each step, `updates` streams each node's output, `messages` streams LLM tokens, and `debug` gives detailed events. Use token streaming for chat UIs and updates for tracing.
+
+### Memory
+
+**Q15. How does a mem0-style long-term memory loop work?**  
+Search memories relevant to the new message for a `user_id`, add them to the system prompt, generate a reply, then add the exchange to memory so facts can be extracted or updated.
+
+**Q16. What are the risks of long-term memory?**  
+Cross-user leakage if `user_id` is wrong or hardcoded, storing sensitive data, stale or wrong memories, and prompt bloat. Mitigate with authenticated user ids, deletion options, review, and relevance-based retrieval.
+
+**Q17. Buffer vs window vs summary memory?**  
+Buffer keeps everything (complete but unbounded). Window keeps the last k turns (bounded but forgets). Summary compresses history with extra LLM calls (compact but may lose details).
+
+### Retrieval & async
+
+**Q18. Why expose retrieval as a tool instead of always retrieving?**  
+The agent can skip retrieval for greetings or general questions, choose between sources, and re-query with rewritten questions. The tool description tells the model when to use it.
+
+**Q19. Why queue agent or RAG work?**  
+To keep the API responsive during slow LLM/retrieval calls, scale workers separately, and track retries and failures. Clients get a job id and poll status.
+
+**Q20. What should a job-status endpoint return?**  
+Whether the job exists (404 if not), its status (queued, started, finished, failed), the result when finished, and error details when failed.
+
+### Data & voice agents
+
+**Q21. Why does a pandas DataFrame agent require `allow_dangerous_code=True`?**  
+It generates and executes Python code. That is powerful for analysis but risky with untrusted questions; sandbox it, use read-only data, or prefer constrained SQL tools.
+
+**Q22. What are the stages of a voice agent, and what is the main UX challenge?**  
+Speech-to-text → LLM/agent with tools → text-to-speech. Latency is the main challenge; stream audio, keep spoken answers short, and handle recognition failures.
+
+### Production session state
+
+**Q23. How do you isolate conversation state per user in web or chat apps?**  
+Store state per session/chat/thread: Chainlit `cl.user_session`, Telegram `chat.id`, LangGraph `thread_id`. Never keep one global history shared by all users.
+
+**Q24. How do you manage secrets in agent projects?**  
+Load keys and database passwords from environment variables or a secret manager, never commit `.env`, and rotate any credential that was committed.
+
+---
+
+## Part B — Spot the Bug: Agent Debugging Scenarios
+
+For each scenario: identify the symptom, the root cause, and the fix.
+
+**S1. The agent never stops planning.**  
+*Symptom:* PLAN steps continue and token usage climbs.  
+*Cause:* No step limit in the loop.  
+*Fix:* Add `MAX_STEPS`, timeouts, and a fallback message.
+
+**S2. `KeyError` when the model calls a tool.**  
+*Symptom:* Crash on `available_tools[name]`.  
+*Cause:* The model produced an unknown or misspelled tool name.  
+*Fix:* Safe lookup; return an OBSERVE error listing valid tools.
+
+**S3. Tool step loops on the same call.**  
+*Symptom:* The same tool is called repeatedly with the same input.  
+*Cause:* Tool keeps failing or returns unhelpful output; no repetition detection.  
+*Fix:* Detect repeated calls, include the error in the observation, and stop after N repeats.
+
+**S4. The weather tool hangs.**  
+*Symptom:* Agent freezes.  
+*Cause:* `requests.get` without a timeout.  
+*Fix:* Set timeouts and return an error observation.
+
+**S5. A shell command deleted files.**  
+*Symptom:* Unexpected system changes after a user prompt.  
+*Cause:* `run_command` passes model-generated strings to `os.system`.  
+*Fix:* Remove the tool or allowlist safe commands in a sandbox with approval.
+
+**S6. Function arguments parsed with `eval`.**  
+*Symptom:* Security review flags code execution risk.  
+*Cause:* `eval(response['function_call']['arguments'])`.  
+*Fix:* `json.loads` plus schema validation.
+
+**S7. Evaluator always routes to the fallback model.**  
+*Symptom:* The first model's answer is never used.  
+*Cause:* Router contains `if False:`.  
+*Fix:* Compute a real quality check and set `is_good` in state.
+
+**S8. Chatbot forgets earlier turns.**  
+*Symptom:* "What is my name?" fails across calls.  
+*Cause:* No checkpointer, or a new `thread_id` on every request.  
+*Fix:* Compile with a checkpointer and reuse the thread id per conversation.
+
+**S9. Two users see the same conversation.**  
+*Symptom:* One user's messages appear for another.  
+*Cause:* Shared global history (module-level list or single reference object), or the same `thread_id` for everyone.  
+*Fix:* Per-session/per-chat/per-thread state.
+
+**S10. Conversation history is overwritten.**  
+*Symptom:* Only the latest message remains in state.  
+*Cause:* `messages` field without the `add_messages` reducer.  
+*Fix:* `Annotated[list, add_messages]`.
+
+**S11. Queued job result is a coroutine or empty.**  
+*Symptom:* `/job-status` returns nothing useful.  
+*Cause:* RQ job defined as `async def`; worker doesn't await it.  
+*Fix:* Use a synchronous job function or run the coroutine explicitly.
+
+**S12. `/job-status` crashes for a bad id.**  
+*Symptom:* 500 error.  
+*Cause:* `queue.fetch_job` returns `None`, then `job.return_value()` is called.  
+*Fix:* Return 404 for unknown jobs and include job status.
+
+**S13. Memory leaks between users.**  
+*Symptom:* The assistant mentions facts from another user.  
+*Cause:* Hardcoded `user_id` in memory search/add.  
+*Fix:* Use the authenticated user's id for every memory call.
+
+**S14. Credentials in source code.**  
+*Symptom:* Secret scanner alerts.  
+*Cause:* Database password or API key hardcoded in config.  
+*Fix:* Environment variables, rotate exposed credentials, purge from git history.
+
+**S15. DataFrame agent modifies data unexpectedly.**  
+*Symptom:* DataFrame values change after questions.  
+*Cause:* Generated pandas code runs with write access.  
+*Fix:* Pass copies, sandbox execution, restrict to read-only operations.
+
+**S16. Voice agent crashes on silence.**  
+*Symptom:* Exception when speech isn't recognised.  
+*Cause:* `recognize_google` raises `UnknownValueError`; not handled.  
+*Fix:* Catch recognition errors and ask the user to repeat.
+
+**S17. Telegram bot remembers only its last reply.**  
+*Symptom:* Bot loses context of what the user said earlier.  
+*Cause:* Only the last assistant message is stored and replayed.  
+*Fix:* Store full per-chat history with user and assistant roles, trimmed to a budget.
+
+**S18. Streamlit RAG app is slow on every question.**  
+*Symptom:* Each question re-embeds documents.  
+*Cause:* Streamlit reruns the script and rebuilds the vector store.  
+*Fix:* Cache setup with `@st.cache_resource` and persist the index.
+
+🧪 Pick three scenarios, reproduce them in small scripts, and write root cause → fix.
+
+---
+
+**Back to:** [Interview Question Bank](INTERVIEW-QUESTIONS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [README](../README.md)

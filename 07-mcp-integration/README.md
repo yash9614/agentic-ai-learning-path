@@ -37,3 +37,7 @@ These cover FastMCP servers/clients, streamable HTTP, and a full support-app exa
 ## Must-Do
 
 Connect a LangGraph agent to at least one MCP server and call its tools. Optionally expose one of your own tools via FastMCP.
+
+## Related
+
+- Tool design and safety basics that also apply to MCP tools: [From-Scratch Tool Agent](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md) · [Tool safety checklist](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md#6-tool-safety-checklist)

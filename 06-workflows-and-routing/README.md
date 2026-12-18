@@ -53,3 +53,7 @@ Not everything needs full autonomy. Many production systems are **workflows** (p
 ## Must-Do
 
 Build a parent graph that invokes a subgraph (or uses it as a node) for one step, then add a dynamic conditional edge based on state. Implement at least one classic pattern (orchestrator-worker or evaluator-optimizer). Optionally study the Meal Planner Final Project for a production-style supervisor.
+
+## New: Memory Agents, Voice Agents & Session State
+
+[MEMORY-VOICE-DATA-AGENTS.md](MEMORY-VOICE-DATA-AGENTS.md) — mem0 long-term memory loop (Qdrant + optional Neo4j) and per-user isolation, short-term memory strategies, session isolation in Chainlit/Telegram/FastAPI apps, voice agent pipeline (STT → agent/tools → TTS), and local model backends with Ollama + FastAPI.
