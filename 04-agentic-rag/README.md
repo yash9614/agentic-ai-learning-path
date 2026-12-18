@@ -121,3 +121,13 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 - [LangChain Runnables, Loaders & External Retrievers](../01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md) — loaders, splitters, vector stores, arXiv/Wikipedia/Tavily retrievers, multi-source RAG with `RunnableParallel`, and local Ollama RAG.
 - Fusion retrieval, reranking, query transformations and RAGAS in the reference overlap the guides above; interview angles are in [Part E](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials) (Q73–Q76).
 - [Source mapping](../reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md)
+
+---
+
+## Bootcamp Course-Dump Deep Dives (Unexplored Advanced RAG Paradigms)
+
+| Guide | Covers |
+|-------|--------|
+| [VECTORLESS-CAG-AND-GRAPHRAG.md](VECTORLESS-CAG-AND-GRAPHRAG.md) | Vectorless RAG (PageIndex hierarchical ToC tree search), Cache-Augmented Generation (KV/prompt preloading + LangGraph semantic cache with RBAC/TTL & latency math), and GraphRAG (Neo4j + `GraphCypherQAChain` + Few-Shot Cypher + multi-hop hybrid retrieval) |
+| [AUTONOMOUS-AND-MULTIMODAL-RAG.md](AUTONOMOUS-AND-MULTIMODAL-RAG.md) | CoT RAG, Self-Reflection RAG, Query Planning & Decomposition, Iterative Retrieval, Multi-Source Synthesis, Multi-Agent RAG topologies, Persistent RAG Memory (`ragmemory`), Multimodal PDF+CLIP RAG, and structured ingestion (`0-DataIngestParsing`) |
+| [scripts/verify_advanced_rag_patterns.py](../scripts/verify_advanced_rag_patterns.py) | Offline Python verification script checking PageIndex tree search, CAG latency & scoped semantic cache, 2-hop GraphRAG, bounded iterative reflection, guardrails, and LLM Gateway routing/fallbacks |

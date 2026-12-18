@@ -130,3 +130,18 @@ Guides from [sourangshupal/genai-langchain-tutorials](https://github.com/sourang
 | [03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md](03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md) | Agent evolution, legacy ReAct vs tool calling, safe calculator tools, structured output, memory, HITL & summarization middleware, agent architectures, Deep Agents |
 | [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part E](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials) | LangChain interview questions Q55–Q76 + Spot-the-Bug scenarios S34–S43 |
 | [reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md](reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md) | Source-to-guide mapping and pitfalls |
+
+---
+
+## Bootcamp Course-Dump Deep Dives (Unexplored Advanced RAG, Guardrails & LLM Gateway)
+
+Guides synthesized from the unexplored modules of `Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith` and `D-Downloads-sagenic-ri-btcamp-with-alngjraph-and-raghen`:
+
+| Guide | Topic |
+|-------|-------|
+| [04-agentic-rag/VECTORLESS-CAG-AND-GRAPHRAG.md](04-agentic-rag/VECTORLESS-CAG-AND-GRAPHRAG.md) | Vectorless RAG (PageIndex ToC tree search), Cache-Augmented Generation (KV/prompt cache + RBAC/TTL semantic cache), GraphRAG (Neo4j + Few-Shot Cypher + Groq) |
+| [04-agentic-rag/AUTONOMOUS-AND-MULTIMODAL-RAG.md](04-agentic-rag/AUTONOMOUS-AND-MULTIMODAL-RAG.md) | CoT RAG, Self-Reflection, Query Decomposition, Iterative Retrieval, Multi-Source Synthesis, Multi-Agent RAG, Persistent RAG Memory, Multimodal PDF+CLIP RAG |
+| [06-workflows-and-routing/GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md](06-workflows-and-routing/GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md) | Layered Guardrails (`PIIMiddleware`, `ContentFilterMiddleware`), LiteLLM Gateway (fallbacks, complexity routing, observability), LangGraph Studio & modular app blueprints |
+| [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part F](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-f--bootcamp-advanced-rag-guardrails--llm-gateway-questions) | Advanced RAG, Guardrails & LLM Gateway interview questions (Q77–Q90) + Spot-the-Bug scenarios (S44–S49) |
+| [scripts/verify_advanced_rag_patterns.py](scripts/verify_advanced_rag_patterns.py) | Offline Python verification script (zero API keys) for PageIndex, CAG, GraphRAG, Iterative Reflection, Guardrails & LLM Gateway |
+| [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) | Source-to-guide mapping for both bootcamp dumps |

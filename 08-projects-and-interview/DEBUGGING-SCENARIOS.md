@@ -506,3 +506,81 @@ The reference uses an LLM to rate each document's relevance (structured `relevan
 *Bug:* `from langchain.chains import LLMChain` or `from langchain.agents import initialize_agent` copied from an older tutorial.  
 *Why it breaks:* These moved to `langchain_classic` or were removed, causing `ImportError`.  
 *Fix:* Use `prompt | llm` for chains and `from langchain.agents import create_agent` for agents; pin versions in `requirements.txt`.
+
+---
+
+## Part F — Bootcamp Advanced RAG, Guardrails & LLM Gateway Questions
+
+### Interview Questions (Q77–Q90)
+
+**Q77. How does Vectorless RAG (PageIndex) work without chunking or a vector database?**  
+It builds a hierarchical JSON Table-of-Contents (ToC) tree of the document (`node_id`, `title`, `summary`, `children`). At query time, an LLM reasons over the compressed tree to select the exact `node_ids` likely to contain the answer, then reads those full sections intact—preserving tables and cross-references.
+
+**Q78. When should you pick Vectorless RAG (PageIndex) over Traditional Vector RAG—and how do you combine them?**  
+Pick PageIndex for 1–50 deep, structured documents (10-K filings, legal contracts, technical manuals) where chunking splits tables and cross-references. For large corpora (10,000+ docs), use a **Hybrid**: vector + BM25 search picks the top 3 documents, then PageIndex navigates inside each winning document.
+
+**Q79. What is Cache-Augmented Generation (CAG), and what are its two main patterns?**  
+(1) **KV/Prompt-Cache Preloading:** preload a bounded, stable corpus directly into the model's cached prompt prefix for 100% recall and zero retrieval errors. (2) **Semantic Response Cache (Hybrid CAG + RAG):** check a vector cache of prior `(query, answer)` pairs before invoking retrieval, cutting expected latency to $E[L] = h \cdot L_{\text{hit}} + (1 - h) \cdot L_{\text{rag}}$.
+
+**Q80. Why is a global unscoped semantic response cache a security vulnerability in enterprise RAG?**  
+If an HR user asks about salary bands and the answer is cached globally by query embedding alone, an engineer asking the same question gets a cache hit and reads restricted HR data. Always scope cache keys by `(tenant_id, user_role, doc_version)` plus a TTL.
+
+**Q81. Why does GraphRAG beat flat vector RAG on multi-hop and global corpus questions?**  
+Flat vector search retrieves isolated chunks similar to the query string. Multi-hop questions (e.g., `Person -> WORKS_AT -> Company -> ACQUIRED -> Startup`) require joining entities across separate documents—natural 2-hop graph traversal in Neo4j—and global corpus summaries benefit from graph community structure.
+
+**Q82. How do you make `GraphCypherQAChain` safe and accurate in production?**  
+(1) Use a **Few-Shot Cypher prompt** with verified `(question, cypher)` examples matching your exact schema; (2) enable `validate_cypher=True`; (3) connect with a **read-only Neo4j database role** so generated Cypher can never execute `DELETE`, `SET`, or `MERGE`.
+
+**Q83. How does Chain-of-Thought (CoT) RAG differ from Iterative Retrieval + Self-Reflection?**  
+CoT RAG decomposes the reasoning plan *upfront* (`plan_steps -> retrieve_per_step -> generate`). Iterative Retrieval + Self-Reflection discovers missing evidence *dynamically* after drafting an answer, refines the query, and loops until the critic passes or `max_iterations` is reached.
+
+**Q84. In Multi-Agent RAG (`8-multiagent.ipynb`), when do you use Network vs Supervisor vs Hierarchical Teams?**  
+- **Network (`Command(goto=...)`):** 2–3 peer agents handing off cleanly.  
+- **Supervisor:** 3–6 specialist retriever/writer agents coordinated by one central router.  
+- **Hierarchical Teams:** large organizations of agents where each sub-team (Research Team, Writing Team) has its own sub-supervisor so no single prompt holds 20+ tools.
+
+**Q85. How does Persistent RAG Memory (`ragmemory.ipynb`) avoid unnecessary retrieval on conversational turns?**  
+Bind the `retrieve` function as a tool in a `query_or_respond` node backed by a LangGraph checkpointer. On follow-ups like *"Summarize that in 3 bullets"*, the model answers directly from `MessagesState`; on new factual questions, it emits a standalone rewritten tool call.
+
+**Q86. Compare Unified CLIP Multimodal RAG vs Multi-Vector Summary Retriever for PDFs with charts and tables.**  
+Unified **CLIP** embeds text and images into one shared 512-dim space (great for visual similarity and diagrams, 100% local/free). **Multi-Vector Summary** uses a VLM to caption charts/tables into rich text, embeds those summaries, and fetches the original raw image/table at generation time—far better for dense numeric financial tables.
+
+**Q87. Why should tabular CSV/Excel files rarely be treated like ordinary prose chunks in RAG?**  
+Chunking a CSV destroys column context and cannot answer aggregations (*"average Q3 revenue by region"*). Either inject column headers into every row document for small lookup tables, or route aggregation queries to a read-only SQL / DataFrame tool.
+
+**Q88. Why combine Deterministic Guardrails with Model-Based Guardrails instead of using only one?**  
+Deterministic guardrails (regex PII/secret scrubbing, blocklists, Pydantic schemas) run in < 1 ms for $0 with 100% precision on known patterns. Model-based guardrails catch nuanced semantic attacks (indirect prompt injection, toxicity, off-topic drift) that regex cannot express.
+
+**Q89. What problems does an LLM Gateway (LiteLLM) solve that direct provider SDKs do not?**  
+One unified API across Groq, Hugging Face, Ollama, and OpenAI; automatic fallback chains during HTTP 429/503 outages; complexity-based routing (cheap fast model for simple queries, large model for complex reasoning); centralized PII guardrails; and unified cost/latency observability.
+
+**Q90. How does `langgraph.json` help debug complex Agentic RAG graphs?**  
+It exposes your compiled LangGraph app to LangGraph Studio and LangSmith so you can inspect every node's input/output state diff, checkpoint history, tool calls, and token latency visually—without scattering `print()` statements across nodes.
+
+---
+
+### Spot-the-Bug Scenarios (S44–S49)
+
+**S44 — Unscoped Semantic Cache Leak:**  
+*Bug:* `semantic_cache_lookup(query_vec, threshold=0.90)` searches one shared cache across all users without `user_role` or `doc_version`.  
+*Fix:* Partition cache entries by `(tenant_id, user_role, doc_version)` and enforce a TTL + cache invalidation hook when documents are superseded.
+
+**S45 — Zero-Shot Cypher Injection / Write Risk:**  
+*Bug:* `GraphCypherQAChain(..., allow_dangerous_requests=True)` connects to Neo4j as the default `neo4j` admin user with zero-shot prompting.  
+*Fix:* Use a **read-only** Neo4j database user, enable `validate_cypher=True`, and supply schema-matched Few-Shot Cypher examples.
+
+**S46 — Unbounded Self-Reflection Loop:**  
+*Bug:* `reflect_on_answer` routes back to `refine_query -> retrieve_docs` whenever `not state.is_complete`, with no iteration cap.  
+*Fix:* Track `iteration: int` in `IterativeRAGState` and halt cleanly at `max_iterations = 3`, returning the best partial answer plus explicit gaps.
+
+**S47 — Silent Chart Loss in PDF Ingestion:**  
+*Bug:* Using `PyPDFLoader` on slide decks or financial reports containing embedded charts and scanned tables.  
+*Fix:* Use `PyMuPDF` (`fitz`) to extract embedded images alongside text and index them with CLIP or a Multi-Vector VLM summary retriever.
+
+**S48 — Loose Semantic Cache Threshold (`0.75`):**  
+*Bug:* Setting semantic cache cosine threshold to `0.75` causes *"What is the refund window for electronics?"* to return the cached answer for *"What is the refund window for apparel?"*.  
+*Fix:* Keep semantic cache similarity strict ($\ge 0.92\text{–}0.95$) or require exact entity/keyword overlap alongside vector similarity.
+
+**S49 — Single-Provider Hard Dependency Without Fallbacks:**  
+*Bug:* Hardcoding one hosted model endpoint directly in every LangGraph node; a single 429 rate-limit spike takes down the whole app.  
+*Fix:* Route calls through a LiteLLM Gateway with a fallback chain (e.g., `groq/llama-3.3-70b-versatile -> groq/llama-3.1-8b-instant -> ollama/llama3.2`).
