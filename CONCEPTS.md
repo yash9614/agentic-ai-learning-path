@@ -116,3 +116,7 @@ See [reference/RAGAS-METRICS.md](reference/RAGAS-METRICS.md) for details.
 - [Retrieval as a Tool & Queued RAG](04-agentic-rag/RETRIEVAL-TOOLS-AND-QUEUED-RAG.md)
 - [Memory Agents, Voice Agents & Session State](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md)
 - [Diagrams & Decision Matrices](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md)
+
+- [LangChain Core Building Blocks](01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md)
+- [LangChain Tools, create_agent & Middleware](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md)
+- [CrewAI Crews & Flows](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md)

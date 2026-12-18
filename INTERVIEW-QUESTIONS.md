@@ -49,3 +49,5 @@ Production pipeline details: [reference/PRODUCTION-RAG-PIPELINE.md](reference/PR
 
 - [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) — 24 answered agent questions + 18 Spot-the-Bug scenarios from reference projects.
 - [08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md) — diagrams and decision tables.
+
+- [DEBUGGING-SCENARIOS.md — Part C](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-c--langchain--agentic-questions-from-the-telusko-course) — LangChain, middleware and CrewAI questions (Q25–Q42) + scenarios S19–S28.

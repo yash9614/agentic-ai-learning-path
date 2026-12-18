@@ -150,3 +150,56 @@ flowchart TD
 ---
 
 **Back to:** [Debugging & Interview Questions](DEBUGGING-SCENARIOS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [README](../README.md)
+
+## From the Telusko Course: LangChain, Middleware & CrewAI
+
+### 7. LangChain agent stack
+
+```mermaid
+flowchart TD
+    U[User message] --> MW[Middleware<br/>PII, prompt, routing]
+    MW --> A[create_agent loop]
+    A --> M[Chat model bound to tools]
+    M -->|tool_calls| T[Validated tools<br/>args_schema]
+    T -->|ToolMessage| A
+    M -->|final| SO[Structured response<br/>response_format]
+    CP[(Checkpointer<br/>thread_id)] <--> A
+```
+
+### 8. CrewAI flow driving crews
+
+```mermaid
+flowchart LR
+    S[start: receive topic] --> RC[Research crew]
+    RC --> WC[Writing crew]
+    WC --> SV[Save article]
+    ST[(Flow state<br/>topic, research, article)] <--> RC
+    ST <--> WC
+    P[(Persisted state<br/>@persist)] <--> ST
+```
+
+### 7b. Chain vs agent vs crew vs flow
+
+| Option | Control flow | Best for |
+|--------|--------------|----------|
+| LCEL chain | Fixed pipeline (`prompt \| model \| parser`) | Predictable transformations |
+| `create_agent` | Model-driven tool loop | Tool-using assistants |
+| LangGraph | Explicit state graph | Custom loops, HITL, complex state |
+| CrewAI crew | Role-based agents and tasks | Multi-agent collaboration |
+| CrewAI Flow | Event-driven steps with state | Orchestrating crews and business processes |
+
+### 8b. Middleware selection
+
+| Problem | Middleware |
+|---------|-----------|
+| Long conversations exceed context/cost | `SummarizationMiddleware` |
+| Flaky external tools | `ToolRetryMiddleware` |
+| Personal data in messages | `PIIMiddleware` (redact/mask/block) |
+| Cost: simple vs hard questions | Dynamic model routing with `wrap_model_call` |
+| Too many or sensitive tools | Dynamic tool selection |
+| Per-customer behaviour | `dynamic_prompt` + runtime context |
+| Track actions (tool count, refund started) | Custom `AgentMiddleware` with custom state |
+
+---
+
+**Back to:** [Debugging & Interview Questions](DEBUGGING-SCENARIOS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [README](../README.md)

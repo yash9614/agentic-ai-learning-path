@@ -26,4 +26,13 @@ Last synced with course repo: **23 Nov 2026** (Agents in LangGraph 21-11-2026 + 
 - Cloud deployment (M11)
 - FDE Capstone (M12)
 
+## LangChain, Middleware & CrewAI Guides (added later)
+
+The course repo now includes the CrewAI sessions (27-11 to 13-12-2026). Guides:
+
+- [LangChain Core Building Blocks](../01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md)
+- [LangChain Tools, create_agent & Middleware](../03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md)
+- [CrewAI Crews & Flows](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md)
+- [Source mapping](TELUSKO-AGENTIC-EXTRACT.md)
+
 Update this file when new session folders appear in the course repo.

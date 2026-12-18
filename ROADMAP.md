@@ -196,3 +196,10 @@ Practice from:
 - [Answered Questions & Debugging Scenarios](08-projects-and-interview/DEBUGGING-SCENARIOS.md)
 - [Diagrams & Decision Matrices](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md)
 - [Source mapping](reference/NRISH-AGENTIC-EXTRACT.md)
+
+## Telusko LangChain & CrewAI Guides
+
+- [LangChain Core Building Blocks](01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md)
+- [LangChain Tools, create_agent & Middleware](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md)
+- [CrewAI Crews & Flows](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md)
+- [Source mapping](reference/TELUSKO-AGENTIC-EXTRACT.md)

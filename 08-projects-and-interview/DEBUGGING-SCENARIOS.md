@@ -192,6 +192,119 @@ For each scenario: identify the symptom, the root cause, and the fix.
 
 🧪 Pick three scenarios, reproduce them in small scripts, and write root cause → fix.
 
+
+---
+
+## Part C — LangChain & Agentic Questions from the Telusko Course
+
+Grounded in [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python). Guides: [LangChain Core Building Blocks](../01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md) · [LangChain Tools, `create_agent` & Middleware](../03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md) · [CrewAI Crews & Flows](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md)
+
+**Q25. What does the `@tool` decorator use to build a tool's schema and description?**  
+The function name, type hints (argument schema) and docstring (description). Clear docstrings help the model choose the right tool.
+
+**Q26. After `bind_tools`, who executes the tool?**  
+Your code (or the agent runtime). The model only returns `tool_calls` with names, arguments and ids.
+
+**Q27. Why can `reply.content` be empty when tools are bound?**  
+The model chose to request a tool instead of answering. Check `reply.tool_calls`.
+
+**Q28. What is a `ToolMessage`, and why does it carry a `tool_call_id`?**  
+It holds a tool's result. The id links the result to the specific tool request, which matters when several tools are called in parallel.
+
+**Q29. How do you trace what a `create_agent` run did?**  
+Inspect `result["messages"]`: human message, AI messages with `tool_calls`, tool messages, and the final AI message. Or stream with `stream_mode="updates"`.
+
+**Q30. Why return a message like "No order found" instead of raising inside a tool?**  
+The model can read the message and respond or retry sensibly; an unhandled exception can break the run.
+
+**Q31. What does `response_format` give an agent?**  
+A structured final result in `result["structured_response"]`, e.g. `intent`, `action_taken`, `needs_human`, which application code can use directly.
+
+**Q32. What is agent middleware?**  
+Hooks around the agent loop (`before_model`, `wrap_model_call`, `after_model`, `wrap_tool_call`, `dynamic_prompt`) for logging, routing, guardrails, retries, summarisation and PII handling without rewriting the agent.
+
+**Q33. How can middleware reduce cost?**  
+Route simple questions to a cheaper model and harder ones to a stronger model with `wrap_model_call`; summarise long histories.
+
+**Q34. How can dynamic tool selection improve safety?**  
+Offer only relevant tools for each request, so sensitive tools (refunds, cancellations) are not available unless needed. Keyword rules must be tested.
+
+**Q35. What is runtime context in `create_agent`?**  
+Per-invocation data (e.g. customer plan) passed with `context=` and declared by `context_schema`; dynamic prompts can use it without putting it in messages.
+
+**Q36. Redact vs mask vs block in PII middleware?**  
+Redact replaces the value with a placeholder, mask hides part of it, block stops the request (raising `PIIDetectionError`).
+
+**Q37. Why validate tool arguments with Pydantic `args_schema`?**  
+Invalid values (negative amounts, unsupported options) are rejected before the tool runs, and field descriptions guide the model.
+
+**Q38. `JsonOutputParser` vs structured output?**  
+`JsonOutputParser` parses JSON text but does not enforce a schema; structured output validates against a Pydantic model or schema.
+
+**Q39. What is the difference between a CrewAI crew and a flow?**  
+A crew coordinates agents and tasks with a process. A flow orchestrates steps with events (`@start`, `@listen`, `@router`), state and persistence, and can run crews inside steps.
+
+**Q40. What do `and_` and `or_` do in CrewAI Flows?**  
+`and_` waits for all listed steps before continuing; `or_` continues when any listed step finishes.
+
+**Q41. How do CrewAI guardrails work?**  
+A guardrail function validates a task's output; if invalid, the task can be retried up to `guardrail_max_retries`.
+
+**Q42. Knowledge sources vs RAG tool in CrewAI?**  
+Knowledge sources are ingested and retrieved by CrewAI automatically; a RAG tool wraps your own retrieval so you control indexing and search.
+
+### Spot the Bug — Telusko-based scenarios
+
+**S19. Tool loop counter never increases.**  
+*Symptom:* Step numbers stay at 1; a planned step limit never triggers.  
+*Cause:* `step += 1` is outside the `while` loop.  
+*Fix:* Indent the increment inside the loop, or use `for step in range(...)`.
+
+**S20. Agent ignores tool results.**  
+*Symptom:* The model repeats tool calls or answers without the data.  
+*Cause:* Tool results were not appended as `ToolMessage`s linked to the call id.  
+*Fix:* Append each tool result message before calling the model again.
+
+**S21. Tool receives invalid arguments.**  
+*Symptom:* Negative amount or unsupported currency causes wrong output or errors.  
+*Cause:* No input validation.  
+*Fix:* Add a Pydantic `args_schema` with constraints and allowed values.
+
+**S22. Conversation memory disappears between turns.**  
+*Symptom:* Agent forgets the user's name.  
+*Cause:* No checkpointer, a new `thread_id` each turn, or `InMemorySaver` lost after restart.  
+*Fix:* Use a checkpointer, reuse the thread id, and use persistent storage in production.
+
+**S23. Dynamic model routing never picks the strong model.**  
+*Symptom:* Hard questions go to the cheap model.  
+*Cause:* The latest message is a tool result, so keyword checks miss the user's question.  
+*Fix:* Find the latest `HumanMessage`, as the course middleware does.
+
+**S24. Dynamic tool selection hides a needed tool.**  
+*Symptom:* User asks about a refund in unusual words and the agent cannot start it.  
+*Cause:* Keyword list does not match the phrasing.  
+*Fix:* Broaden rules, use intent classification, or include safe fallback tools.
+
+**S25. PII still reaches the model.**  
+*Symptom:* Phone numbers appear in model input.  
+*Cause:* Built-in detector does not match the local phone format.  
+*Fix:* Add a custom `detector` for that format and test with real examples.
+
+**S26. Summary loses important details.**  
+*Symptom:* Agent forgets IDs mentioned early.  
+*Cause:* Aggressive summarisation; important facts compressed away.  
+*Fix:* Tune `trigger`/`keep`, store key facts in custom state or long-term memory.
+
+**S27. CrewAI flow file has duplicated classes.**  
+*Symptom:* Confusing behaviour or errors when editing.  
+*Cause:* Imports and classes pasted twice; first copy has a `quanity` typo.  
+*Fix:* Keep a single definition and run a linter to catch duplicate definitions and typos.
+
+**S28. HITL flow cannot resume later.**  
+*Symptom:* Approval requested via console `input()` blocks the process.  
+*Cause:* Demo-style synchronous input without persistence.  
+*Fix:* Use persisted flow state or durable checkpoints and asynchronous approval.
+
 ---
 
 **Back to:** [Interview Question Bank](INTERVIEW-QUESTIONS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [README](../README.md)
