@@ -79,3 +79,5 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## Bootcamp Round 3: Workflow Patterns, Claude Code Agents & Tool Serving
 
 - [WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md](WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md) — prompt chaining, parallelization, routing, orchestrator-worker (`Send` + reducer) and evaluator-optimizer walkthroughs; Claude Code harness (`CLAUDE.md`, skills, subagents, hooks, plugins, agent teams); PageIndex as agent tools; MCP multi-transport client; LangServe.
+
+**Worked patterns:** [CREWAI-CORE-PATTERNS-WORKED.md](CREWAI-CORE-PATTERNS-WORKED.md)
