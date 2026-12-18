@@ -203,3 +203,10 @@ Practice from:
 - [LangChain Tools, create_agent & Middleware](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md)
 - [CrewAI Crews & Flows](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md)
 - [Source mapping](reference/TELUSKO-AGENTIC-EXTRACT.md)
+
+## Sourangshu Pal LangChain Tutorials
+
+- [LangChain Runnables, Loaders & External Retrievers](01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md)
+- [LangChain Agents: ReAct to Deep Agents](03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md)
+- [Interview questions Q55–Q76 & scenarios S34–S43](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials)
+- [Source mapping](reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md)

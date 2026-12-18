@@ -119,3 +119,14 @@ Related repos: [generative-ai-learning-path](https://github.com/yash9614/generat
 ---
 
 **Next step:** Open [ROADMAP.md](ROADMAP.md).
+
+## LangChain Materials from the Sourangshu Pal (Krish Naik Academy) Tutorials
+
+Guides from [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials):
+
+| Guide | Topic |
+|-------|-------|
+| [01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md](01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md) | Package layout, Documents & metadata, Runnable interface, `RunnablePassthrough`/`RunnableParallel`, document loaders, splitters, vector stores, arXiv/Wikipedia/Tavily retrievers, local Ollama RAG |
+| [03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md](03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md) | Agent evolution, legacy ReAct vs tool calling, safe calculator tools, structured output, memory, HITL & summarization middleware, agent architectures, Deep Agents |
+| [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part E](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials) | LangChain interview questions Q55–Q76 + Spot-the-Bug scenarios S34–S43 |
+| [reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md](reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md) | Source-to-guide mapping and pitfalls |

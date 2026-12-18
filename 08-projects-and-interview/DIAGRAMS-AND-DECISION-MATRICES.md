@@ -234,3 +234,49 @@ flowchart LR
 | Fast Router / Grader / Intent | `ChatOpenAI("gpt-4o-mini")` | `ChatGroq(model="llama-3.1-8b-instant", temperature=0)` |
 | Grounded Answer / Supervisor | `ChatOpenAI("gpt-4o-mini" / "gpt-4o")` | `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)` |
 | Vector + FTS + RBAC Store | Chroma (local) / Postgres + pgvector (prod) | Same! Both are free & open source |
+
+## From the Sourangshu Pal LangChain Tutorials
+
+### Human-in-the-loop approval with `HumanInTheLoopMiddleware`
+
+```mermaid
+sequenceDiagram
+    participant U as User / Reviewer
+    participant A as create_agent
+    participant C as Checkpointer
+    participant T as Gated tool
+    U->>A: invoke(question, thread_id)
+    A->>A: Model proposes gated tool call
+    A->>C: Save paused state for thread_id
+    A-->>U: interrupts (approve / edit / reject)
+    U->>A: Command(resume=decision), same thread_id
+    A->>C: Load paused state
+    alt approved or edited
+        A->>T: Execute tool
+        T-->>A: Result
+    else rejected
+        A->>A: Skip tool, explain
+    end
+    A-->>U: Final answer
+```
+
+### Choosing a retriever source
+
+| Need | Retriever | Watch out for |
+|------|-----------|---------------|
+| Private documents you indexed | Vector store retriever (FAISS, Chroma, pgvector) | Stale index, metadata filtering |
+| Academic papers | `ArxivRetriever` | Latency, abstracts only |
+| General knowledge / definitions | `WikipediaRetriever` | Outdated pages, language |
+| Current events / live web | `TavilySearchAPIRetriever` | API key, cost, untrusted content |
+| Private + general knowledge | Vector retriever + external retrievers via `RunnableParallel` | Duplicates, conflicting sources |
+
+### Choosing an agent harness
+
+| Need | Choice |
+|------|--------|
+| Learning how agents reason | Legacy prompt-based ReAct (study only) |
+| Most tool-using assistants | `create_agent` + middleware |
+| Approval, retries, summarization, limits | `create_agent` + middleware |
+| Long, open-ended, multi-step work | `create_deep_agent` |
+| Custom control flow, branching graphs | LangGraph directly |
+| Role-based collaboration | CrewAI crews/flows or supervisor pattern |

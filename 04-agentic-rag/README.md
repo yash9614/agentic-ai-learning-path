@@ -115,3 +115,9 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 | [SECURE-ENTERPRISE-RAG-ARCHITECTURE.md](SECURE-ENTERPRISE-RAG-ARCHITECTURE.md) | Single-DB Postgres + pgvector (4 tables), pre-retrieval SQL RBAC, document versioning & content-hash deduplication, freshness & superseded warnings, audit logging, PII redaction, prompt/indirect injection defense |
 | [RETRIEVAL-TOOLS-AND-QUEUED-RAG.md](RETRIEVAL-TOOLS-AND-QUEUED-RAG.md) | Retrieval tools, queued RAG (FastAPI + RQ), multi-source and DataFrame agents |
 | [scripts/verify_rag_concepts.py](../scripts/verify_rag_concepts.py) | Offline Python verification script (zero API keys) checking every formula, BM25+RRF, eval metrics, quote grounding, RBAC, and PII redaction |
+
+## Sourangshu Pal LangChain Tutorials — Ingestion & External Retrievers
+
+- [LangChain Runnables, Loaders & External Retrievers](../01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md) — loaders, splitters, vector stores, arXiv/Wikipedia/Tavily retrievers, multi-source RAG with `RunnableParallel`, and local Ollama RAG.
+- Fusion retrieval, reranking, query transformations and RAGAS in the reference overlap the guides above; interview angles are in [Part E](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials) (Q73–Q76).
+- [Source mapping](../reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md)

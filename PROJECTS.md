@@ -54,3 +54,14 @@ Details: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-intervi
 | **High** | CrewAI flow with routing and persistence | CrewAI crews + flows | [CrewAI Crews & Flows](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md) |
 
 Details: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-interview/MUST-DO-PROJECTS.md#from-the-telusko-langchain--crewai-sessions).
+
+## From the Sourangshu Pal LangChain Tutorials
+
+| Priority | Project | Tech | Guide |
+|----------|---------|------|-------|
+| **Medium** | Document ingestion pipeline | Loaders (PDF, CSV, JSON) + splitters + metadata | [Runnables, Loaders & Retrievers](01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md) |
+| **Medium** | Multi-source research RAG | Wikipedia/arXiv/Tavily retrievers + `RunnableParallel` | [External retrievers §7](01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md#7-external-index-retrievers) |
+| **High** | Approval-gated store assistant | `create_agent` + HITL middleware + checkpointer + structured output | [Agents: ReAct to Deep Agents](03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md) |
+| **Medium** | Deep research agent | `deepagents` planning, filesystem, subagents | [Deep Agents §8](03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md#8-deep-agents) |
+
+Details: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-interview/MUST-DO-PROJECTS.md#from-the-sourangshu-pal-langchain-tutorials).
