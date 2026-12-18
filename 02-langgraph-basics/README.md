@@ -56,3 +56,5 @@ Build a graph with parallel nodes + a reducer, then add a subgraph with its own 
 ## Bootcamp Round 4: Conversation Memory & State Schemas
 
 - [CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md](CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md) — `RunnableWithMessageHistory` with `session_id`, managing history with `trim_messages`, RAG with persistent memory using `MemorySaver` and `thread_id`, and TypedDict vs dataclass vs Pydantic state schemas.
+
+**Worked patterns:** [LANGGRAPH-CORE-PATTERNS-WORKED.md](LANGGRAPH-CORE-PATTERNS-WORKED.md)
