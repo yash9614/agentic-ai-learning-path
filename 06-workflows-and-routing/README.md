@@ -61,3 +61,9 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## New: CrewAI Crews & Flows
 
 [CREWAI-CREWS-AND-FLOWS.md](CREWAI-CREWS-AND-FLOWS.md) — agents, tasks, crews, sequential vs hierarchical processes, tools, guardrails and structured output, memory and knowledge sources, Flows (`@start`, `@listen`, `@router`, `and_`/`or_`, HITL, `@persist`), and the full-stack CrewAI support project.
+
+---
+
+## Telusko Advanced LangGraph & Capstone Guide
+
+- [LANGGRAPH-ADVANCED-AND-FINAL-PROJECT.md](LANGGRAPH-ADVANCED-AND-FINAL-PROJECT.md) — 21 progressive LangGraph agent scripts (streaming modes, HITL, supervisor, handoffs, orchestrator-workers, deep agent) + full-stack Meal Planner Kitchen Team capstone (supervisor + pgvector RAG + MCP + Postgres memory).
