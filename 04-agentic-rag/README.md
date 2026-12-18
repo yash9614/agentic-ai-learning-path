@@ -142,3 +142,5 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 
 - [QUERY-TRANSFORMS-AND-RETRIEVAL-STRATEGIES.md](QUERY-TRANSFORMS-AND-RETRIEVAL-STRATEGIES.md) — notebook-level walkthrough of query expansion, decomposition, HyDE, hybrid `EnsembleRetriever` (weighted RRF), LLM listwise reranking and MMR.
 - [CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md](CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md) — the actual nodes, structured graders and conditional edges of the Corrective, Adaptive and Agentic RAG notebooks.
+
+**Advanced patterns & failures:** [ADVANCED-RAG-PATTERNS-AND-FAILURES.md](ADVANCED-RAG-PATTERNS-AND-FAILURES.md)
