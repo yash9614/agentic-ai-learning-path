@@ -51,3 +51,7 @@ Production pipeline details: [reference/PRODUCTION-RAG-PIPELINE.md](reference/PR
 - [08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md) — diagrams and decision tables.
 
 - [DEBUGGING-SCENARIOS.md — Part C](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-c--langchain--agentic-questions-from-the-telusko-course) — LangChain, middleware and CrewAI questions (Q25–Q42) + scenarios S19–S28.
+
+## From the Sourangshu Pal (Krish Naik Academy) LangChain Tutorials
+
+Answered questions Q55–Q76 (Runnables, loaders, splitters, vector stores, external retrievers, legacy ReAct vs tool calling, `create_agent` memory and structured output, HITL and summarization middleware, Deep Agents, fusion/reranking/query transforms, RAGAS) and Spot-the-Bug scenarios S34–S43: [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part E](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials). Source mapping: [reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md](reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md).

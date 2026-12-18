@@ -382,3 +382,127 @@ Use **PostgreSQL + pgvector** in Docker, local **Hugging Face** embeddings (`BAA
 *Bug:* The prompt says *"Include citations like [1]"* and trusts whatever the model outputs.  
 *Why it breaks:* Models often fabricate plausible-sounding quotes or point `[1]` at a chunk that doesn't contain the claim.  
 *Fix:* Require structured `Citation(chunk_number, quote)`, verify `normalise(quote) in normalise(chunk.content)` in Python, retry once on failure, and flag ungrounded answers.
+
+## Part E — LangChain Questions from the Sourangshu Pal (Krish Naik Academy) Tutorials
+
+Sources: [LangChain Runnables, Loaders & External Retrievers](../01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md), [LangChain Agents: ReAct to Deep Agents](../03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md), [source map](../reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md).
+
+### Interview Questions (Q55–Q76)
+
+**Q55. What is a Runnable, and which methods does every Runnable share?**  
+A Runnable is the common interface behind prompts, models, parsers, retrievers and chains. Every one supports `invoke` (one input), `batch` (many inputs, can run in parallel), `stream` (output chunks), and async `ainvoke`/`abatch`/`astream`. Because the interface is uniform, components compose with `|` and anything you build (for example a whole RAG chain) can itself be invoked, batched or streamed.
+
+**Q56. What does a dict of runnables do in `{"context": retriever | format_docs, "question": RunnablePassthrough()}`?**  
+The dict runs each value on the same input and returns a dict with those keys, which matches the prompt's variables. `retriever | format_docs` turns the question into context text; `RunnablePassthrough()` forwards the question unchanged as `question`. Gotcha: if the prompt expects other variable names, the chain fails or the prompt gets the wrong values.
+
+**Q57. When would you use `RunnableParallel`?**  
+When several independent steps should run on the same input and their results should be combined, for example querying a Wikipedia retriever and an arXiv retriever at once, then merging documents. It reduces latency compared with calling each sequentially. Gotcha: merging without deduplication can flood the context with repeated or conflicting passages.
+
+**Q58. `.load()` vs `.lazy_load()` on a document loader?**  
+`.load()` returns the full list of documents in memory. `.lazy_load()` is a generator that yields documents one at a time, which is better for large PDFs or many files. Gotcha: a lazy generator can only be consumed once; convert to a list if you need to iterate again.
+
+**Q59. How do you load only specific fields from nested JSON with LangChain?**  
+Use `JSONLoader` with a **jq** expression, for example `jq_schema=".articles[]"` for each article or `jq_schema=".articles[].content"` for only the content. It requires the `jq` Python package. Gotcha: a wrong jq path silently returns empty or unexpected documents, so inspect the first few results.
+
+**Q60. Why prefer `RecursiveCharacterTextSplitter` as the default splitter?**  
+It tries a list of separators in order (paragraphs, then lines, then sentences, then words) and only falls back to smaller units when a chunk is still too large. This keeps semantically related text together better than a single-separator `CharacterTextSplitter`. For code use `from_language(Language.PYTHON, ...)` so splits follow code structure; for HTML use `HTMLHeaderTextSplitter` to keep sections and header metadata.
+
+**Q61. What does chunk overlap do, and what is the trade-off?**  
+Overlap repeats some characters between neighbouring chunks so information split across a boundary is still present in at least one chunk. The cost is more chunks, more storage, more embedding cost, and duplicate passages in results. Typical overlap is a small fraction of chunk size (for example 100–200 characters for 1000-character chunks).
+
+**Q62. InMemoryVectorStore vs FAISS vs Chroma — how do you choose?**  
+`InMemoryVectorStore`: simplest, good for demos and tests, lost when the process ends. **FAISS**: fast local similarity search, can be saved and loaded from disk. **Chroma**: easy persistence with `persist_directory` and metadata filtering. Trade-offs: persistence needs, scale, filtering features, and operational complexity. For multi-user production systems, a database-backed store (for example pgvector) is often easier to manage.
+
+**Q63. Why does loading a saved FAISS index require `allow_dangerous_deserialization=True`?**  
+The saved docstore is loaded with **pickle**, and unpickling can execute arbitrary code if the file is malicious. The flag forces you to acknowledge this. Only load indexes you created or trust; never load an index downloaded from an untrusted source.
+
+**Q64. ArxivRetriever vs WikipediaRetriever vs TavilySearchAPIRetriever — when do you use each?**  
+**arXiv** for academic papers and research questions. **Wikipedia** for general knowledge and definitions (can set language with `lang`). **Tavily** for real-time web results such as news or current prices (needs `TAVILY_API_KEY` and costs per call). Combine with a vector-store retriever for your private data, limit `k`, cache repeated queries, and keep source attribution.
+
+**Q65. How do you combine multiple external sources in one RAG chain?**  
+Use `RunnableParallel` over the retrievers, merge and format the documents, and feed the merged context into the prompt: `{"context": multi | format_docs, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser()`. Gotchas: different sources can contradict each other, so ask the model to cite sources; external content is untrusted and may contain prompt injection.
+
+**Q66. What is the difference between prompt-based ReAct and native tool calling?**  
+Prompt-based ReAct (legacy `AgentExecutor` + `create_react_agent`) makes the model write Thought/Action text that code parses. Formatting deviations break parsing, instructions are repeated each step, and arguments are not validated. Native tool calling returns structured `tool_calls` with tool name and typed arguments, so the harness executes them reliably. Legacy APIs now live in `langchain_classic`.
+
+**Q67. Why is an `eval`-based calculator tool a risk in an agent, even with a character allow-list?**  
+The tool input comes from a model that can be influenced by user input or retrieved text. A character allow-list blocks names and imports, but `eval` still executes arbitrary expressions built from allowed characters, can be expensive, and encourages unsafe patterns. Prefer parsing with `ast.parse` and evaluating only numeric constants and arithmetic operators.
+
+**Q68. How do you give a `create_agent` agent memory across turns?**  
+Pass a `checkpointer` (for example `InMemorySaver()`) when creating the agent and pass `config={"configurable": {"thread_id": "..."}}` on each call. The checkpointer stores the message state per thread. Gotchas: reusing one thread id for different users mixes conversations; `InMemorySaver` is lost on restart, so use a persistent checkpointer in production.
+
+**Q69. Where do you read structured output from a `create_agent` result?**  
+Set `response_format=SomePydanticModel`; the validated object is returned under `result["structured_response"]`. Downstream code should use it instead of parsing the last message text. Gotcha: if the model fails to produce valid structured output, handle the error rather than assuming the key exists.
+
+**Q70. How does `HumanInTheLoopMiddleware` pause and resume an agent?**  
+`interrupt_on={"tool_name": True}` makes the agent pause before calling that tool. With `version="v2"`, the pause is reported on `result.interrupts`. A human approves, edits or rejects; the run resumes by invoking with `Command(resume={"decisions": [{"type": "approve"}]})` using the **same thread id**. A checkpointer is required because the paused state must be saved.
+
+**Q71. What do `trigger` and `keep` mean in `SummarizationMiddleware`?**  
+`trigger=("messages", 8)` starts summarization when the history exceeds 8 messages; `keep=("messages", 4)` keeps the 4 most recent messages verbatim and replaces older ones with a summary. Trade-off: lower token usage and longer conversations vs losing details from older messages. Other trigger units (tokens) can be used depending on version.
+
+**Q72. What does a deep agent add on top of `create_agent`?**  
+Planning (`write_todos`), a virtual filesystem (`write_file`, `read_file`, `ls`) to offload intermediate results, subagents via a `task` tool with isolated context, and context management. It is built on LangChain and LangGraph. Use `create_agent` first; move to deep agents for long, open-ended, multi-step work.
+
+**Q73. Fusion retrieval in the reference normalizes BM25 and vector scores with min-max and combines them with `alpha`. What are the trade-offs vs RRF?**  
+Score-based fusion needs scores on a common scale; min-max normalization depends on the min and max of the current result set, so it is sensitive to outliers and the candidate count. `alpha` weights keyword vs semantic. **RRF** uses only ranks, so it avoids scale issues and is more robust, but it ignores how much better one result scored than another.
+
+**Q74. LLM reranking vs cross-encoder reranking?**  
+The reference uses an LLM to rate each document's relevance (structured `relevance_score`) and a `CrossEncoder` model to score query–document pairs. LLM reranking is flexible and needs no extra model but is slower and costs per document. Cross-encoders are usually faster and cheaper at scale and give consistent scores, but need a suitable model. Both are applied to a candidate set retrieved cheaply first.
+
+**Q75. Query rewriting vs step-back prompting vs sub-query decomposition?**  
+**Rewriting** reformulates a vague or poorly worded query. **Step-back** asks a broader question to retrieve background context. **Decomposition** splits a complex, multi-part question into simpler sub-queries whose results are combined. Each adds an LLM call (latency and cost). The reference implements these with the legacy `LLMChain`; in modern LangChain use `prompt | llm`.
+
+**Q76. How do RAGAS faithfulness and answer relevancy differ?**  
+**Faithfulness**: the answer's claims are supported by the retrieved context (extract claims, verify against context, score the supported fraction) — detects hallucination relative to context. **Answer relevancy**: the answer addresses the question, estimated by generating questions from the answer and comparing them with the original question — detects off-topic or incomplete answers. An answer can be faithful but irrelevant, or relevant but unfaithful.
+
+### Spot the Bug — Sourangshu Pal tutorial-based scenarios (S34–S43)
+
+**S34 — Resuming a HITL interrupt on a new thread:**  
+*Bug:* The agent pauses on `thread_id="hitl-demo"`, and the approval is sent with `cfg={"configurable": {"thread_id": "hitl-approve"}}`.  
+*Why it breaks:* The paused state lives under the original thread; the new thread has nothing to resume, so the approval is lost or errors.  
+*Fix:* Resume with the same `thread_id` and `Command(resume={"decisions": [{"type": "approve"}]})`.
+
+**S35 — HITL middleware without a checkpointer:**  
+*Bug:* `create_agent(model=llm, tools=[send_notification], middleware=[HumanInTheLoopMiddleware(interrupt_on={"send_notification": True})])` with no `checkpointer`.  
+*Why it breaks:* There is no saved state to resume from after the interrupt.  
+*Fix:* Add `checkpointer=InMemorySaver()` (or a persistent checkpointer) and pass a `thread_id`.
+
+**S36 — Reading structured output from the last message:**  
+*Bug:* `brief = ResearchBrief.model_validate_json(result["messages"][-1].content)` when the agent was created with `response_format=ResearchBrief`.  
+*Why it breaks:* The validated object is in `result["structured_response"]`; the last message content may be empty or not JSON.  
+*Fix:* `brief = result["structured_response"]`.
+
+**S37 — Retriever output fed straight into a string prompt:**  
+*Bug:* `rag_chain = {"context": retriever, "question": RunnablePassthrough()} | prompt | llm`, where the prompt template expects `context` as text.  
+*Why it breaks:* `retriever` returns a list of `Document` objects, not a string, so the prompt gets a list representation.  
+*Fix:* `"context": retriever | format_docs`, where `format_docs` joins `doc.page_content`.
+
+**S38 — Loading an untrusted FAISS index:**  
+*Bug:* `FAISS.load_local("downloaded_index", embeddings, allow_dangerous_deserialization=True)` on an index from an unknown source.  
+*Why it breaks:* Loading unpickles data, which can execute arbitrary code.  
+*Fix:* Only load indexes you built or trust; otherwise rebuild the index from source documents.
+
+**S39 — Calculator tool with `eval`:**  
+*Bug:* `return str(eval(expression))` in a tool, relying on a character allow-list.  
+*Why it breaks:* It executes model-provided expressions with Python's evaluator; allow-lists are easy to get wrong and the approach is unsafe by default.  
+*Fix:* Parse with `ast.parse(expression, mode="eval")` and evaluate only numeric constants and arithmetic operators.
+
+**S40 — Deprecated retriever API:**  
+*Bug:* `docs = retriever.get_relevant_documents(query)` in LangChain 1.0+.  
+*Why it breaks:* Retrievers are Runnables; the old method is deprecated or removed.  
+*Fix:* `docs = retriever.invoke(query)`.
+
+**S41 — Tool reads data from a relative path:**  
+*Bug:* `lookup_product` calls `pd.read_csv("sample_data/products.csv")`, and the app is started from a different working directory.  
+*Why it breaks:* The relative path resolves against the current working directory, so the tool raises `FileNotFoundError` in production.  
+*Fix:* Build the path from the module location, for example `Path(__file__).parent / "sample_data" / "products.csv"`, or load the data once at startup.
+
+**S42 — Product lookup drops short keywords:**  
+*Bug:* `words = [w for w in query.lower().split() if len(w) >= 4]` in `lookup_product`.  
+*Why it breaks:* Queries like "TV", "USB" or "PC" produce no words, so the tool reports no products even when matches exist.  
+*Fix:* Lower the minimum length, keep known short terms, or use token/substring matching with normalization.
+
+**S43 — Legacy import on LangChain 1.0:**  
+*Bug:* `from langchain.chains import LLMChain` or `from langchain.agents import initialize_agent` copied from an older tutorial.  
+*Why it breaks:* These moved to `langchain_classic` or were removed, causing `ImportError`.  
+*Fix:* Use `prompt | llm` for chains and `from langchain.agents import create_agent` for agents; pin versions in `requirements.txt`.

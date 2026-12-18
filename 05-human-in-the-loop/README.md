@@ -40,3 +40,5 @@ Add an approval interrupt to a sensitive tool, then make the same graph survive 
 ## Related
 
 - Approval gates belong on sensitive tools — see the [`run_command` safety warning](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md#3-lessons-and-pitfalls-from-the-reference) and the [tool safety checklist](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md#6-tool-safety-checklist).
+
+- LangChain middleware approval: [`HumanInTheLoopMiddleware` pause and resume](../03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md#human-in-the-loop-approval) (`interrupt_on`, `version="v2"`, `Command(resume=...)`, same `thread_id`).

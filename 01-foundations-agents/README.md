@@ -60,3 +60,7 @@ Agents are not magic. They are loops: think → act → observe → think again,
 ## New: LangChain Core Building Blocks
 
 [LANGCHAIN-CORE-BUILDING-BLOCKS.md](LANGCHAIN-CORE-BUILDING-BLOCKS.md) — raw HTTP vs SDK vs LangChain chat models, messages and usage metadata, prompt templates, output parsers, LCEL `|` chains, Hugging Face/Ollama models, streaming, image input, and Pydantic validation for agent data (Telusko LangChain sessions).
+
+## New: LangChain Runnables, Document Loaders & External Retrievers
+
+[LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md](LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md) — LangChain 1.0 package layout, Documents and metadata, the Runnable interface (`invoke`/`batch`/`stream`/async), `RunnablePassthrough` and `RunnableParallel` in RAG chains, document loaders (`load` vs `lazy_load`, JSON jq), splitter choices, vector stores, arXiv/Wikipedia/Tavily retrievers, multi-source RAG, and local Ollama RAG (Sourangshu Pal tutorials).

@@ -113,3 +113,25 @@ See [PRODUCTION-RAG-GUIDE.md](https://github.com/yash9614/generative-ai-learning
 ### 21. CrewAI Flow with Routing and Persistence
 **Guide:** [CREWAI-CREWS-AND-FLOWS.md](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md)  
 **Deliverable:** A flow that classifies a request, routes to specialised crews, adds an approval step, and resumes from persisted state.
+
+## From the Sourangshu Pal LangChain Tutorials
+
+### 22. Document Ingestion Pipeline
+**Guide:** [LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md](../01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md)  
+**Deliverable:** Load PDF, CSV and JSON sources (use `lazy_load` for large files), keep `source`/`page` metadata, compare two splitters with and without overlap, and index into Chroma.
+
+### 23. Multi-Source Research RAG
+**Guide:** [External retrievers §7](../01-foundations-agents/LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md#7-external-index-retrievers)  
+**Deliverable:** An LCEL RAG chain over Wikipedia and arXiv with `RunnableParallel`, merged and deduplicated context, source citations, error handling and caching.
+
+### 24. Approval-Gated Store Assistant
+**Guide:** [LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md](../03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md)  
+**Deliverable:** A `create_agent` assistant with product lookup, a safe AST calculator, `HumanInTheLoopMiddleware` on a notification tool, approve/edit/reject on the same thread, and a structured summary.
+
+### 25. Deep Research Agent
+**Guide:** [Deep Agents §8](../03-react-and-tool-calling/LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md#8-deep-agents)  
+**Deliverable:** A deep agent that plans with todos, writes intermediate notes to its virtual filesystem, delegates a subtask to a subagent, and returns a structured brief; compare cost and steps with plain `create_agent`.
+
+### 26. LangChain Interview Drill
+**Guide:** [DEBUGGING-SCENARIOS.md — Part E](DEBUGGING-SCENARIOS.md#part-e--langchain-questions-from-the-sourangshu-pal-krish-naik-academy-tutorials)  
+**Deliverable:** Answer Q55–Q76 out loud and fix scenarios S34–S43, writing root cause → fix for each.

@@ -55,3 +55,7 @@ Build a ReAct agent with at least two tools. Add conditional routing so it stops
 ## New: LangChain Tools, `create_agent` & Middleware
 
 [LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md](LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md) — why tools, `@tool` and `args_schema`, `bind_tools`, the manual tool loop, `create_agent`, memory with `thread_id`, streaming steps, structured output, and middleware (hooks, dynamic model/prompt/tools, summarisation, tool retry, PII, custom state).
+
+## New: LangChain Agents — From ReAct to Deep Agents
+
+[LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md](LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md) — agent evolution (legacy `AgentExecutor`/prompt ReAct → `create_agent` → deep agents), store-assistant tools, the `eval` calculator pitfall and an AST-based alternative, trace inspection, structured output with `structured_response`, memory with checkpointers, HITL and summarization middleware, streaming, agent architectures, and Deep Agents planning/filesystem/subagents (Sourangshu Pal tutorials).
