@@ -2,7 +2,7 @@
 
 Maps session folders in [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) to the stages in this learning path.
 
-Last synced with course repo: **18 Dec 2026** (CrewAI sessions fully present through 13-12-2026; later modules A2A / Security / Observability / Cloud still upcoming as folders).
+Last synced with course repo: **18 Dec 2026** (detailed notes key concepts added).
 
 ## Stage Mapping
 
