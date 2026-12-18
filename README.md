@@ -80,6 +80,20 @@ Guides adapted from the agent-related parts of [Nrish_Karik_SataDience](https://
 
 ---
 
+## LangChain & Agentic Materials from the Telusko Course Repo
+
+Guides from [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python), focused on LangChain and agent engineering:
+
+| Guide | Topic |
+|-------|-------|
+| [01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md](01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md) | Models, messages, prompts, parsers, LCEL, streaming, Pydantic |
+| [03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md) | Tools, tool loop, `create_agent`, memory, structured output, middleware |
+| [06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md) | CrewAI crews, guardrails, knowledge, flows, full-stack project |
+| [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part C](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-c--langchain--agentic-questions-from-the-telusko-course) | Interview questions + Spot-the-Bug scenarios |
+| [reference/TELUSKO-AGENTIC-EXTRACT.md](reference/TELUSKO-AGENTIC-EXTRACT.md) | Source-to-guide mapping |
+
+---
+
 ## Extra References (optional)
 
 - [reference/BODE-CASICS-AIGEN-EXTRACT.md](reference/BODE-CASICS-AIGEN-EXTRACT.md) — Best materials from bode_casics_aigen (LangGraph crash course, CrewAI, MCP exercise, projects)
@@ -91,6 +105,7 @@ Guides adapted from the agent-related parts of [Nrish_Karik_SataDience](https://
 - [reference/5-STAR-MUST-DOS.md](reference/5-STAR-MUST-DOS.md) — Highest-ROI external projects
 - [reference/PYTHON-FOR-GENAI-CONCEPTS.md](reference/PYTHON-FOR-GENAI-CONCEPTS.md) — Clean handbook extract
 - [reference/NRISH-AGENTIC-EXTRACT.md](reference/NRISH-AGENTIC-EXTRACT.md) — Agentic materials from Nrish_Karik_SataDience
+- [reference/TELUSKO-AGENTIC-EXTRACT.md](reference/TELUSKO-AGENTIC-EXTRACT.md) — LangChain, middleware & CrewAI from the Telusko course repo
 
 Related repos: [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path), [genai-learning-lab](https://github.com/yash9614/genai-learning-lab), [Ultimate-RAG-Bootcamp](https://github.com/yash9614/Ultimate-RAG-Bootcamp-LangChain-LangGraph-LangSmith).
 

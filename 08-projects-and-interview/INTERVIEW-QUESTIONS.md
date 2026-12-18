@@ -96,3 +96,7 @@
 ## From Nrish_Karik_SataDience (full-stack-ai-with-python + generative-ai-mastery)
 
 Answered questions (24) and 18 Spot-the-Bug agent debugging scenarios: [DEBUGGING-SCENARIOS.md](DEBUGGING-SCENARIOS.md). Diagrams and decision matrices: [DIAGRAMS-AND-DECISION-MATRICES.md](DIAGRAMS-AND-DECISION-MATRICES.md). Source mapping: [reference/NRISH-AGENTIC-EXTRACT.md](../reference/NRISH-AGENTIC-EXTRACT.md).
+
+## From the Telusko LangChain, Middleware & CrewAI Sessions
+
+Questions Q25–Q42 and Spot-the-Bug scenarios S19–S28: [DEBUGGING-SCENARIOS.md — Part C](DEBUGGING-SCENARIOS.md#part-c--langchain--agentic-questions-from-the-telusko-course). Source mapping: [reference/TELUSKO-AGENTIC-EXTRACT.md](../reference/TELUSKO-AGENTIC-EXTRACT.md).

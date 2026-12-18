@@ -95,3 +95,21 @@ See [PRODUCTION-RAG-GUIDE.md](https://github.com/yash9614/generative-ai-learning
 ### 17. Agent Debugging Drill
 **Guide:** [DEBUGGING-SCENARIOS.md](DEBUGGING-SCENARIOS.md#part-b--spot-the-bug-agent-debugging-scenarios)  
 **Deliverable:** Reproduce three Spot-the-Bug scenarios and document root cause → fix.
+
+## From the Telusko LangChain & CrewAI Sessions
+
+### 18. LangChain Chain Basics
+**Guide:** [LANGCHAIN-CORE-BUILDING-BLOCKS.md](../01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md)  
+**Deliverable:** Build `prompt | model | parser`, chain a translation step, stream output, and print token usage.
+
+### 19. Support Agent with `create_agent`
+**Guide:** [LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md](../03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md)  
+**Deliverable:** Multi-tool support agent with validated tool inputs, memory per `thread_id`, streamed steps, and structured output including `needs_human`.
+
+### 20. Middleware Hardening
+**Guide:** [LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md §9](../03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md#9-agent-middleware)  
+**Deliverable:** Add PII redaction, tool retries, summarisation, and dynamic tool selection; test each with edge cases.
+
+### 21. CrewAI Flow with Routing and Persistence
+**Guide:** [CREWAI-CREWS-AND-FLOWS.md](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md)  
+**Deliverable:** A flow that classifies a request, routes to specialised crews, adds an approval step, and resumes from persisted state.

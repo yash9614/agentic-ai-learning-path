@@ -51,3 +51,7 @@ Build a ReAct agent with at least two tools. Add conditional routing so it stops
 ## New: Building a Tool-Calling Agent from Scratch
 
 [FROM-SCRATCH-TOOL-AGENT.md](FROM-SCRATCH-TOOL-AGENT.md) — chain-of-thought steps to START → PLAN → TOOL → OBSERVE → OUTPUT, Pydantic structured steps, tool registry, loop pitfalls (no step limit, unknown tool names, `run_command` shell risk), prompted loop vs native tool calling vs LangGraph, `eval` risk in legacy function calling, and LangChain ReAct agents.
+
+## New: LangChain Tools, `create_agent` & Middleware
+
+[LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md](LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md) — why tools, `@tool` and `args_schema`, `bind_tools`, the manual tool loop, `create_agent`, memory with `thread_id`, streaming steps, structured output, and middleware (hooks, dynamic model/prompt/tools, summarisation, tool retry, PII, custom state).

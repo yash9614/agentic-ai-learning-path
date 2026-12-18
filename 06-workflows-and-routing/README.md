@@ -57,3 +57,7 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## New: Memory Agents, Voice Agents & Session State
 
 [MEMORY-VOICE-DATA-AGENTS.md](MEMORY-VOICE-DATA-AGENTS.md) — mem0 long-term memory loop (Qdrant + optional Neo4j) and per-user isolation, short-term memory strategies, session isolation in Chainlit/Telegram/FastAPI apps, voice agent pipeline (STT → agent/tools → TTS), and local model backends with Ollama + FastAPI.
+
+## New: CrewAI Crews & Flows
+
+[CREWAI-CREWS-AND-FLOWS.md](CREWAI-CREWS-AND-FLOWS.md) — agents, tasks, crews, sequential vs hierarchical processes, tools, guardrails and structured output, memory and knowledge sources, Flows (`@start`, `@listen`, `@router`, `and_`/`or_`, HITL, `@persist`), and the full-stack CrewAI support project.

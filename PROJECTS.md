@@ -43,3 +43,14 @@ External high-ROI: [reference/5-STAR-MUST-DOS.md](reference/5-STAR-MUST-DOS.md).
 | **Medium** | Voice agent with tools | STT + LLM tools + TTS | [Memory, Voice & Session State](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md#4-voice-agents-voice_agent) |
 
 Details: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-interview/MUST-DO-PROJECTS.md#from-nrish_karik_satadience-practical-agent-builds).
+
+## From the Telusko LangChain & CrewAI Sessions
+
+| Priority | Project | Tech | Guide |
+|----------|---------|------|-------|
+| **High** | Support agent with `create_agent` | LangChain agents + tools + checkpointer | [LangChain Tools, create_agent & Middleware](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md) |
+| **High** | Middleware hardening | LangChain middleware | [Middleware §9](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md#9-agent-middleware) |
+| **Medium** | LangChain chain basics | LCEL, prompts, parsers | [LangChain Core Building Blocks](01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md) |
+| **High** | CrewAI flow with routing and persistence | CrewAI crews + flows | [CrewAI Crews & Flows](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md) |
+
+Details: [08-projects-and-interview/MUST-DO-PROJECTS.md](08-projects-and-interview/MUST-DO-PROJECTS.md#from-the-telusko-langchain--crewai-sessions).

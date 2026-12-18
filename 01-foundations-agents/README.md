@@ -56,3 +56,7 @@ Agents are not magic. They are loops: think → act → observe → think again,
 
 - See the agent loop built step by step: [From-Scratch Tool Agent](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md)
 - Diagrams and decision matrices: [Diagrams & Decision Matrices](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md)
+
+## New: LangChain Core Building Blocks
+
+[LANGCHAIN-CORE-BUILDING-BLOCKS.md](LANGCHAIN-CORE-BUILDING-BLOCKS.md) — raw HTTP vs SDK vs LangChain chat models, messages and usage metadata, prompt templates, output parsers, LCEL `|` chains, Hugging Face/Ollama models, streaming, image input, and Pydantic validation for agent data (Telusko LangChain sessions).
