@@ -85,3 +85,8 @@ Good for seeing complete project shapes once the core concepts are clear.
 
 ## Deeper Dive
 [DEEPER-EXTERNAL-PATTERNS.md](DEEPER-EXTERNAL-PATTERNS.md) — streaming, routing, fusion/rerank, RAGAS, and multi-agent shapes with direct mapping to Project 1 and Project 2.
+
+---
+
+## Even More
+[ADDITIONAL-EXTERNAL-AND-NRISH-MATERIALS.md](ADDITIONAL-EXTERNAL-AND-NRISH-MATERIALS.md) — remaining Nrish Materials notebooks plus extra d-hackmt and sunnysavita10 repos.
