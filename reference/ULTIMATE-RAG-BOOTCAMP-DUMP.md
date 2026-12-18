@@ -85,3 +85,18 @@ Both `Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith` and `D-Downloads-s
 | `3-COTRag.ipynb`, `4-Selfreflection.ipynb`, `5-QueryPlanningdecomposition.ipynb`, `6-Iterativeretrieval.ipynb`, `7-answersynthesis.ipynb`, `8-multiagent.ipynb`, `ragmemory.ipynb`, `1-multimodalopenai.ipynb`, `0-DataIngestParsing/` | [Autonomous & Multimodal RAG](../04-agentic-rag/AUTONOMOUS-AND-MULTIMODAL-RAG.md) |
 | `langchain_guardrails_crash_course.ipynb`, `llm_gateway_tutorial.ipynb`, `3-Debugging/`, `bloggeneration/`, `ainewsagentic/`, `endtoendproject/` | [Guardrails, LLM Gateway & Bootcamp Apps](../06-workflows-and-routing/GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md) |
 | Interview Q&As Q77–Q90, Scenarios S44–S49, Paradigm Selector Matrix & Offline Verification Script | [Debugging Scenarios — Part F](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-f--bootcamp-advanced-rag-guardrails--llm-gateway-questions) · [Diagrams & Decision Matrices](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md#advanced-rag-paradigm--llm-gateway-matrices-from-bootcamp-dumps) · [`scripts/verify_advanced_rag_patterns.py`](../scripts/verify_advanced_rag_patterns.py) |
+
+---
+
+## Round 3 — More Bootcamp Dump Materials
+
+| Dump Materials | Synthesized Guide in This Repo |
+|----------------|--------------------------------|
+| `1-rag_evaluation.ipynb`, `91-95+RAG+Evaluation.pdf`, `1-chromadb.ipynb`, `2-faiss.ipynb`, `3-Othervectorstores.ipynb`, `PineconeVectorDB.ipynb`, `Datastaxdb+(1).ipynb`, `23-+Vector+store+vs+Vector+Databases.pdf`, `1-semantichunking.ipynb`, `33-Semantic+Chunking.pdf` | [LangSmith Evaluation, Vector Stores & Semantic Chunking](../04-agentic-rag/LANGSMITH-EVALUATION-VECTOR-STORES-AND-SEMANTIC-CHUNKING.md) |
+| `1-Humanintheloop.ipynb`, `1-streaming.ipynb` | [HITL State, Time Travel & Streaming](../05-human-in-the-loop/HITL-STATE-TIME-TRAVEL-AND-STREAMING.md) |
+| `4- Workflows/` (5 notebooks), `24-28+Workflows.pdf`, `13.1-Router+.pdf`, `claudecode/`, `claude.pdf`, `mcplanggraph/`, `lcel/` | [Workflow Patterns, Claude Code Agents & Tool Serving](../06-workflows-and-routing/WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md) |
+| Interview Q&As Q91–Q112, scenarios S50–S57, round 3 matrices, offline script | [Debugging Scenarios — Part G](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-g--bootcamp-evaluation-hitl-state-workflows-vector-stores--agent-harness-questions) · [`scripts/verify_bootcamp_round3.py`](../scripts/verify_bootcamp_round3.py) |
+
+Note: `89-90+CAG.pdf` covers Cache-Augmented Generation (see the Vectorless/CAG/GraphRAG guide), not Corrective/Adaptive RAG.
+
+Skipped as duplicates: all `(1)` copies, and repeated copies of `langchain_updated`/`lanchainupdated`/`claudecode/updatedlangchain` notebooks 1–6 and `1.1openai/` (already covered by the LangChain guides).

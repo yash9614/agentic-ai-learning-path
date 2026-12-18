@@ -145,3 +145,15 @@ Guides synthesized from the unexplored modules of `Ultimate-gar-Bootcamp-Using-a
 | [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part F](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-f--bootcamp-advanced-rag-guardrails--llm-gateway-questions) | Advanced RAG, Guardrails & LLM Gateway interview questions (Q77–Q90) + Spot-the-Bug scenarios (S44–S49) |
 | [scripts/verify_advanced_rag_patterns.py](scripts/verify_advanced_rag_patterns.py) | Offline Python verification script (zero API keys) for PageIndex, CAG, GraphRAG, Iterative Reflection, Guardrails & LLM Gateway |
 | [reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md](reference/ULTIMATE-RAG-BOOTCAMP-DUMP.md) | Source-to-guide mapping for both bootcamp dumps |
+
+---
+
+## Bootcamp Course-Dump Round 3 (Evaluation, HITL State, Workflows & Agent Harnesses)
+
+| Guide | Topic |
+|-------|-------|
+| [04-agentic-rag/LANGSMITH-EVALUATION-VECTOR-STORES-AND-SEMANTIC-CHUNKING.md](04-agentic-rag/LANGSMITH-EVALUATION-VECTOR-STORES-AND-SEMANTIC-CHUNKING.md) | LangSmith datasets & LLM-as-judge evaluators, four RAG judges, vector store vs vector database, Pinecone/Astra DB/FAISS/Chroma/InMemory, semantic chunking |
+| [05-human-in-the-loop/HITL-STATE-TIME-TRAVEL-AND-STREAMING.md](05-human-in-the-loop/HITL-STATE-TIME-TRAVEL-AND-STREAMING.md) | Breakpoints, state inspection, `update_state`, time travel, streaming modes |
+| [06-workflows-and-routing/WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md](06-workflows-and-routing/WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md) | Five workflow patterns, Claude Code skills/subagents/hooks/plugins, MCP multi-transport, LangServe |
+| [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part G](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-g--bootcamp-evaluation-hitl-state-workflows-vector-stores--agent-harness-questions) | Interview questions Q91–Q112 + Spot-the-Bug scenarios S50–S57 |
+| [scripts/verify_bootcamp_round3.py](scripts/verify_bootcamp_round3.py) | Offline verification script for round 3 patterns |

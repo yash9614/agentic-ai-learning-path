@@ -303,3 +303,36 @@ sequenceDiagram
 | Prompt injection & policy violations | Layered: deterministic blocklist + lightweight judge LLM + HITL on destructive tools |
 | Provider rate limits / outages | LiteLLM Gateway fallback chain (`groq/llama-3.3-70b -> groq/llama-3.1-8b -> ollama/llama3.2`) |
 | Latency & cost optimization | Complexity router (`classify_task`) + scoped semantic cache + LangSmith tracing |
+
+---
+
+## Bootcamp Round 3 Matrices
+
+### Evaluation Metric Selector
+
+| Question you need answered | Metric / evaluator | Reference needed? |
+|----------------------------|--------------------|-------------------|
+| Is the answer factually right? | Correctness (LLM judge vs ground truth) | Yes |
+| Does the answer address the question? | Relevance / answer relevancy | No |
+| Is the answer supported by context? | Groundedness / faithfulness | No |
+| Did retrieval fetch relevant chunks? | Retrieval relevance + Recall@k / MRR | Labels for Recall@k |
+| Is the answer too long? | Concision heuristic | Yes (length of reference) |
+
+### Vector Store vs Vector Database (Bootcamp Rule of Thumb)
+
+| | Vector store | Vector database |
+|-|--------------|-----------------|
+| Scale | < 1M vectors | Billions |
+| Features | Basic similarity search | Filters, metadata queries, CRUD |
+| Deployment | Local / in-memory | Distributed / cloud |
+| Use when | Prototyping, research, limited budget | Production, HA, multi-tenant |
+
+### Agent Harness Building Blocks
+
+| Need | Building block |
+|------|----------------|
+| Always-on project conventions | `CLAUDE.md`-style memory file |
+| Reusable procedure loaded on demand | Skill |
+| Specialised task with isolated context | Subagent |
+| Deterministic automation on events | Hook |
+| Share the above across projects | Plugin |

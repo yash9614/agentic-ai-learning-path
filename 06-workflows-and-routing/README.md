@@ -73,3 +73,9 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## Bootcamp Guardrails, LLM Gateway & Production Blueprints
 
 - [GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md](GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md) — Layered deterministic + model-based guardrails (`PIIMiddleware`, `ContentFilterMiddleware`), LiteLLM Gateway (unified API, complexity routing, automatic fallback chains, centralized PII & observability), and modular LangGraph app layouts (`bloggeneration/`, `3-Debugging/`, `endtoendproject/`, `ainewsagentic/`).
+
+---
+
+## Bootcamp Round 3: Workflow Patterns, Claude Code Agents & Tool Serving
+
+- [WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md](WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md) — prompt chaining, parallelization, routing, orchestrator-worker (`Send` + reducer) and evaluator-optimizer walkthroughs; Claude Code harness (`CLAUDE.md`, skills, subagents, hooks, plugins, agent teams); PageIndex as agent tools; MCP multi-transport client; LangServe.
