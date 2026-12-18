@@ -67,3 +67,9 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## Telusko Advanced LangGraph & Capstone Guide
 
 - [LANGGRAPH-ADVANCED-AND-FINAL-PROJECT.md](LANGGRAPH-ADVANCED-AND-FINAL-PROJECT.md) — 21 progressive LangGraph agent scripts (streaming modes, HITL, supervisor, handoffs, orchestrator-workers, deep agent) + full-stack Meal Planner Kitchen Team capstone (supervisor + pgvector RAG + MCP + Postgres memory).
+
+---
+
+## Bootcamp Guardrails, LLM Gateway & Production Blueprints
+
+- [GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md](GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md) — Layered deterministic + model-based guardrails (`PIIMiddleware`, `ContentFilterMiddleware`), LiteLLM Gateway (unified API, complexity routing, automatic fallback chains, centralized PII & observability), and modular LangGraph app layouts (`bloggeneration/`, `3-Debugging/`, `endtoendproject/`, `ainewsagentic/`).

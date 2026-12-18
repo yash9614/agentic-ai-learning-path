@@ -280,3 +280,26 @@ sequenceDiagram
 | Long, open-ended, multi-step work | `create_deep_agent` |
 | Custom control flow, branching graphs | LangGraph directly |
 | Role-based collaboration | CrewAI crews/flows or supervisor pattern |
+
+---
+
+## Advanced RAG Paradigm & LLM Gateway Matrices (from Bootcamp Dumps)
+
+### Retrieval Paradigm Selector (Traditional vs Vectorless vs CAG vs GraphRAG vs Multimodal)
+
+| Paradigm | Core Mechanism | Best Fit | Watch-Out |
+|----------|----------------|----------|-----------|
+| **Traditional Hybrid RAG** | BM25/TSVECTOR + Dense Embeddings + RRF + Rerank | Large heterogeneous KBs (10k–10M+ chunks), policies, support | Chunking can split tables & cross-references |
+| **Vectorless RAG (PageIndex)** | Hierarchical ToC Tree + LLM reasoning tree search | 1–50 deep structured docs (10-K filings, legal contracts, manuals) | +1 LLM reasoning call per query; pair with vector doc-filter at scale |
+| **CAG (KV/Prompt Cache + Semantic Cache)** | Preload bounded corpus or cache prior `(q, a)` vectors | Stable bounded docs (< 50k tokens) or high-repeat FAQ traffic | Scope semantic caches by `(tenant_id, role, doc_version)` + TTL |
+| **GraphRAG (Neo4j + Cypher)** | Entity-relation graph traversal + vector hybrid | Multi-hop entity joins, org/supply-chain/regulatory lineage | Enforce read-only DB role + `validate_cypher=True` + Few-Shot prompts |
+| **Multimodal RAG** | PyMuPDF + CLIP or VLM Multi-Vector Summaries | PDFs with charts, diagrams, screenshots, and financial tables | Use Multi-Vector summaries (not CLIP alone) for dense numeric tables |
+
+### Guardrails & LLM Gateway Layer Matrix
+
+| Concern | Recommended Production Pattern |
+|---------|--------------------------------|
+| PII & API-key leaks | Deterministic `PIIMiddleware` / regex scrubber (< 1 ms) before LLM & audit logs |
+| Prompt injection & policy violations | Layered: deterministic blocklist + lightweight judge LLM + HITL on destructive tools |
+| Provider rate limits / outages | LiteLLM Gateway fallback chain (`groq/llama-3.3-70b -> groq/llama-3.1-8b -> ollama/llama3.2`) |
+| Latency & cost optimization | Complexity router (`classify_task`) + scoped semantic cache + LangSmith tracing |

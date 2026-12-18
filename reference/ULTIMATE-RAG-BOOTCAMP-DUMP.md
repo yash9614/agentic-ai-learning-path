@@ -72,3 +72,16 @@ Experiments and prompt strategies notebooks plus Final+Graphdb.pdf. Complements 
 8. Optional: graphdb experiments + Final+Graphdb.pdf
 
 Cross-reference: [PRODUCTION-RAG-PIPELINE.md](PRODUCTION-RAG-PIPELINE.md), [RAGAS-METRICS.md](RAGAS-METRICS.md), [EXTERNAL-RAG-RESOURCES.md](EXTERNAL-RAG-RESOURCES.md).
+
+---
+
+## Synthesized Deep-Dive Guides (from Both Bootcamp Dumps)
+
+Both `Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith` and `D-Downloads-sagenic-ri-btcamp-with-alngjraph-and-raghen` have been audited (skipping duplicate `(1)` copies and already-covered introductory notebooks):
+
+| Unexplored Dump Materials | Synthesized Guide in This Repo |
+|---------------------------|--------------------------------|
+| `PageIndex_Vectorless_RAG_CrashCourse`, `Vectorless_vs_Traditional_RAG.pptx`, `cache_augment_generation.ipynb`, `89-90+CAG.pdf`, `graphdb/`, `Final+Graphdb.pdf` | [Vectorless RAG (PageIndex), CAG & GraphRAG](../04-agentic-rag/VECTORLESS-CAG-AND-GRAPHRAG.md) |
+| `3-COTRag.ipynb`, `4-Selfreflection.ipynb`, `5-QueryPlanningdecomposition.ipynb`, `6-Iterativeretrieval.ipynb`, `7-answersynthesis.ipynb`, `8-multiagent.ipynb`, `ragmemory.ipynb`, `1-multimodalopenai.ipynb`, `0-DataIngestParsing/` | [Autonomous & Multimodal RAG](../04-agentic-rag/AUTONOMOUS-AND-MULTIMODAL-RAG.md) |
+| `langchain_guardrails_crash_course.ipynb`, `llm_gateway_tutorial.ipynb`, `3-Debugging/`, `bloggeneration/`, `ainewsagentic/`, `endtoendproject/` | [Guardrails, LLM Gateway & Bootcamp Apps](../06-workflows-and-routing/GUARDRAILS-LLM-GATEWAY-AND-BOOTCAMP-APPS.md) |
+| Interview Q&As Q77–Q90, Scenarios S44–S49, Paradigm Selector Matrix & Offline Verification Script | [Debugging Scenarios — Part F](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-f--bootcamp-advanced-rag-guardrails--llm-gateway-questions) · [Diagrams & Decision Matrices](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md#advanced-rag-paradigm--llm-gateway-matrices-from-bootcamp-dumps) · [`scripts/verify_advanced_rag_patterns.py`](../scripts/verify_advanced_rag_patterns.py) |
