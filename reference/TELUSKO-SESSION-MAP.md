@@ -2,7 +2,7 @@
 
 Maps session folders in [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) to the stages in this learning path.
 
-Last synced with course repo: **23 Nov 2026** (Agents in LangGraph 21-11-2026 + Agentic AI Final Project 22-11-2026).
+Last synced with course repo: **18 Dec 2026** (CrewAI sessions fully present through 13-12-2026; later modules A2A / Security / Observability / Cloud still upcoming as folders).
 
 ## Stage Mapping
 
@@ -13,22 +13,25 @@ Last synced with course repo: **23 Nov 2026** (Agents in LangGraph 21-11-2026 + 
 | **03 ReAct & Tools** | `LangChain Tools and Agents`, `Tool Calling (Part-2)`, `Advance LangGraph (part - 2) 15-11-2026/agents`, `Agents in Langgraph 21-11-2026/agents` | Tools, agents, recursion, streaming modes, memory, human approval, plan-and-execute, supervisor, handoffs, deep agents |
 | **04 Agentic RAG** | `Embeddings and Vector Stores 26-09-2026`, `RAG Fundamentals and Production Techniques 27-09-2026`, `RAG Evaluation and Production Techniques 03-10-2026`, `Building a Complete RAG Application 04-10-2026`, `Secure Enterprise RAG Assistant 10-10-2026` | Chunking, hybrid search, rerank, corrective/adaptive, evaluation, citations |
 | **05 HITL** | `Types of Graphs (Part - 2) 31-10-2026`, `Types of Graphs (Part - 3) 01-11-2026`, `Types of Graphs (Part - 4) 07-11-2026` (programs 16–23, 29) | Interrupts, parallel interrupts, tool interrupts, SQLite checkpoints |
-| **06 Workflows** | Advance LangGraph folders + `Agents in Langgraph 21-11-2026` (supervisor, handoffs, orchestrator-workers, deep agent) | Subgraphs, dynamic routing, Commands, Send/map-reduce, multi-agent patterns |
+| **06 Workflows** | Advance LangGraph folders + `Agents in Langgraph 21-11-2026` (supervisor, handoffs, orchestrator-workers, deep agent) + CrewAI sessions | Subgraphs, dynamic routing, Commands, Send/map-reduce, multi-agent patterns, CrewAI crews & flows |
 | **07 MCP** | `MCP (Part - 2/3/4)`, `Building a Support App with MCP 11-10-2026` | FastMCP, streamable HTTP, server/client, support app |
-| **08 Projects** | All of the above + `Agentic AI Final Project 22-11-2026` | Meal Planner Kitchen Team: multi-agent supervisor + RAG (pgvector) + MCP tools + short/long-term memory (Postgres) + FastAPI + frontend + CLI |
+| **08 Projects** | All of the above + `Agentic AI Final Project 22-11-2026` + `CrewAI Project 13-12-2026` | Meal Planner Kitchen Team + full-stack CrewAI support assistant |
 
 ## Later Modules (not yet in repo as full folders)
 
-- CrewAI multi-agent (M6)
-- Security & reliability (M8)
+- A2A interoperability details (part of M7)
+- Security & reliability (M8) — see new guide
 - Evaluation & observability (M9)
 - Production APIs & UI (M10)
 - Cloud deployment (M11)
 - FDE Capstone (M12)
 
-## LangChain, Middleware & CrewAI Guides (added later)
+## Guides Added for Untouched / High-Priority Concepts
 
-The course repo now includes the CrewAI sessions (27-11 to 13-12-2026). Guides:
+- [A2A Protocol & MCP Interoperability](../07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md)
+- [Agent Security & Reliability](../06-workflows-and-routing/AGENT-SECURITY-AND-RELIABILITY.md)
+
+## Existing LangChain, Middleware & CrewAI Guides
 
 - [LangChain Core Building Blocks](../01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md)
 - [LangChain Tools, create_agent & Middleware](../03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md)

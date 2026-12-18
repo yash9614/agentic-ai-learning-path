@@ -89,6 +89,8 @@ Guides from [telusko-aliens/agentic-ai-engineering-with-python](https://github.c
 | [01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md](01-foundations-agents/LANGCHAIN-CORE-BUILDING-BLOCKS.md) | Models, messages, prompts, parsers, LCEL, streaming, Pydantic |
 | [03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md) | Tools, tool loop, `create_agent`, memory, structured output, middleware |
 | [06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md) | CrewAI crews, guardrails, knowledge, flows, full-stack project |
+| [07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md](07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) | **New:** Agent2Agent protocol, Agent Cards, MCP + A2A patterns |
+| [06-workflows-and-routing/AGENT-SECURITY-AND-RELIABILITY.md](06-workflows-and-routing/AGENT-SECURITY-AND-RELIABILITY.md) | **New:** OWASP Agentic Top 10, tool misuse, memory poisoning, defenses |
 | [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part C](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-c--langchain--agentic-questions-from-the-telusko-course) | Interview questions + Spot-the-Bug scenarios |
 | [04-agentic-rag/RAG-FUNDAMENTALS-EMBEDDINGS-AND-CHUNKING.md](04-agentic-rag/RAG-FUNDAMENTALS-EMBEDDINGS-AND-CHUNKING.md) | Embeddings, distance metrics, vector indexes, chunking, MMR, query transforms (with Groq/HF drop-ins) |
 | [04-agentic-rag/PRODUCTION-RAG-HYBRID-RERANK-AND-EVAL.md](04-agentic-rag/PRODUCTION-RAG-HYBRID-RERANK-AND-EVAL.md) | Hybrid BM25 + Dense + RRF, metadata filters, reranking, citation verification, Corrective/Adaptive RAG, eval metrics |
