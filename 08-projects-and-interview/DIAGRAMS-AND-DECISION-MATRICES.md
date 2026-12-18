@@ -203,3 +203,34 @@ flowchart LR
 ---
 
 **Back to:** [Debugging & Interview Questions](DEBUGGING-SCENARIOS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [README](../README.md)
+
+---
+
+## RAG & Open-Weight Stack Decision Matrices (from Telusko RAG Modules)
+
+### Chunking Strategy Selector
+
+| Document Type | Recommended Strategy | Typical Settings |
+|---------------|----------------------|------------------|
+| Structured Markdown / Policies / Runbooks | `MarkdownHeaderTextSplitter` + secondary `RecursiveCharacterTextSplitter` | Keep headers in metadata; 300–600 chars, 15% overlap |
+| General Prose / PDFs | `RecursiveCharacterTextSplitter` | `chunk_size=400–800`, `chunk_overlap=60–100` |
+| Dense Technical Docs / Legal Clauses | Parent-Child (Small-to-Big) or Contextual Retrieval | Embed 200-char child, return 1000-char parent |
+
+### Retrieval & Reranking Selector
+
+| Workload Characteristic | Recommended Retrieval Stack |
+|-------------------------|-----------------------------|
+| Pure semantic FAQ / conceptual docs | Dense embeddings + MMR (`fetch_k=20, k=4`) |
+| Error codes, SKUs, API names, policies | **Hybrid (BM25/TSVECTOR + Dense + RRF $k=60$)** + Cross-Encoder Rerank |
+| Enterprise multi-department / versioned policies | **Postgres + pgvector** (pre-retrieval SQL RBAC + HNSW + GIN + RRF + Rerank + Citation Verification + Audit Log) |
+| Multi-hop or uncertain KB coverage | **Adaptive + Corrective RAG** (router $\to$ hybrid+rerank $\to$ grader $\to$ bounded rewrite $\to$ abstain) |
+
+### Open-Weight Free-Tier RAG Stack (Groq + Hugging Face)
+
+| Layer | Paid Default in Course | Open-Weight / Free Drop-in |
+|-------|------------------------|----------------------------|
+| Embeddings | `OpenAIEmbeddings("text-embedding-3-small")` | `HuggingFaceEmbeddings("BAAI/bge-small-en-v1.5")` (EN) or `intfloat/multilingual-e5-small` (multilingual) |
+| Reranker | `ChatOpenAI("gpt-4o-mini")` structured ratings | Local `CrossEncoder("BAAI/bge-reranker-base")` or `ms-marco-MiniLM-L-6-v2` |
+| Fast Router / Grader / Intent | `ChatOpenAI("gpt-4o-mini")` | `ChatGroq(model="llama-3.1-8b-instant", temperature=0)` |
+| Grounded Answer / Supervisor | `ChatOpenAI("gpt-4o-mini" / "gpt-4o")` | `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)` |
+| Vector + FTS + RBAC Store | Chroma (local) / Postgres + pgvector (prod) | Same! Both are free & open source |

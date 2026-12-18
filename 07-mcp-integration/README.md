@@ -41,3 +41,9 @@ Connect a LangGraph agent to at least one MCP server and call its tools. Optiona
 ## Related
 
 - Tool design and safety basics that also apply to MCP tools: [From-Scratch Tool Agent](../03-react-and-tool-calling/FROM-SCRATCH-TOOL-AGENT.md) · [Tool safety checklist](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md#6-tool-safety-checklist)
+
+---
+
+## Telusko MCP Server, Client & Support App Guide
+
+- [MCP-SERVER-CLIENT-AND-SUPPORT-APP.md](MCP-SERVER-CLIENT-AND-SUPPORT-APP.md) — Progressive FastMCP patterns (`stdio` vs Streamable HTTP, sessions, notifications, tool-to-tool, error handling, auth, GitHub MCP) + full-stack Support App with server-side role-based tool permissions and Groq drop-in client.

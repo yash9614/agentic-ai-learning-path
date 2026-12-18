@@ -308,3 +308,77 @@ Knowledge sources are ingested and retrieved by CrewAI automatically; a RAG tool
 ---
 
 **Back to:** [Interview Question Bank](INTERVIEW-QUESTIONS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [README](../README.md)
+
+---
+
+## Part D — RAG & Enterprise RAG Questions from the Telusko Course
+
+### Interview Questions (Q43–Q54)
+
+**Q43. Why does pure dense vector search fail on error codes, SKUs, or invoice IDs, and how do you fix it?**  
+Dense embeddings compress text into semantic meaning and often treat rare alphanumeric tokens like `ERR-402` as noise. Pair dense search with **BM25 / PostgreSQL `TSVECTOR`** lexical search and combine both ranked lists with **Reciprocal Rank Fusion (RRF)**: $\text{RRF}(d) = \sum_i \frac{1}{k + \text{rank}_i(d)}$ ($k = 60$).
+
+**Q44. Why use Reciprocal Rank Fusion (RRF) instead of adding BM25 scores and cosine similarity directly?**  
+Cosine similarity lives in $[-1, 1]$ while BM25 scores are unbounded positive floats that vary by query length and corpus statistics. Raw weighted sums are brittle and need constant recalibration; RRF depends only on **rank positions**, making fusion scale-free and robust.
+
+**Q45. What is the difference between a bi-encoder (embedding model) and a cross-encoder (reranker), and why use both?**  
+A bi-encoder embeds query and chunk separately (fast ANN lookup over millions of chunks, but no token-to-token attention between query and chunk). A cross-encoder reads `(query, chunk)` jointly (much sharper relevance scoring, but too slow over the whole corpus). Retrieve broadly with bi-encoder + BM25 ($k = 10\text{–}20$), then rerank down to top $3\text{–}4$ with a cross-encoder (`BAAI/bge-reranker-base`) and a minimum score threshold.
+
+**Q46. Why should you apply a minimum score cutoff after reranking instead of always passing top-$k$ chunks to the LLM?**  
+If the knowledge base has no answer, the "top 4" chunks are still irrelevant garbage. Passing them forces or tempts the LLM to hallucinate. Cutting below `MIN_RERANK_SCORE` lets the corrective loop rewrite the query or cleanly abstain/escalate.
+
+**Q47. Why is asking an LLM "Are your citations accurate?" weaker than deterministic quote verification?**  
+LLMs frequently rationalize their own paraphrases as grounded. Instead, require structured output with `(chunk_number, verbatim_quote)` and verify `normalise(quote) in normalise(chunk.content)` in Python—zero cost, 100% deterministic, with an automatic one-shot retry if a quote fails.
+
+**Q48. Why must RBAC / ACL filtering happen BEFORE vector search rather than in the LLM prompt or post-retrieval?**  
+Post-retrieval filtering leaks forbidden chunks into top-$k$ slots (pushing out allowed chunks), leaves the door open to prompt injection if forbidden text ever enters context, and violates least-privilege auditing. Enforce RBAC in the SQL `WHERE` / CTE clause (or vector DB pre-filter) using the authenticated user record from the DB—never from the user prompt.
+
+**Q49. How should an enterprise RAG system handle document versions (e.g., `travel-policy-v2` vs `travel-policy-v3`)?**  
+Store `(title, version, status, content_hash)`. Mark older versions `status = 'superseded'` and exclude them by default (`status = 'active'`). Run a lightweight intent classifier (`wants_history: bool`) so historical questions explicitly opt into superseded rows and attach a visible *"This quotes a superseded version"* warning.
+
+**Q50. When should you separate Retrieval Evaluation from Generation Evaluation?**  
+Always. If a RAG answer is wrong, **Recall@k / MRR / NDCG@k** tells you whether the retriever failed to fetch the right chunk (fix chunking, hybrid search, query rewriting, or reranking), whereas **Faithfulness / Groundedness / Citation Verification** tells you whether the LLM ignored or distorted good context (fix prompt, temperature, model, or quote check).
+
+**Q51. Explain Precision@k vs Recall@k vs MRR vs NDCG@k.**  
+- **Precision@k:** fraction of retrieved top-$k$ chunks that are relevant (noise control).  
+- **Recall@k:** fraction of all relevant chunks found in top-$k$ (coverage).  
+- **MRR:** average $1 / \text{rank}$ of the *first* relevant chunk (ideal for single-fact lookup).  
+- **NDCG@k:** position-discounted ranking quality supporting graded relevance (rewards putting the best chunks at rank 1 over rank 4).
+
+**Q52. What is Matryoshka dimensionality reduction and when should you use it?**  
+Matryoshka-trained embedding models pack core semantic information into earlier vector dimensions, allowing truncation (e.g., $1536 \to 256$) for $6\times$ smaller indexes and faster HNSW search with minimal recall loss—as long as both indexing and querying use the exact same dimension.
+
+**Q53. How do you defend a RAG pipeline against indirect prompt injection hidden inside uploaded documents?**  
+Wrap retrieved chunks in explicit data delimiters, instruct the system prompt to treat retrieved text strictly as untrusted data (never instructions), never allow document text to trigger privileged tool calls, enforce RBAC in SQL, and scrub PII/secrets before indexing and audit logging.
+
+**Q54. How can you run a full Telusko-style Enterprise RAG stack using free / open-weight models instead of paid APIs?**  
+Use **PostgreSQL + pgvector** in Docker, local **Hugging Face** embeddings (`BAAI/bge-small-en-v1.5`, 384 dims) and local cross-encoder reranker (`BAAI/bge-reranker-base`), plus **Groq** (`llama-3.1-8b-instant` for intent/grading and `llama-3.3-70b-versatile` for grounded structured answers).
+
+---
+
+### Spot-the-Bug RAG Scenarios (S29–S33)
+
+**S29 — Post-Retrieval RBAC Leak:**  
+*Bug:* The backend runs `store.similarity_search(question, k=4)` globally and then adds `"Do not reveal HR policies if the user is not in HR"` to the system prompt.  
+*Why it breaks:* (1) Prompt injection can extract the HR chunks already sitting in context; (2) forbidden chunks consume top-4 slots and crowd out allowed chunks.  
+*Fix:* Enforce `visibility` and `department` predicates in SQL (`WITH readable AS (...)`) or vector-store pre-filters using the server-side authenticated `User` record.
+
+**S30 — Embedding Model / Dimension Mismatch:**  
+*Bug:* Documents were indexed with `BAAI/bge-small-en-v1.5` (384 dims), while the query service switched to `text-embedding-3-small` (1536 dims) or `dimensions=256`.  
+*Why it breaks:* Vector spaces from different models are completely incompatible (and mismatched dimensions throw DB errors).  
+*Fix:* Version the embedding model name and dimension in config/table metadata; re-index when changing embedding models.
+
+**S31 — Unbounded Corrective RAG Loop:**  
+*Bug:* `while not grade.sufficient: query = rewrite(query); hits = search(query)` with no attempt counter.  
+*Why it breaks:* For out-of-domain questions, the loop runs forever, burning tokens and hanging the API request.  
+*Fix:* Enforce `MAX_ATTEMPTS = 2` (or `3`), then abstain cleanly and escalate to a human ticket.
+
+**S32 — Stale Keyword Index Drift:**  
+*Bug:* Chunks are updated in Postgres, but the separate BM25 pickle file on disk is only rebuilt manually once a month.  
+*Why it breaks:* Hybrid search returns deleted or outdated chunks from BM25 that disagree with current vector chunks.  
+*Fix:* Use Postgres `search_text TSVECTOR GENERATED ALWAYS AS (to_tsvector('english', content)) STORED` with a GIN index so lexical and vector indexes update atomically in one transaction.
+
+**S33 — Unverified LLM Citations:**  
+*Bug:* The prompt says *"Include citations like [1]"* and trusts whatever the model outputs.  
+*Why it breaks:* Models often fabricate plausible-sounding quotes or point `[1]` at a chunk that doesn't contain the claim.  
+*Fix:* Require structured `Citation(chunk_number, quote)`, verify `normalise(quote) in normalise(chunk.content)` in Python, retry once on failure, and flag ungrounded answers.

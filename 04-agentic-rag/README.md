@@ -103,3 +103,15 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 ## New: Retrieval as a Tool & Queued RAG
 
 [RETRIEVAL-TOOLS-AND-QUEUED-RAG.md](RETRIEVAL-TOOLS-AND-QUEUED-RAG.md) — Qdrant retrieval with page metadata wrapped as an agent tool, FastAPI + RQ queued processing with worker/status bugs and fixes, multi-source knowledge agents (vector, hybrid, web, tables, graph), and DataFrame agents vs text-to-SQL with sandboxing.
+
+---
+
+## Telusko RAG Deep-Dive Guides (with Open-Weight Groq & Hugging Face Drop-ins)
+
+| Guide | Covers |
+|-------|--------|
+| [RAG-FUNDAMENTALS-EMBEDDINGS-AND-CHUNKING.md](RAG-FUNDAMENTALS-EMBEDDINGS-AND-CHUNKING.md) | Embeddings, cosine/dot/L2 math, Matryoshka dims, HNSW/IVF, Chroma vs pgvector, chunking strategies, MMR, query rewriting, Multi-Query, HyDE |
+| [PRODUCTION-RAG-HYBRID-RERANK-AND-EVAL.md](PRODUCTION-RAG-HYBRID-RERANK-AND-EVAL.md) | BM25 + Dense + RRF hybrid search, self-querying metadata filters, cross-encoder vs LLM reranking, deterministic citation verification, Adaptive & Corrective RAG, Precision@k / Recall@k / MRR / NDCG@k, RAGAS & A/B eval harness |
+| [SECURE-ENTERPRISE-RAG-ARCHITECTURE.md](SECURE-ENTERPRISE-RAG-ARCHITECTURE.md) | Single-DB Postgres + pgvector (4 tables), pre-retrieval SQL RBAC, document versioning & content-hash deduplication, freshness & superseded warnings, audit logging, PII redaction, prompt/indirect injection defense |
+| [RETRIEVAL-TOOLS-AND-QUEUED-RAG.md](RETRIEVAL-TOOLS-AND-QUEUED-RAG.md) | Retrieval tools, queued RAG (FastAPI + RQ), multi-source and DataFrame agents |
+| [scripts/verify_rag_concepts.py](../scripts/verify_rag_concepts.py) | Offline Python verification script (zero API keys) checking every formula, BM25+RRF, eval metrics, quote grounding, RBAC, and PII redaction |

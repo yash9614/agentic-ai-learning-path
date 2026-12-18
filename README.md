@@ -90,6 +90,13 @@ Guides from [telusko-aliens/agentic-ai-engineering-with-python](https://github.c
 | [03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md](03-react-and-tool-calling/LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md) | Tools, tool loop, `create_agent`, memory, structured output, middleware |
 | [06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md) | CrewAI crews, guardrails, knowledge, flows, full-stack project |
 | [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part C](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-c--langchain--agentic-questions-from-the-telusko-course) | Interview questions + Spot-the-Bug scenarios |
+| [04-agentic-rag/RAG-FUNDAMENTALS-EMBEDDINGS-AND-CHUNKING.md](04-agentic-rag/RAG-FUNDAMENTALS-EMBEDDINGS-AND-CHUNKING.md) | Embeddings, distance metrics, vector indexes, chunking, MMR, query transforms (with Groq/HF drop-ins) |
+| [04-agentic-rag/PRODUCTION-RAG-HYBRID-RERANK-AND-EVAL.md](04-agentic-rag/PRODUCTION-RAG-HYBRID-RERANK-AND-EVAL.md) | Hybrid BM25 + Dense + RRF, metadata filters, reranking, citation verification, Corrective/Adaptive RAG, eval metrics |
+| [04-agentic-rag/SECURE-ENTERPRISE-RAG-ARCHITECTURE.md](04-agentic-rag/SECURE-ENTERPRISE-RAG-ARCHITECTURE.md) | Postgres + pgvector 4-table architecture, pre-retrieval SQL RBAC, versioning, freshness, audit log, PII & injection defense |
+| [06-workflows-and-routing/LANGGRAPH-ADVANCED-AND-FINAL-PROJECT.md](06-workflows-and-routing/LANGGRAPH-ADVANCED-AND-FINAL-PROJECT.md) | 21 LangGraph agent patterns (streaming, HITL, supervisor, handoffs, map-reduce) + Meal Planner Kitchen Team capstone |
+| [07-mcp-integration/MCP-SERVER-CLIENT-AND-SUPPORT-APP.md](07-mcp-integration/MCP-SERVER-CLIENT-AND-SUPPORT-APP.md) | FastMCP (`stdio` & Streamable HTTP), auth, notifications, and role-based MCP Support App |
+| [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part D](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-d--rag--enterprise-rag-questions-from-the-telusko-course) | RAG & Enterprise RAG interview questions (Q43–Q54) + Spot-the-Bug scenarios (S29–S33) |
+| [scripts/verify_rag_concepts.py](scripts/verify_rag_concepts.py) | Offline Python verification script (zero API keys) for RAG math, BM25+RRF, eval metrics, citations, RBAC & PII |
 | [reference/TELUSKO-AGENTIC-EXTRACT.md](reference/TELUSKO-AGENTIC-EXTRACT.md) | Source-to-guide mapping |
 
 ---
