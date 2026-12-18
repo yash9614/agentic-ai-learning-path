@@ -40,3 +40,8 @@ Retired from the “must-do” list. Optional practice only after these two ship
 
 ## Supporting Patterns for Project 1
 [08-projects-and-interview/PROJECT-1-PATTERNS-FROM-EXTERNAL-REPOS.md](08-projects-and-interview/PROJECT-1-PATTERNS-FROM-EXTERNAL-REPOS.md) — Corrective RAG, durable HITL, FastAPI shape, preprocessing, and streaming patterns pulled from the external repos specifically to help ship Project 1.
+
+---
+
+## Optional Next Ideas
+[reference/ADDITIONAL-PROJECT-IDEAS-AND-CONCEPTS.md](reference/ADDITIONAL-PROJECT-IDEAS-AND-CONCEPTS.md) — extensions and concepts after the two priority projects.
