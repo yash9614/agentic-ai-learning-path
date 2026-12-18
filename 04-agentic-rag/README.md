@@ -144,3 +144,6 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 - [CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md](CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md) — the actual nodes, structured graders and conditional edges of the Corrective, Adaptive and Agentic RAG notebooks.
 
 **Advanced patterns & failures:** [ADVANCED-RAG-PATTERNS-AND-FAILURES.md](ADVANCED-RAG-PATTERNS-AND-FAILURES.md)
+
+**Diagrams & explainability:** [RAG-DIAGRAMS-AND-EXPLAINABILITY.md](RAG-DIAGRAMS-AND-EXPLAINABILITY.md)  
+**RAGAS practical guide:** [RAGAS-FROM-DIVESH-SSE.md](RAGAS-FROM-DIVESH-SSE.md)
