@@ -64,3 +64,7 @@ Agents are not magic. They are loops: think → act → observe → think again,
 ## New: LangChain Runnables, Document Loaders & External Retrievers
 
 [LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md](LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md) — LangChain 1.0 package layout, Documents and metadata, the Runnable interface (`invoke`/`batch`/`stream`/async), `RunnablePassthrough` and `RunnableParallel` in RAG chains, document loaders (`load` vs `lazy_load`, JSON jq), splitter choices, vector stores, arXiv/Wikipedia/Tavily retrievers, multi-source RAG, and local Ollama RAG (Sourangshu Pal tutorials).
+
+## Bootcamp Round 4: Customization, RAG Phases & Agentic AI
+
+- [CUSTOMIZATION-RAG-PHASES-AND-AGENTIC-AI.md](CUSTOMIZATION-RAG-PHASES-AND-AGENTIC-AI.md) — prompt engineering vs fine-tuning vs RAG (pros, cons, best for), why RAG and its business impact, the three RAG architecture phases, and AI agents vs agentic AI.

@@ -52,3 +52,7 @@ Build a graph with parallel nodes + a reducer, then add a subgraph with its own 
 ## New: Worked Examples from full-stack-ai-with-python
 
 [STATE-ROUTING-CHECKPOINTING.md](STATE-ROUTING-CHECKPOINTING.md) — `add_messages` reducer and partial updates, conditional edges for evaluation/fallback routing (and why a hardcoded router is a bug), MongoDB checkpointing with `thread_id`, streaming modes, and short-term vs long-term memory.
+
+## Bootcamp Round 4: Conversation Memory & State Schemas
+
+- [CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md](CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md) — `RunnableWithMessageHistory` with `session_id`, managing history with `trim_messages`, RAG with persistent memory using `MemorySaver` and `thread_id`, and TypedDict vs dataclass vs Pydantic state schemas.

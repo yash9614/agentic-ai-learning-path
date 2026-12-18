@@ -692,3 +692,128 @@ Callbacks are meant for logging and mutation and can swallow exceptions, so a `G
 **S57 — Blocking guardrail in a callback:**  
 *Bug:* Injection checks raise inside `litellm.input_callback`, but the LLM still answers.  
 *Fix:* Run blocking checks in a wrapper before `completion()` and keep callbacks for logging and cost tracking only.
+
+
+## Part H — Bootcamp Query Transforms, Retrieval Strategies, Corrective/Adaptive RAG, Memory & State Schemas
+
+### Interview Questions (Q113–Q138)
+
+**Q113. What is query expansion, and which query should the answer prompt receive?**  
+Query expansion asks an LLM to rewrite a short or vague query into a richer one before retrieval, for example turning "CrewAI agents?" into a fuller description of what to look for. The expanded text is used only for retrieval; the answer prompt should still receive the user's original question so the answer does not drift toward terms the expansion introduced.
+
+**Q114. What is query drift, and how do you detect it?**  
+Query drift happens when expansion or rewriting adds concepts the user did not ask about, so retrieval returns related but wrong passages. Detect it by comparing retrieval and answer metrics with and without the transform on a labelled evaluation set, and keep expansions short and faithful to the original intent.
+
+**Q115. Explain query decomposition and the two ways to use the sub-questions.**  
+Decomposition splits a complex, multi-part question into 2–4 smaller sub-questions that can each be retrieved and answered. In the **independent** strategy each sub-question is answered separately (good for comparisons). In the **sequential** strategy the answer to one sub-question helps form the next, which multi-hop questions need. A final synthesis step can merge the sub-answers into one response.
+
+**Q116. Why is parsing the decomposition output fragile, and what is the fix?**  
+The notebook asks for a text list and strips bullets and numbering with string operations, which breaks when the model formats the list differently. Ask for structured output instead, such as a Pydantic model with an \`items: list[str]\` field, and cap the number of sub-questions.
+
+**Q117. How does HyDE work?**  
+Instead of embedding the user's query, HyDE asks an LLM to write a hypothetical answer to the query, embeds that hypothetical document (or the average of several), and uses that vector for nearest-neighbour search. A hypothetical answer is written in the style of stored passages, so it often matches them better than a short question.
+
+**Q118. What does \`HypotheticalDocumentEmbedder.from_llm\` need, and what are \`prompt_key\` and \`custom_prompt\`?**  
+It needs the LLM and the base embeddings. \`prompt_key\` selects one of the built-in HyDE prompts (\`web_search\`, \`sci_fact\`, \`arguana\`, \`trec_covid\`, \`fiqa\`, \`dbpedia_entity\`, \`trec_news\`, \`mr_tydi\`); \`custom_prompt\` replaces it with your own \`PromptTemplate\`.
+
+**Q119. Should HyDE embeddings be used when indexing documents?**  
+No. Index documents with the plain base embedding model, and use the HyDE embedder only for queries. Using it for indexing would generate hypothetical documents for stored chunks, which is slow and changes what is stored.
+
+**Q120. How does \`EnsembleRetriever\` combine dense and BM25 results?**  
+It runs each retriever and merges the ranked lists with weighted Reciprocal Rank Fusion: $\text{score}(d) = \sum_r w_r / (c + \text{rank}_r(d))$, with $c = 60$ by default. The notebook uses \`weights=[0.7, 0.3]\`, so dense ranks count more than BM25 ranks. Because RRF uses ranks, it does not depend on the raw score scales of the two retrievers.
+
+**Q121. When would you raise the BM25 weight in a hybrid retriever?**  
+When queries contain exact identifiers, product codes, error codes, names or rare keywords that embeddings tend to blur. For paraphrase-heavy natural-language questions, keep the dense weight higher. Tune the weights on an evaluation set rather than guessing.
+
+**Q122. How does the bootcamp's LLM listwise reranker work?**  
+A first-stage retriever (BM25, FAISS or hybrid) fetches candidates (the notebook uses \`k=8\`). The LLM receives the numbered candidates and returns document indices in ranked order as a comma-separated list, for example \`2,1,3,0\`. The code converts them to zero-based indices and reorders the documents, keeping only indices in range.
+
+**Q123. Compare LLM listwise, LLM pointwise and cross-encoder reranking.**  
+Listwise uses one LLM call to order all candidates but needs robust index parsing and may drop or repeat items. Pointwise asks the LLM to score each candidate (for example 0–10), which makes a minimum-score cutoff easy but costs more calls or a longer prompt. A local cross-encoder such as \`BAAI/bge-reranker-base\` is free, fast and a good default for an open-weight stack.
+
+**Q124. What do \`fetch_k\` and \`lambda_mult\` control in an MMR retriever?**  
+\`fetch_k\` is the number of candidates pulled by similarity before MMR selects from them (default 20). \`lambda_mult\` balances relevance and diversity (default 0.5): 1.0 is pure relevance and 0.0 is pure diversity. \`k\` is the number of results returned.
+
+**Q125. Describe the Corrective RAG graph from the bootcamp notebook.**  
+\`START → retrieve → grade_documents\`, then \`decide_to_generate\` routes to \`generate\` if the retrieved documents are relevant, or to \`transform_query → web_search_node → generate\` otherwise. \`grade_documents\` grades each document with a structured \`GradeDocuments.binary_score\` of \`yes\`/\`no\`, keeps the relevant ones, and sets \`web_search = "Yes"\` if any document is irrelevant.
+
+**Q126. In the notebook's Corrective RAG, does web search run only when all documents are irrelevant?**  
+No. Although the printed message says all documents are not relevant, the code sets \`web_search = "Yes"\` when **any** retrieved document is graded irrelevant. The relevant local documents are kept, and the web results are appended to them.
+
+**Q127. How does Adaptive RAG differ from Corrective RAG?**  
+Adaptive RAG starts with a router (\`RouteQuery.datasource\` is \`vectorstore\` or \`web_search\`) that picks the source before retrieval. After grading, it rewrites the query only when no relevant documents remain and loops back to \`retrieve\`, whereas Corrective RAG goes to web search. Adaptive RAG also grades the generated answer for groundedness and usefulness and can regenerate or rewrite.
+
+**Q128. What do the hallucination grader and answer grader do in Adaptive RAG?**  
+The hallucination grader checks whether the answer is grounded in the retrieved documents; if not, the graph returns \`"not supported"\` and generates again. If it is grounded, the answer grader checks whether the answer addresses the question: \`"useful"\` ends the graph, \`"not useful"\` sends it to \`transform_query\` to rewrite and retrieve again.
+
+**Q129. Why should self-correcting RAG loops have a retry limit?**  
+If documents never support the answer or the question cannot be answered from the sources, \`not supported → generate\` or \`rewrite → retrieve\` can repeat until the recursion limit is hit. Track a retry count in state, stop after a small maximum, and return a cautious answer or say the information was not found.
+
+**Q130. What makes the tool-calling Agentic RAG graph agentic?**  
+The \`agent\` node is an LLM bound to retriever tools, so it decides whether to retrieve and which index to search. \`tools_condition\` routes to the \`retrieve\` \`ToolNode\` or straight to \`END\` if no tool is needed. After retrieval, \`grade_documents\` routes to \`generate\` or to \`rewrite\`, which rewrites the question and returns to \`agent\`.
+
+**Q131. In Agentic RAG, why is reading \`messages[0]\` to rewrite the question risky?**  
+It assumes the first message is always the current user question. In a multi-turn conversation the first message can be an older question, so the rewrite may target the wrong query. Use the latest human message instead.
+
+**Q132. How does \`RunnableWithMessageHistory\` keep a chatbot's memory?**  
+You give it a \`get_session_history(session_id)\` function that returns a \`BaseChatMessageHistory\` for that session. Before each call it loads that history and adds it to the prompt; after the call it saves the new input and output. The \`session_id\` in \`config["configurable"]\` selects the conversation.
+
+**Q133. When must you set \`input_messages_key\`?**  
+When the chain input is a dictionary with more than one key, for example \`{"messages": [...], "language": "Hindi"}\`. Setting \`input_messages_key="messages"\` tells the wrapper which value holds the new messages to store in history.
+
+**Q134. What do the \`trim_messages\` options \`strategy="last"\`, \`include_system\`, \`allow_partial\` and \`start_on\` do?**  
+\`strategy="last"\` keeps the most recent messages within \`max_tokens\`. \`include_system=True\` always keeps the system message. \`allow_partial=False\` avoids cutting a message in half. \`start_on="human"\` makes the trimmed window start with a human message so it does not begin with an orphaned AI or tool message.
+
+**Q135. How does the persistent-memory RAG graph decide whether to retrieve?**  
+\`query_or_respond\` calls the LLM with the \`retrieve\` tool bound. If the response has no tool call (for example a greeting), \`tools_condition\` goes to \`END\`. Otherwise it goes to the \`retrieve\` \`ToolNode\`, then \`generate\`, which answers from the most recent tool messages. Compiling with \`MemorySaver\` and passing a \`thread_id\` keeps the conversation across turns.
+
+**Q136. What is the difference between the custom RAG memory graph and \`create_react_agent\` with a checkpointer?**  
+The custom graph retrieves at most once per turn, and you control every node and prompt. \`create_react_agent(llm, [retrieve], checkpointer=memory)\` can call \`retrieve\` several times in one turn, which helps multi-step questions, but gives less direct control over the flow.
+
+**Q137. Compare TypedDict, dataclass and Pydantic state schemas in LangGraph.**  
+All three describe the state. With \`TypedDict\`, nodes receive a dict (\`state["name"]\`) and type hints are not enforced at runtime, so \`{"name": 123}\` runs. With a dataclass, nodes receive an object (\`state.name\`), without validation by default. With a Pydantic \`BaseModel\`, input is validated at runtime and \`{"name": 123}\` raises a \`ValidationError\`. Nodes return dict updates in every case.
+
+**Q138. When is a Pydantic state schema worth the extra cost?**  
+When state comes from outside the graph, such as API requests, user forms or other services, and wrong types should fail early with a clear error. For internal graphs with trusted inputs, \`TypedDict\` is simpler and cheaper.
+
+### Spot-the-Bug Scenarios (S58–S67)
+
+**S58 — Expansion replaces the question:**  
+*Bug:* The expanded query is passed to the answer prompt as the question, and the answer discusses topics the user did not ask about.  
+*Fix:* Use the expansion only for retrieval and keep the original question in the answer prompt.
+
+**S59 — HyDE used for indexing:**  
+*Bug:* \`Chroma.from_documents(docs, embedding=hyde_embedding_function)\` generates hypothetical documents while indexing.  
+*Fix:* Index with the base embeddings and use the HyDE embedder only when embedding queries.
+
+**S60 — Reranker indices off by one or duplicated:**  
+*Bug:* The LLM returns 1-based indices such as \`3,3,1,9\`, and the code uses them directly, repeating a document and raising \`IndexError\`.  
+*Fix:* Subtract 1, drop out-of-range indices, remove duplicates while keeping order, and append omitted candidates if a fixed top-k is required.
+
+**S61 — Structured grader output compared loosely:**  
+*Bug:* The code checks \`if grade == "Yes"\`, but the grader returns \`"yes"\`, so every document is treated as irrelevant.  
+*Fix:* Normalize case, or define the field as \`Literal["yes", "no"]\` and compare consistently.
+
+**S62 — Unbounded self-correction loop:**  
+*Bug:* The hallucination grader keeps returning \`"no"\`, and the graph regenerates until it hits the recursion limit with an error.  
+*Fix:* Add a retry counter to state and exit with a fallback answer after a small maximum.
+
+**S63 — Missing \`input_messages_key\`:**  
+*Bug:* \`RunnableWithMessageHistory(chain, get_session_history)\` wraps a prompt that takes \`messages\` and \`language\`, and history is not stored or loaded correctly.  
+*Fix:* Pass \`input_messages_key="messages"\`.
+
+**S64 — Trimmed history starts with a tool message:**  
+*Bug:* After trimming, the window begins with a \`ToolMessage\` whose tool call was dropped, and the provider rejects the request.  
+*Fix:* Set \`start_on="human"\` (and keep \`allow_partial=False\`) so the window starts at a valid turn boundary.
+
+**S65 — Wrong conversation key with a checkpointer:**  
+*Bug:* A LangGraph chatbot compiled with \`MemorySaver\` is called with \`{"configurable": {"session_id": "abc"}}\`, and memory is not found across turns.  
+*Fix:* Pass \`thread_id\`; \`session_id\` belongs to \`RunnableWithMessageHistory\`.
+
+**S66 — Expecting TypedDict to validate input:**  
+*Bug:* A \`TypedDict\` state is assumed to reject \`{"name": 123}\`, but the graph runs and later fails on string concatenation or produces bad output.  
+*Fix:* Use a Pydantic state schema or validate the input before \`invoke\`.
+
+**S67 — Node object stores per-request data:**  
+*Bug:* The AI News nodes save \`news_data\` and \`summary\` on \`self.state\`, so two users running at the same time can overwrite each other's results.  
+*Fix:* Pass data only through graph state and return updates from each node.

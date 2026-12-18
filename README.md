@@ -159,3 +159,11 @@ Guides synthesized from the unexplored modules of `Ultimate-gar-Bootcamp-Using-a
 | [06-workflows-and-routing/WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md](06-workflows-and-routing/WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md) | Five workflow patterns, Claude Code skills/subagents/hooks/plugins, MCP multi-transport, LangServe |
 | [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part G](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-g--bootcamp-evaluation-hitl-state-workflows-vector-stores--agent-harness-questions) | Interview questions Q91–Q112 + Spot-the-Bug scenarios S50–S57 |
 | [scripts/verify_bootcamp_round3.py](scripts/verify_bootcamp_round3.py) | Offline verification script for round 3 patterns |
+
+## Bootcamp Course-Dump Round 4 (Query Transforms, Retrieval Strategies, Corrective/Adaptive RAG, Memory & State Schemas)
+
+- [Query Transforms & Retrieval Strategies](04-agentic-rag/QUERY-TRANSFORMS-AND-RETRIEVAL-STRATEGIES.md) — query expansion, query decomposition, HyDE (`HypotheticalDocumentEmbedder`), hybrid dense + BM25 with `EnsembleRetriever` weights, LLM listwise reranking, MMR parameters, and the end-to-end RAG project with a ReAct responder.
+- [Corrective, Adaptive & Agentic RAG Graphs](04-agentic-rag/CORRECTIVE-ADAPTIVE-AGENTIC-RAG-GRAPHS.md) — structured graders, the Corrective RAG web-search fallback, the Adaptive RAG router and self-correction loop, and tool-calling Agentic RAG with grading and rewrite.
+- [Conversation Memory & State Schemas](02-langgraph-basics/CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md) — `RunnableWithMessageHistory`, `trim_messages`, RAG with persistent memory (`MemorySaver`, `thread_id`), TypedDict vs dataclass vs Pydantic state, and AI News pipeline notes.
+- [Customizing LLMs, RAG Phases & Agents vs Agentic AI](01-foundations-agents/CUSTOMIZATION-RAG-PHASES-AND-AGENTIC-AI.md) — prompt engineering vs fine-tuning vs RAG, the three RAG phases, and AI agents vs agentic AI.
+- Interview questions: [Part H — Q113–Q138 & S58–S67](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-h--bootcamp-query-transforms-retrieval-strategies-correctiveadaptive-rag-memory--state-schemas). Offline checks: `python3 scripts/verify_bootcamp_round4.py`.
