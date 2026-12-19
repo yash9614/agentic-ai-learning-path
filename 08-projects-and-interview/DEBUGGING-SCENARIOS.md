@@ -834,3 +834,13 @@ When state comes from outside the graph, such as API requests, user forms or oth
 
 **S92.** No traces in production; hard to debug why a ticket was misclassified.  
 *Fix:* Enable LangSmith (or Langfuse) and include thread_id + tool metadata in traces.
+
+## Part LC — LangChain RAG & Agents
+
+**S93.** Chunks missing source metadata → cannot cite. Attach source/page at split time.  
+**S94.** Agent has every tool including destructive ones → least privilege.  
+**S95.** Demo RAG with no eval numbers → add golden set + metric.  
+**S96.** Pure vector search fails on error codes → add hybrid/BM25.  
+**S97.** No streaming or tool timeouts → stream responses and set timeouts.
+
+See [LANGCHAIN-DEBUGGING-AND-PATTERNS.md](../03-react-and-tool-calling/LANGCHAIN-DEBUGGING-AND-PATTERNS.md).
