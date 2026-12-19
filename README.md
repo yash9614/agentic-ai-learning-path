@@ -48,19 +48,15 @@ graph LR
 ```bash
 git clone https://github.com/yash9614/agentic-ai-learning-path.git
 cd agentic-ai-learning-path
-uv sync          # requires pyproject.toml (see below)
+uv sync
 cp .env.example .env
-# add OPENAI_API_KEY and any other keys
+# add OPENAI_API_KEY
 ```
 
-Minimal `pyproject.toml` and `.env.example` are in the repo root.  
-If you prefer pip:
-
-```bash
-pip install -r requirements.txt   # if present
-```
-
+`pyproject.toml` and `.env.example` are in the repo root.  
 Never hardcode API keys.
+
+**Runnable LangGraph examples:** [02-langgraph-basics/examples/](02-langgraph-basics/examples/)
 
 ---
 
