@@ -128,3 +128,16 @@ Answered questions Q55–Q76 (Runnables, loaders, splitters, vector stores, exte
 
 **Source:** sourangshupal/langraph-tutorials (notebooks 01–13 + app examples).  
 See [reference/SOURANGSHUPAL-LANGGRAPH-TUTORIALS-BEST-OF.md](../reference/SOURANGSHUPAL-LANGGRAPH-TUTORIALS-BEST-OF.md).
+
+## LangChain RAG & Agents (genai-langchain-tutorials)
+
+149. Walk through a LangChain RAG pipeline from documents to answer.
+150. Why use chunk overlap when splitting text?
+151. When would you add fusion retrieval and a reranker?
+152. Difference between a LangChain chain and an agent?
+153. Which RAGAS metrics focus on retrieval vs generation?
+154. Why keep source metadata on chunks?
+155. When is a local model (Ollama) useful in a LangChain RAG setup?
+
+**Source:** sourangshupal/genai-langchain-tutorials.  
+See [LANGCHAIN-RAG-AND-AGENTS-FROM-TUTORIALS.md](../03-react-and-tool-calling/LANGCHAIN-RAG-AND-AGENTS-FROM-TUTORIALS.md).
