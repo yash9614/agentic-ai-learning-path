@@ -112,3 +112,19 @@ Answered questions Q55–Q76 (Runnables, loaders, splitters, vector stores, exte
 - Round 3 — answered questions Q91–Q112 (LangSmith evaluation & LLM-as-judge, vector store vs vector database, retriever modes, semantic chunking, HITL breakpoints, `update_state`, time travel, streaming modes, the five workflow patterns, Claude Code harness building blocks, MCP transports, LiteLLM callback pitfall) + Spot-the-Bug scenarios S50–S57: [DEBUGGING-SCENARIOS.md — Part G](DEBUGGING-SCENARIOS.md#part-g--bootcamp-evaluation-hitl-state-workflows-vector-stores--agent-harness-questions).
 
 - Round 4 — answered questions Q113–Q138 (query expansion, decomposition, HyDE, hybrid `EnsembleRetriever` weights, LLM listwise reranking, MMR parameters, Corrective / Adaptive / Agentic RAG graphs, `RunnableWithMessageHistory`, `trim_messages`, persistent RAG memory, TypedDict vs dataclass vs Pydantic state) + Spot-the-Bug scenarios S58–S67: [DEBUGGING-SCENARIOS.md — Part H](DEBUGGING-SCENARIOS.md#part-h--bootcamp-query-transforms-retrieval-strategies-correctiveadaptive-rag-memory--state-schemas).
+
+## From Sourangshupal LangGraph 1.1.x Tutorials
+
+139. What is the modern HITL pattern in LangGraph 1.x (`interrupt` + `Command(resume)`)?
+140. Name three streaming modes and when you would use `messages` vs `updates`.
+141. Difference between Supervisor and Swarm multi-agent patterns?
+142. Why use a checkpointer instead of in-memory state for production agents?
+143. What are pre/post model hooks or middleware used for?
+144. How does node-level caching help in production?
+145. Short-term (thread checkpointer) vs long-term (store) memory?
+146. Why integrate LangSmith or Langfuse with a LangGraph app?
+147. When would you wrap a compiled graph as a tool for another agent?
+148. What industry practices reduce infinite loops and excess tool access?
+
+**Source:** sourangshupal/langraph-tutorials (notebooks 01–13 + app examples).  
+See [reference/SOURANGSHUPAL-LANGGRAPH-TUTORIALS-BEST-OF.md](../reference/SOURANGSHUPAL-LANGGRAPH-TUTORIALS-BEST-OF.md).
