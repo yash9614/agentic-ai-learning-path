@@ -59,3 +59,25 @@ flowchart TD
 - `/triage` returns a sensible classification + suggestion with citations
 - Eval script prints numbers
 - You can explain every major design choice in an interview
+
+---
+
+## Decisions (filled)
+
+**Data source:** Do **not** use any Amazon-internal tickets. Use a public customer-support dataset (e.g. a Hugging Face support/ticket dataset) or generate 30–50 synthetic tickets. Label them yourself for category and expected key facts.
+
+**Model:** `gpt-4o-mini` (or equivalent small model) for classify + suggest. Keep it cheap and fast.
+
+**Eval targets (v1):**
+- Classification accuracy ≥ 0.7 on the labeled set, or
+- Retrieval Hit@3 ≥ 0.6 if the main metric is retrieval
+Report the actual number in the README either way.
+
+**Timeline:** Aim to have `docker compose up` + `/triage` + eval numbers by mid-January (supports the 6-month gate).
+
+**Order of build:**
+1. compose with pgvector + FastAPI health
+2. data + ingest
+3. retrieve → classify → suggest graph on `/triage`
+4. 30-ticket eval with real numbers
+5. `/triage/stream` + README with screenshots
