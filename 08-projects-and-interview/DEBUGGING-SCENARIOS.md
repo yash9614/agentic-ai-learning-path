@@ -817,3 +817,20 @@ When state comes from outside the graph, such as API requests, user forms or oth
 **S67 — Node object stores per-request data:**  
 *Bug:* The AI News nodes save \`news_data\` and \`summary\` on \`self.state\`, so two users running at the same time can overwrite each other's results.  
 *Fix:* Pass data only through graph state and return updates from each node.
+
+## Part O2 — Production Practices (sourangshupal Notebook 07)
+
+**S88.** Production agent uses InMemorySaver and loses HITL state on restart.  
+*Fix:* Switch to SqliteSaver or Postgres checkpointer with stable thread_id.
+
+**S89.** Expensive retrieval node runs on every turn even when the query is identical.  
+*Fix:* Add node-level caching for pure retrieval/enrichment steps; invalidate on data change.
+
+**S90.** Tool is called with unsanitized user input and leaks secrets into logs.  
+*Fix:* Pre-model / middleware validation and redaction; never log raw secrets.
+
+**S91.** One specialist agent throws and the whole multi-agent graph dies.  
+*Fix:* Catch and contain errors per specialist; return a fallback message or route to human.
+
+**S92.** No traces in production; hard to debug why a ticket was misclassified.  
+*Fix:* Enable LangSmith (or Langfuse) and include thread_id + tool metadata in traces.
