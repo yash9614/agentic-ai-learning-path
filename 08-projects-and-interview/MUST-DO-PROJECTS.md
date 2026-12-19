@@ -1,3 +1,5 @@
+> **RETIRED.** Only two priority projects remain. See [PROJECTS.md](../PROJECTS.md).
+
 # Must-Do Projects
 
 Complete these in order. They map to interview expectations, Telusko course progression, and production patterns from the handbook extract.
