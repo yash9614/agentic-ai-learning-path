@@ -141,3 +141,15 @@ See [reference/SOURANGSHUPAL-LANGGRAPH-TUTORIALS-BEST-OF.md](../reference/SOURAN
 
 **Source:** sourangshupal/genai-langchain-tutorials.  
 See [LANGCHAIN-RAG-AND-AGENTS-FROM-TUTORIALS.md](../03-react-and-tool-calling/LANGCHAIN-RAG-AND-AGENTS-FROM-TUTORIALS.md).
+
+## LangChain Industry Practices
+
+156. How would you improve a RAG system that returns irrelevant chunks?
+157. What metadata do you store with each chunk and why?
+158. How do you evaluate a RAG pipeline before shipping?
+159. When do you use a chain vs an agent?
+160. How do you control cost and latency in a production RAG agent?
+161. What guardrails do you put around tool-calling agents?
+162. How would you add citations to a LangChain RAG answer?
+
+See [LANGCHAIN-INDUSTRY-PRACTICES-AND-PROJECTS.md](../03-react-and-tool-calling/LANGCHAIN-INDUSTRY-PRACTICES-AND-PROJECTS.md).
