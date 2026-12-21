@@ -39,3 +39,11 @@ Last synced with course repo: **18 Dec 2026** (detailed notes key concepts added
 - [Source mapping](TELUSKO-AGENTIC-EXTRACT.md)
 
 Update this file when new session folders appear in the course repo.
+
+## Newest Sessions (19–20 Dec 2026)
+
+| Session folder | Covered in |
+|----------------|------------|
+| `MCP & A2A Connecting Agents to Tools and to Each Other 19-12-2026` | [MCP Resources, Subscriptions & A2A Security](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) |
+| `AI Evaluation & LangSmith 20-12-2026` (A2A API-key authentication and per-skill scopes) | [MCP Resources, Subscriptions & A2A Security](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) |
+| `CrewAI Project 13-12-2026` (refund rules + admin approval) | [Production Approvals & Deterministic Business Rules](../06-workflows-and-routing/PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md) |

@@ -82,3 +82,9 @@ Everything else is optional.
 
 [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) and [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) are for review after you have built the projects.  
 Being able to explain *your* design matters more than reciting pre-written answers.
+
+## Industry Guides: MCP Resources & Subscriptions, A2A Security, Production Approvals
+
+- [07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md](07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) — MCP prompts, resources and subscriptions; A2A agents across frameworks; A2A API-key authentication and per-skill scopes.
+- [06-workflows-and-routing/PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md](06-workflows-and-routing/PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md) — LLM recommends, deterministic rules decide, humans approve: production approval design for agent actions with side effects.
+- Interview prep: answered questions Q163–Q192 and Spot-the-Bug scenarios S98–S109 in [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part I](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-i--mcp-prompts-resources--subscriptions-a2a-agents-a2a-authentication--production-approvals).

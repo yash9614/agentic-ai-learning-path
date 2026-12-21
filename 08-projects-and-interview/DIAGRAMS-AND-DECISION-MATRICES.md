@@ -370,3 +370,45 @@ sequenceDiagram
 | Simple internal state | `TypedDict` |
 | Attribute-style access | `dataclass` |
 | Runtime validation of external input | Pydantic `BaseModel` |
+
+## Industry Matrices: MCP Primitives, MCP vs A2A, A2A Security & Approval Design
+
+### MCP Primitive Selector
+
+| Need | Primitive | Controlled by |
+|------|-----------|---------------|
+| Model decides to act or look something up | Tool | Model |
+| Host attaches read-only context | Resource | Application |
+| Host reads one item by ID | Resource template | Application |
+| User picks a reusable workflow template | Prompt | User |
+| Client must learn that data changed | Resource subscription + `notifications/resources/updated` | Server pushes, client re-reads |
+
+### MCP vs A2A Selector
+
+| Situation | Choice |
+|-----------|--------|
+| Connect an agent to tools, databases, files | MCP |
+| Delegate an outcome to another autonomous agent | A2A |
+| Specialist agent uses tools internally and is called by other agents | A2A at the boundary, MCP inside |
+| Need change notifications for data | MCP resource subscriptions |
+| Need long-running task states and artifacts | A2A tasks |
+
+### A2A Security Outcome Matrix
+
+| Condition | Where it is decided | Result |
+|-----------|--------------------|--------|
+| Request for the Agent Card | Public path | Card returned without credentials |
+| No API key | Authentication middleware | HTTP 401 `missing API key` |
+| Unknown API key | Authentication middleware | HTTP 401 `invalid API key` |
+| Valid key, missing skill scope | Executor | Task `REJECTED` |
+| Valid key with required scope | Executor | `WORKING` → artifact → `COMPLETED` |
+
+### Agent Action Approval Selector
+
+| Action | Control |
+|--------|---------|
+| Read-only lookup | Tool allowed, scoped to the user |
+| Reversible low-risk write | Deterministic validation + audit log |
+| Policy decision (refund eligibility) | Deterministic rules; LLM only recommends |
+| Money movement or irreversible action | Asynchronous human approval, row locks, re-validation, idempotent execution |
+| LLM recommendation disagrees with verified data | `MANUAL_REVIEW` |

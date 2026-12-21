@@ -81,3 +81,9 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 - [WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md](WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md) — prompt chaining, parallelization, routing, orchestrator-worker (`Send` + reducer) and evaluator-optimizer walkthroughs; Claude Code harness (`CLAUDE.md`, skills, subagents, hooks, plugins, agent teams); PageIndex as agent tools; MCP multi-transport client; LangServe.
 
 **Worked patterns:** [CREWAI-CORE-PATTERNS-WORKED.md](CREWAI-CORE-PATTERNS-WORKED.md)
+
+---
+
+## Industry Practice: Production Approvals & Deterministic Business Rules
+
+- [PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md](PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md) — from the full-stack CrewAI support project: LLM recommends, deterministic rules decide, asynchronous human approval for refunds; structured outputs and guardrails, customer-scoped tools, row locks (`SELECT ... FOR UPDATE`), re-validation at approval time, `MANUAL_REVIEW`, ticket state machine, failure handling, and production hardening (admin auth, background workers, idempotency, audit).
