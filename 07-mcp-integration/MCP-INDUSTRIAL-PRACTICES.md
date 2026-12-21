@@ -52,7 +52,39 @@ def create_refund(request: RefundRequest) -> str:
 
 ---
 
-## 3. Transports
+## 3. Structured Returns (Recommended)
+
+Prefer returning a dict or Pydantic model so the agent can reason about status:
+
+```python
+from typing import Literal
+
+class ToolResult(BaseModel):
+    status: Literal["success", "error", "needs_approval"]
+    message: str
+    data: dict | None = None
+
+@mcp.tool
+def create_refund(request: RefundRequest) -> ToolResult:
+    """Create a refund request. Returns needs_approval if amount is high."""
+    if request.amount > 500:
+        return ToolResult(
+            status="needs_approval",
+            message="Amount exceeds limit",
+            data={"order_id": request.order_id, "amount": request.amount}
+        )
+    return ToolResult(
+        status="success",
+        message="Refund request created",
+        data={"request_id": "ref_123"}
+    )
+```
+
+This makes it easier for the agent (or a human-in-the-loop node) to decide the next step.
+
+---
+
+## 4. Transports
 
 | Transport | Use case | Notes |
 |-----------|----------|-------|
@@ -63,7 +95,7 @@ For production remote servers, prefer Streamable HTTP with authentication.
 
 ---
 
-## 4. Security Practices
+## 5. Security Practices
 
 - **Least privilege:** Each tool should do the minimum necessary.
 - **Authentication:** Remote MCP servers must require auth (API key, OAuth, etc.).
@@ -71,10 +103,11 @@ For production remote servers, prefer Streamable HTTP with authentication.
 - **No side effects without approval:** Tools that modify data should return a request ID or require an explicit confirmation step.
 - **Logging:** Log tool name, arguments (redacted), and result status. Never log secrets or full PII.
 - **Rate limiting:** Protect expensive or sensitive tools.
+- **Idempotency:** For tools that create or modify resources, accept an idempotency key when possible.
 
 ---
 
-## 5. Error Handling
+## 6. Error Handling
 
 ```python
 @mcp.tool
@@ -95,7 +128,7 @@ Return clear, non-sensitive error messages to the agent. Log detailed errors ser
 
 ---
 
-## 6. Client Patterns
+## 7. Client Patterns
 
 ### LangChain MCP Adapter (conceptual)
 
@@ -122,7 +155,20 @@ tools = await client.get_tools()
 
 ---
 
-## 7. Production Checklist
+## 8. Approval Pattern for Side Effects
+
+When a tool needs human approval:
+
+1. Tool returns `status="needs_approval"` and a request ID.
+2. Agent (or LangGraph node) pauses with `interrupt()`.
+3. Human approves or rejects.
+4. A second tool (`confirm_refund(request_id)`) executes the action only after approval.
+
+This keeps the MCP tool itself simple and moves the approval decision into the agent graph.
+
+---
+
+## 9. Production Checklist
 
 - [ ] Tools have clear docstrings and typed inputs
 - [ ] Business rules enforced in code
@@ -134,15 +180,17 @@ tools = await client.get_tools()
 - [ ] Side-effect tools require approval or return request IDs
 - [ ] Timeouts and rate limits where appropriate
 - [ ] Health check or simple connectivity test
+- [ ] Idempotency for create/update tools where practical
 
 ---
 
-## 8. Interview Points
+## 10. Interview Points
 
 - “Why MCP instead of hard-coded tools?” → Reusability, separation of concerns, standardized discovery.
 - “How do you secure an MCP server?” → Auth, validation, least privilege, no secrets in responses, logging.
 - “stdio vs HTTP?” → stdio for local/dev; HTTP/SSE for remote multi-client production.
 - “How does the client discover tools?” → `list_tools` then `call_tool`.
+- “How do you handle a tool that needs approval?” → Return a request ID or `needs_approval` status; pause the graph with `interrupt()`; execute only after confirmation.
 
 ---
 
