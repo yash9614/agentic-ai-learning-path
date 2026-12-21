@@ -47,3 +47,7 @@ Connect a LangGraph agent to at least one MCP server and call its tools. Optiona
 ## Telusko MCP Server, Client & Support App Guide
 
 - [MCP-SERVER-CLIENT-AND-SUPPORT-APP.md](MCP-SERVER-CLIENT-AND-SUPPORT-APP.md) — Progressive FastMCP patterns (`stdio` vs Streamable HTTP, sessions, notifications, tool-to-tool, error handling, auth, GitHub MCP) + full-stack Support App with server-side role-based tool permissions and Groq drop-in client.
+
+## Telusko MCP & A2A Sessions (19–20 Dec 2026): Resources, Subscriptions & A2A Security
+
+- [MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md](MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) — MCP tools vs resources vs resource templates vs prompts (who controls each), resource subscriptions and `notifications/resources/updated` with multi-replica pitfalls, three agents over A2A (LangGraph + CrewAI servers behind one protocol), A2A API-key authentication with hashed keys, public Agent Card, per-skill scopes, 401 vs `REJECTED`, production hardening, and Groq open-weight swap.

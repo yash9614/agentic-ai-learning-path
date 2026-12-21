@@ -153,3 +153,5 @@ See [LANGCHAIN-RAG-AND-AGENTS-FROM-TUTORIALS.md](../03-react-and-tool-calling/LA
 162. How would you add citations to a LangChain RAG answer?
 
 See [LANGCHAIN-INDUSTRY-PRACTICES-AND-PROJECTS.md](../03-react-and-tool-calling/LANGCHAIN-INDUSTRY-PRACTICES-AND-PROJECTS.md).
+
+- Telusko MCP & A2A sessions + production approvals — answered questions Q163–Q192 (MCP tools/resources/prompts, resource subscriptions, A2A server/client anatomy, Agent Card security schemes, hashed API keys, per-skill scopes, 401 vs `REJECTED`, deterministic refund rules, asynchronous human approval, row locks and re-validation) + Spot-the-Bug scenarios S98–S109: [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part I](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-i--mcp-prompts-resources--subscriptions-a2a-agents-a2a-authentication--production-approvals).
