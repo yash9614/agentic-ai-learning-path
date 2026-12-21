@@ -80,7 +80,8 @@ Everything else is optional.
 
 ## Interview Practice
 
-- **[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Industry-focused practices and strong interview answers (recommended starting point for interview prep)
+- **[reference/TELUSKO-MUST-KNOW-EXAMPLES.md](reference/TELUSKO-MUST-KNOW-EXAMPLES.md)** — Must-know code patterns from Telusko (MCP server, interrupt/HITL, reducers, Send, tool calling)
+- **[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Industry-focused practices and strong interview answers
 - [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) — core question list
 - [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) — answered questions and spot-the-bug scenarios
 
