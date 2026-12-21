@@ -11,6 +11,18 @@ Benefits:
 
 Transports: stdio, streamable HTTP (SSE).
 
+## Industrial Practices (Start Here for Production)
+
+**[MCP-INDUSTRIAL-PRACTICES.md](MCP-INDUSTRIAL-PRACTICES.md)** — Coding standards, security, error handling, transports, multi-server clients, and a production checklist.
+
+Covers:
+- Pydantic-validated tool inputs
+- Business rules in code (not only prompts)
+- Authentication and least privilege
+- Clear error returns and safe logging
+- LangChain multi-server client pattern
+- Interview points
+
 ## Course Mapping (Telusko)
 
 - `MCP (Part - 2) 13-09-2026`
@@ -33,10 +45,12 @@ These cover FastMCP servers/clients, streamable HTTP, and a full support-app exa
 3. Difference between embedding tools directly vs exposing them via MCP?
 4. What transports does MCP support (stdio, streamable HTTP)?
 5. How would you put an approval interrupt inside a tool that is served over MCP?
+6. How do you secure a remote MCP server?
+7. Why use Pydantic models for tool inputs?
 
 ## Must-Do
 
-Connect a LangGraph agent to at least one MCP server and call its tools. Optionally expose one of your own tools via FastMCP.
+Connect a LangGraph agent to at least one MCP server and call its tools. Optionally expose one of your own tools via FastMCP following the industrial practices guide.
 
 ## Related
 
