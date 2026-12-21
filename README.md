@@ -80,7 +80,10 @@ Everything else is optional.
 
 ## Interview Practice
 
-[INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) and [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) are for review after you have built the projects.  
+- **[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Industry-focused practices and strong interview answers (recommended starting point for interview prep)
+- [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) — core question list
+- [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) — answered questions and spot-the-bug scenarios
+
 Being able to explain *your* design matters more than reciting pre-written answers.
 
 ## Industry Guides: MCP Resources & Subscriptions, A2A Security, Production Approvals
