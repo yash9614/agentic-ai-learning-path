@@ -2,6 +2,17 @@
 
 Practice these out loud. Draw the graph when possible.
 
+## Industry Practices (Recommended Start)
+
+**[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Distilled industry practices and strong interview answers covering:
+- Agent design patterns that matter
+- Production concerns (cost, reliability, observability, safety)
+- MCP & A2A
+- Evaluation approaches
+- Common interview questions with crisp answers
+
+---
+
 ## Foundational
 1. Difference between Generative AI and Agentic AI?
 2. What is an agent? Core components?
