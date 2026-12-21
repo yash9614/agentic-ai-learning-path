@@ -10,6 +10,17 @@ The LLM decides which tool to call and with what arguments. The system executes 
 
 In LangGraph this is typically a model node (with `bind_tools`) + a `ToolNode` + a conditional edge that loops until the model stops calling tools.
 
+## Amalgamated Guide (Telusko + Sourangshu Pal)
+
+**[LANGCHAIN-TELUSKO-AND-PAL-AMALGAMATED.md](LANGCHAIN-TELUSKO-AND-PAL-AMALGAMATED.md)** — Combined practical notes from both courses.
+
+Highlights:
+- Building blocks table (what each source is strongest at)
+- Retrieval patterns from Pal (fusion, reranking, query transforms, RAGAS)
+- Agent patterns from Telusko (ReAct, LangGraph, interrupts, MCP)
+- Practical code snippets
+- Prioritized learning order
+
 ## Course Coverage
 
 - Basic ReAct loops
@@ -29,8 +40,8 @@ In LangGraph this is typically a model node (with `bind_tools`) + a `ToolNode` +
 
 - Telusko: `Advance LangGraph (part - 2) 15-11-2026/agents` (programs 1–9)
 - Telusko: `Agents in Langgraph 21-11-2026/agents` (programs 1–21, including supervisor, handoffs, deep agent)
+- Sourangshu Pal: `genai-langchain-tutorials` (loaders, splitters, embeddings, vector stores, fusion retrieval, reranking, query transforms, RAGAS)
 - Original dump: `7-ReActAgents.ipynb`, `6-chatbotswithmultipletools.ipynb`
-- PDFs: `14-tool.pdf`, `15-ChatwithMultipletools.pdf`
 
 ## Interview Questions
 
