@@ -141,3 +141,45 @@ To run this entire enterprise architecture with **zero paid LLM/embedding APIs**
 - **Embeddings:** `HuggingFaceEmbeddings(model_name="BAAI/bge-small-en-v1.5", encode_kwargs={"normalize_embeddings": True})`.
 - **Reranker:** Local `CrossEncoder("BAAI/bge-reranker-base")` (free, fast, zero external calls).
 - **Helper / Grader / Intent / Answer LLMs:** `ChatGroq(model="llama-3.1-8b-instant", temperature=0)` for fast intent/grading and `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)` for grounded answer generation with `.with_structured_output(_Draft)`.
+
+
+---
+
+## 9. pgvector with LangChain: `langchain-postgres` `PGVector`
+
+The architecture above uses SQL directly. For LangChain retrievers, `langchain-postgres` provides `PGVector`, which stores documents in `langchain_pg_collection` / `langchain_pg_embedding` tables and supports metadata filters in SQL. Verified with **langchain-postgres 0.0.19** against PostgreSQL 17 with pgvector 0.8. Runnable file: [`examples/review-gaps/pgvector_store.py`](../examples/review-gaps/pgvector_store.py).
+
+Start pgvector locally:
+
+```bash
+docker run -d --name pgvector -e POSTGRES_PASSWORD=postgres -p 5432:5432 pgvector/pgvector:pg17
+```
+
+```python
+from langchain_core.documents import Document
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_postgres import PGVector
+
+embeddings = HuggingFaceEmbeddings(model_name="BAAI/bge-small-en-v1.5",
+                                   encode_kwargs={"normalize_embeddings": True})   # 384 dims, local
+store = PGVector(
+    embeddings=embeddings,
+    collection_name="agentic_rag_docs",
+    connection="postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres",  # or DATABASE_URL
+    use_jsonb=True,
+)
+store.add_documents(DOCS)
+
+store.similarity_search("How long do I have to ask for a refund?", k=2)
+store.similarity_search("checkpointer", k=2, filter={"tenant": {"$eq": "acme"}})   # metadata filter
+retriever = store.as_retriever(search_type="mmr", search_kwargs={"k": 2, "fetch_k": 3})
+```
+
+Verified output: similarity search returned the refund chunk first; the tenant filter returned only `acme` documents.
+
+### Indexing and production notes
+
+- `PGVector` creates the extension and tables for you. For large collections add an **HNSW** index on the embedding column, for example `CREATE INDEX ON langchain_pg_embedding USING hnsw (embedding vector_cosine_ops);` (choose `vector_l2_ops` or `vector_ip_ops` to match the distance strategy).
+- Keep the embedding dimension fixed per collection; changing the embedding model means re-embedding.
+- Use metadata filters for tenant/RBAC pre-filtering, and combine with keyword search (`TSVECTOR`) for hybrid retrieval as described in section 2.
+- Keep the connection string in `DATABASE_URL`; never commit credentials.

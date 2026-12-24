@@ -99,3 +99,10 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## Runnable Examples & Code Labs
 
 - [examples/production-patterns/](../examples/production-patterns/README.md) — deterministic refund rules with locked idempotent approvals, LangGraph `interrupt()` approval, LangSmith-traced RAG with custom evaluators, LiteLLM fallback chain. Code labs: [Production Approvals section 10](PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md#10-code-lab-deterministic-rules-idempotent-requests-and-locked-approvals), [LLM Observability section 11](LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#11-code-lab-tracing-and-evaluating-a-rag-pipeline). Interview prep: [Part K](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-k--code-reading-production-patterns--system-design-code-labs-for-mcp-a2a-approvals-hitl--observability).
+
+---
+
+## OpenAI Agents SDK
+
+- [OPENAI-AGENTS-SDK.md](OPENAI-AGENTS-SDK.md) — Agent, Runner, function tools, handoffs vs agents-as-tools, input/output/tool guardrails, sessions, tracing, and running open-weight models through Groq or local Hugging Face endpoints. Example: [examples/review-gaps/openai_agents_sdk_groq.py](../examples/review-gaps/openai_agents_sdk_groq.py).
+- CrewAI with Groq: see [section 9 of CREWAI-CREWS-AND-FLOWS.md](CREWAI-CREWS-AND-FLOWS.md#9-groq--open-weight-llm-configuration-and-a-runnable-example).

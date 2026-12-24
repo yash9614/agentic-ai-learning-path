@@ -147,3 +147,9 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 
 **Diagrams & explainability:** [RAG-DIAGRAMS-AND-EXPLAINABILITY.md](RAG-DIAGRAMS-AND-EXPLAINABILITY.md)  
 **RAGAS practical guide:** [RAGAS-FROM-DIVESH-SSE.md](RAGAS-FROM-DIVESH-SSE.md)
+
+
+## RAGAS Evaluation (Runnable) & pgvector with LangChain
+
+- [RAGAS-EVALUATION-RUNNABLE.md](RAGAS-EVALUATION-RUNNABLE.md) — run RAGAS faithfulness, answer relevancy, context precision and context recall with a Groq open-weight judge and local Hugging Face embeddings; how RAGAS fits with LangSmith tracing and datasets.
+- [SECURE-ENTERPRISE-RAG-ARCHITECTURE.md §9](SECURE-ENTERPRISE-RAG-ARCHITECTURE.md#9-pgvector-with-langchain-langchain-postgres-pgvector) — `langchain-postgres` `PGVector`, metadata filters, MMR retriever, HNSW index.

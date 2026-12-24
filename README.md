@@ -50,7 +50,7 @@ git clone https://github.com/yash9614/agentic-ai-learning-path.git
 cd agentic-ai-learning-path
 uv sync
 cp .env.example .env
-# add OPENAI_API_KEY
+# add GROQ_API_KEY (open-weight models on Groq; OPENAI_API_KEY only if you use OpenAI)
 ```
 
 `pyproject.toml` and `.env.example` are in the repo root.  
@@ -73,8 +73,9 @@ Everything else is optional.
 
 ## Provisional / Optional
 
-- A2A and Agent Security guides are provisional (curriculum outline only until sessions land).
-- CrewAI, GraphRAG, voice, and other bootcamp materials live in `reference/` as optional reading.
+- Optional deep dives live in `reference/` (GraphRAG, voice, and bootcamp materials).
+- CrewAI has dedicated guides in [06-workflows-and-routing](06-workflows-and-routing/README.md): [CREWAI-CREWS-AND-FLOWS.md](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md), [CREWAI-CORE-PATTERNS-WORKED.md](06-workflows-and-routing/CREWAI-CORE-PATTERNS-WORKED.md) and [CREWAI-ADVANCED-PATTERNS-EXPANDED.md](06-workflows-and-routing/CREWAI-ADVANCED-PATTERNS-EXPANDED.md).
+- A2A is covered in [07-mcp-integration](07-mcp-integration/README.md): [A2A-AND-MCP-INTEROPERABILITY.md](07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) and [MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md](07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md).
 
 ---
 
@@ -102,3 +103,19 @@ Being able to explain *your* design matters more than reciting pre-written answe
 ## Runnable Production Examples
 
 - [examples/production-patterns/](examples/production-patterns/README.md) — MCP notes server and client with subscriptions, A2A hotel agent with API-key auth and per-skill scopes plus client, deterministic refund rules with locked idempotent approvals, LangGraph `interrupt()` approval, LangSmith-traced RAG with custom evaluators, and a LiteLLM fallback chain. Code labs are linked from the MCP/A2A, approvals and observability guides; interview prep: [Part K](08-projects-and-interview/DEBUGGING-SCENARIOS.md).
+
+## Review-Gap Guides: LangGraph Mechanics, OpenAI Agents SDK, RAGAS, pgvector & LCEL Migration
+
+- [02-langgraph-basics/LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md](02-langgraph-basics/LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md) — parallel fan-out + reducers, `Send` map-reduce, subgraphs, `Command(goto=...)`, `interrupt()`/`Command(resume=...)`, SQLite and Postgres checkpointers, sync and async streaming.
+- [06-workflows-and-routing/OPENAI-AGENTS-SDK.md](06-workflows-and-routing/OPENAI-AGENTS-SDK.md) — Agent, Runner, function tools, handoffs vs agents-as-tools, guardrails, sessions, tracing, and Groq / Hugging Face endpoints.
+- [04-agentic-rag/RAGAS-EVALUATION-RUNNABLE.md](04-agentic-rag/RAGAS-EVALUATION-RUNNABLE.md) — running RAGAS faithfulness, answer relevancy, context precision and recall with an open-weight judge, and how it fits with LangSmith.
+- [04-agentic-rag/SECURE-ENTERPRISE-RAG-ARCHITECTURE.md](04-agentic-rag/SECURE-ENTERPRISE-RAG-ARCHITECTURE.md#9-pgvector-with-langchain-langchain-postgres-pgvector) — pgvector with `langchain-postgres` `PGVector`, metadata filters and HNSW.
+- [examples/review-gaps/](examples/review-gaps/README.md) — runnable examples for the guides above plus CrewAI.
+- Interview prep: [Part L](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-l--review-gaps-langgraph-mechanics-crewai-openai-agents-sdk-ragas-pgvector--lcel-migration).
+
+## Next to Learn (Optional)
+
+- **Langfuse** — open-source, self-hostable tracing and evaluation; see the backend comparison in [LLM Observability](06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#8-tool-choices) and [Langfuse docs](https://langfuse.com/docs).
+- **DSPy** — programming and optimizing LM pipelines with signatures and optimizers instead of hand-written prompts: [dspy.ai](https://dspy.ai/).
+- **AutoGen / AG2** — Microsoft's multi-agent conversation framework; compare with CrewAI and LangGraph using the framework matrix in [DIAGRAMS-AND-DECISION-MATRICES.md](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md).
+- **Amazon Bedrock AgentCore** — managed runtime, memory, gateway and observability for deploying agents on AWS: [AWS docs](https://docs.aws.amazon.com/bedrock-agentcore/).

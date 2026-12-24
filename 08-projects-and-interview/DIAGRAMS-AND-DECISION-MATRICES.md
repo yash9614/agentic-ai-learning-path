@@ -455,3 +455,42 @@ Guides: [LLM Observability: Tracing, Monitoring, Cost and Latency](../06-workflo
 | No artifact in A2A stream | Executor calls `add_artifact` before `complete()`; check terminal state |
 | Orchestrator answers from memory | Grounding instruction in the system prompt; confirm remote calls in traces |
 | 401 vs `REJECTED` | 401 = authentication (middleware); `REJECTED` = authorization (executor) |
+
+## Review-Gap Matrices: Agent Frameworks, Checkpointers & Evaluation
+
+### Agent Framework Selector
+
+| Need | Good fit | Why |
+|------|----------|-----|
+| Explicit state machine, cycles, durable HITL, time travel | LangGraph | Graph state, checkpointers, `interrupt()`, streaming |
+| Role-based collaboration with tasks and crews, quick multi-agent prototypes | CrewAI | Agents/tasks/crews, hierarchical manager, Flows for control |
+| Lightweight agents with handoffs, guardrails and sessions, OpenAI-compatible models | OpenAI Agents SDK | Small core (Agent, Runner, tools, handoffs), tracing; runs open-weight models via compatible endpoints |
+| Conversational multi-agent patterns and research-style collaboration | AutoGen / AG2 | Message-driven multi-agent conversations |
+| Cross-framework or cross-vendor agent communication | A2A (any framework inside) | Protocol boundary; frameworks stay internal |
+
+### Checkpointer Selector
+
+| Situation | Checkpointer |
+|-----------|--------------|
+| Unit tests, notebooks | `InMemorySaver` |
+| Local development, single process | `SqliteSaver` |
+| Production, multiple workers, HITL that survives deploys | `PostgresSaver` / `AsyncPostgresSaver` |
+
+### LangGraph Control-Flow Selector
+
+| Need | Construct |
+|------|-----------|
+| Fixed parallel branches | Multiple edges + reducer on shared keys |
+| Dynamic number of parallel workers | `Send` from a conditional edge + reducer |
+| Update state and route in one node | `Command(update=..., goto=...)` |
+| Pause for a human | `interrupt()` + `Command(resume=...)` + checkpointer |
+| Reuse a graph inside another | Subgraph as a node, or wrapped invoke |
+
+### Evaluation Tool Selector
+
+| Question | Tool |
+|----------|------|
+| What happened in this run? | LangSmith / Langfuse tracing |
+| How good is retrieval and grounding on a golden set? | RAGAS (context precision/recall, faithfulness, relevancy) |
+| Did a change improve results across versions? | LangSmith datasets + experiments, with RAGAS or custom evaluators |
+| Are tool calls and goals correct for agents? | RAGAS agent metrics, trajectory checks, task-specific tests |

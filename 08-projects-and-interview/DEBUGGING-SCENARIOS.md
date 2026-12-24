@@ -1442,3 +1442,274 @@ LANGSMITH_TRACING=true   # enabled on a medical assistant with patient data
 
 *Bug:* Prompts, retrieved documents and answers containing personal health data are uploaded to a hosted tracing service.  
 *Fix:* Redact or mask inputs and outputs, confirm policy and residency requirements, or use a self-hosted backend.
+
+
+## Part L — Review Gaps: LangGraph Mechanics, CrewAI, OpenAI Agents SDK, RAGAS, pgvector & LCEL Migration
+
+Source context: an external review of the learning repos. Guides: [LangGraph Mechanics](../02-langgraph-basics/LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md) · [OpenAI Agents SDK](../06-workflows-and-routing/OPENAI-AGENTS-SDK.md) · [CrewAI Crews & Flows](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md) · [RAGAS Evaluation (Runnable)](../04-agentic-rag/RAGAS-EVALUATION-RUNNABLE.md) · [pgvector with LangChain](../04-agentic-rag/SECURE-ENTERPRISE-RAG-ARCHITECTURE.md#9-pgvector-with-langchain-langchain-postgres-pgvector) · examples in [examples/review-gaps](../examples/review-gaps/README.md).
+
+### Interview Questions (Q255–Q286)
+
+#### LangGraph mechanics
+
+**Q255. Why does this state definition matter when both search nodes run in the same step?**
+
+```python
+class ResearchState(TypedDict, total=False):
+    topic: str
+    findings: Annotated[list[str], operator.add]
+```
+
+`search_docs` and `search_web` both write `findings` in the same superstep. The `operator.add` reducer concatenates the two lists. Without a reducer, LangGraph raises an error because it cannot decide which concurrent write wins.
+
+**Q256. What is the difference between static parallel edges and `Send`?**  
+Static parallel edges fan out to a fixed set of nodes known at graph-build time. `Send("worker", payload)` creates a dynamic number of parallel tasks at run time, one per item, each with its own input state. Both need reducers on keys that collect results.
+
+**Q257. What does this return, and where do the results go?**
+
+```python
+def fan_out(state):
+    return [Send("worker", {"item": i}) for i in state["items"]]
+```
+
+It returns one `Send` per item, so `worker` runs once per item with `{"item": i}` as its state. Each worker returns `{"results": [...]}`, and the reducer on `results` merges them. It is used as the path function of a conditional edge.
+
+**Q258. How do you compose a subgraph into a parent graph?**  
+Add the compiled subgraph as a node (`parent.add_node("analyze", sub.compile())`) when they share state keys, or call it inside a node function that maps parent state to subgraph input and back when schemas differ. Subgraphs improve modularity and can keep separate checkpoint namespaces.
+
+**Q259. What does a node returning `Command(update=..., goto=...)` do?**  
+It updates state and chooses the next node in one return, replacing a separate conditional edge. `goto` can target a node or `END`. `Command(resume=...)` is also how a paused interrupt is resumed, and tools can return `Command` to update state.
+
+**Q260. Why must `interrupt()` be used with a checkpointer, and what happens on resume?**  
+The checkpointer saves the paused state under the `thread_id`. On resume, the graph is invoked with `Command(resume=value)` and the same `thread_id`; `interrupt()` then returns that value. Code before `interrupt()` in the node runs again on resume, so it should be free of non-idempotent side effects.
+
+**Q261. Compare `InMemorySaver`, `SqliteSaver` and `PostgresSaver`.**  
+`InMemorySaver` is for tests and is lost on restart. `SqliteSaver` persists to a local file and suits development or a single process. `PostgresSaver` (or `AsyncPostgresSaver`) suits production with multiple workers; call `setup()` once to create its tables.
+
+**Q262. A paused approval disappeared after a deploy. What is the likely cause?**  
+The graph used `InMemorySaver`, or a non-persistent store, so the checkpoint was lost on restart. Use a durable checkpointer (Postgres in production) and resume with the same `thread_id`.
+
+**Q263. Explain LangGraph stream modes and when to use `astream`.**  
+`values` yields full state after each step, `updates` yields each node's output, `messages` streams LLM tokens with metadata, `custom` yields data written by nodes, and `debug` yields detailed events. Passing a list of modes yields `(mode, chunk)` tuples. Use `astream` in async servers such as FastAPI so streaming does not block the event loop.
+
+**Q264. What is `thread_id` and how does it relate to users?**  
+It identifies one conversation or run whose checkpoints are stored and resumed together. One user can have many threads, so do not equate `thread_id` with `user_id`; store user identity separately for authorization and long-term memory.
+
+#### CrewAI
+
+**Q265. What are the core CrewAI building blocks?**  
+`Agent` (role, goal, backstory, tools, LLM), `Task` (description, expected output, agent, optional context), `Crew` (agents + tasks + process), and `Flow` for event-driven orchestration with `@start`, `@listen` and `@router`.
+
+**Q266. Sequential vs hierarchical process?**  
+Sequential runs tasks in the order listed, passing outputs forward. Hierarchical adds a manager LLM that plans, delegates tasks to agents and validates results, which adds flexibility but also cost and less predictability.
+
+**Q267. How do you configure CrewAI to use Groq?**
+
+```python
+llm = LLM(model="groq/llama-3.3-70b-versatile", temperature=0.2)
+```
+
+Use the `groq/` provider prefix and set `GROQ_API_KEY`. For local models, point at an Ollama or vLLM server, for example `LLM(model="ollama/llama3.1", base_url="http://localhost:11434")`.
+
+**Q268. What does `context=[research]` on a CrewAI task do?**  
+It passes the output of the `research` task as context to the next task, so the writer agent sees the researcher's findings.
+
+**Q269. When would you choose CrewAI Flows over a Crew?**  
+Use a Crew for role-based collaboration on a set of tasks. Use a Flow when you need deterministic control flow, branching, state and persistence around crews, for example routing tickets before invoking a crew.
+
+#### OpenAI Agents SDK
+
+**Q270. What are the core primitives of the OpenAI Agents SDK?**  
+`Agent` (instructions, model, tools, handoffs, guardrails, output type), `Runner` (runs the loop), `@function_tool`, handoffs, guardrails, sessions for memory, and built-in tracing.
+
+**Q271. Can the OpenAI Agents SDK run open-weight models?**  
+Yes. Use `OpenAIChatCompletionsModel` with an `AsyncOpenAI` client pointed at an OpenAI-compatible endpoint such as Groq (`https://api.groq.com/openai/v1`) or a local vLLM/Ollama server hosting a Hugging Face model. Tool-calling reliability depends on the model and server.
+
+**Q272. Handoff vs agent-as-tool?**  
+A handoff transfers control to another agent, which owns the reply. An agent-as-tool is called like a tool and returns its output to the caller, which keeps control and can combine several specialists' results.
+
+**Q273. What does an input guardrail tripwire do?**
+
+```python
+return GuardrailFunctionOutput(output_info=check, tripwire_triggered=not check.is_support_question)
+```
+
+If `tripwire_triggered` is true, the SDK raises `InputGuardrailTripwireTriggered` and the run stops before the main agent answers. Guardrails complement but do not replace deterministic authorization.
+
+**Q274. What should you check about tracing in the Agents SDK before production?**  
+Tracing is enabled by default and exports to OpenAI's backend. If data must not leave your environment, disable it (`set_tracing_disabled(True)`) or route spans to your own processor/backend, and redact sensitive content.
+
+**Q275. How does `SQLiteSession` provide memory?**  
+It stores conversation items under a `session_id` and includes them on later `Runner.run(..., session=session)` calls. Use one session per conversation and a server database for production.
+
+#### RAGAS
+
+**Q276. Which RAGAS metrics diagnose retrieval vs generation?**  
+Context precision (ranking) and context recall (coverage) diagnose retrieval. Faithfulness (grounding) and answer relevancy diagnose generation. Answer correctness combines factual overlap and semantic similarity with the reference.
+
+**Q277. Which RAGAS metrics need reference answers?**  
+Context recall and answer correctness need references; context precision with reference does too. Faithfulness and answer relevancy can run without a reference, so they can monitor live traffic.
+
+**Q278. How do you use an open-weight judge with RAGAS 0.4?**  
+Create an OpenAI-compatible client for Groq and wrap it: `judge = llm_factory("llama-3.3-70b-versatile", provider="openai", client=client)`. Use local Hugging Face embeddings for relevancy. Then call `Faithfulness(llm=judge).score(...)`.
+
+**Q279. Low context recall but high faithfulness. What does that suggest?**  
+Retrieval missed relevant information, but the answer stayed within what was retrieved. Improve retrieval coverage (chunking, larger k, query rewriting, hybrid search) rather than the generator.
+
+**Q280. How do RAGAS and LangSmith complement each other?**  
+LangSmith provides traces, datasets and experiment comparison; RAGAS provides standardized RAG metrics. Run RAGAS on a golden dataset, log scores and traces to LangSmith or Langfuse, and gate releases on regressions.
+
+#### pgvector
+
+**Q281. Why choose pgvector for agentic RAG?**  
+It keeps vectors, metadata, RBAC fields and keyword search (`TSVECTOR`) in one transactional database, so filters and joins happen in SQL and there is one system to operate and back up. Dedicated vector databases may scale further or offer specialized features.
+
+**Q282. What does this filter do?**
+
+```python
+store.similarity_search("checkpointer", k=2, filter={"tenant": {"$eq": "acme"}})
+```
+
+It runs a similarity search restricted to documents whose metadata `tenant` equals `acme`. `PGVector` stores metadata as JSONB and applies the filter in SQL, which is how tenant isolation or access filtering is pushed into retrieval.
+
+**Q283. What must match when creating an HNSW index in pgvector?**  
+The operator class must match the distance used at query time: `vector_cosine_ops` for cosine, `vector_l2_ops` for L2, `vector_ip_ops` for inner product. The embedding dimension must match the model.
+
+#### LCEL migration
+
+**Q284. `from langchain.chains import create_retrieval_chain` fails on LangChain 1.x. How do you rewrite it with LCEL?**
+
+```python
+def format_docs(docs):
+    return "\n\n".join(d.page_content for d in docs)
+
+rag_chain = (
+    {"context": retriever | format_docs, "question": RunnablePassthrough()}
+    | prompt
+    | llm
+    | StrOutputParser()
+)
+```
+
+The retriever output is formatted into `context`, the question passes through unchanged, and the prompt, model and parser run in sequence. Legacy chain helpers moved to `langchain-classic`, but LCEL is the recommended form.
+
+**Q285. Which replacements apply to legacy imports?**  
+`ChatMessageHistory` from `langchain_community.chat_message_histories` → `InMemoryChatMessageHistory` from `langchain_core.chat_history`. `Neo4jGraph` / `GraphCypherQAChain` → `langchain_neo4j`. `langchain.chains` helpers → LCEL or `langchain-classic`. `langchain_community` is being sunset and warns on import.
+
+**Q286. Which environment variable names should new LangSmith setups use?**  
+Use `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` and optionally `LANGSMITH_ENDPOINT`. The older `LANGCHAIN_TRACING_V2`, `LANGCHAIN_API_KEY` and `LANGCHAIN_PROJECT` names are legacy aliases still understood by current SDKs.
+
+
+### Spot-the-Bug Scenarios (S132–S143)
+
+**S132 — Parallel writes without a reducer:**
+
+```python
+class State(TypedDict):
+    findings: list[str]     # written by two parallel nodes
+```
+
+*Bug:* Concurrent updates to `findings` raise an invalid-update error.  
+*Fix:* `findings: Annotated[list[str], operator.add]`.
+
+**S133 — Send results overwritten:**
+
+```python
+class MapState(TypedDict):
+    results: list[str]      # every worker writes results
+```
+
+*Bug:* Parallel `Send` workers write `results` concurrently without a reducer.  
+*Fix:* Annotate `results` with a reducer such as `operator.add`.
+
+**S134 — Interrupt without persistence:**
+
+```python
+graph = builder.compile(checkpointer=InMemorySaver())   # approval service restarted nightly
+```
+
+*Bug:* Paused approvals are lost on restart.  
+*Fix:* Use `PostgresSaver` (production) or `SqliteSaver` (single-process development).
+
+**S135 — Resume on a new thread:**
+
+```python
+graph.invoke(Command(resume="yes"), {"configurable": {"thread_id": str(uuid4())}})
+```
+
+*Bug:* A new `thread_id` starts a different thread instead of resuming the paused one.  
+*Fix:* Reuse the original `thread_id`.
+
+**S136 — Postgres checkpointer not initialized:**
+
+```python
+with PostgresSaver.from_conn_string(DB_URI) as saver:
+    graph = builder.compile(checkpointer=saver)   # fresh database
+```
+
+*Bug:* Checkpoint tables do not exist yet.  
+*Fix:* Call `saver.setup()` once before first use.
+
+**S137 — Legacy chain import:**
+
+```python
+from langchain.chains import create_retrieval_chain, create_stuff_documents_chain
+```
+
+*Bug:* `ModuleNotFoundError` on LangChain 1.x.  
+*Fix:* Rewrite with LCEL (`{"context": retriever | format_docs, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser()`).
+
+**S138 — Sunset community import for chat history:**
+
+```python
+from langchain_community.chat_message_histories import ChatMessageHistory
+```
+
+*Bug:* Works but imports the sunset `langchain_community` package and emits a deprecation warning.  
+*Fix:* `from langchain_core.chat_history import InMemoryChatMessageHistory`.
+
+**S139 — Old LangSmith env var in new docs:**
+
+```bash
+LANGCHAIN_API_KEY=...
+```
+
+*Bug:* Inconsistent with current `LANGSMITH_*` names and easy to confuse with the LLM provider key.  
+*Fix:* Use `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` and `LANGSMITH_PROJECT`; mention old names only as legacy aliases.
+
+**S140 — Agents SDK pointed at the wrong endpoint for Groq:**
+
+```python
+model = OpenAIChatCompletionsModel(model="llama-3.3-70b-versatile", openai_client=AsyncOpenAI())
+```
+
+*Bug:* `AsyncOpenAI()` without `base_url` calls OpenAI, which does not serve the Groq model, and needs an OpenAI key.  
+*Fix:* `AsyncOpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])`.
+
+**S141 — CrewAI model without provider prefix:**
+
+```python
+llm = LLM(model="llama-3.3-70b-versatile")   # intending Groq
+```
+
+*Bug:* Without the `groq/` prefix CrewAI cannot route to Groq.  
+*Fix:* `LLM(model="groq/llama-3.3-70b-versatile")` and set `GROQ_API_KEY`.
+
+**S142 — RAGAS faithfulness treated as retrieval quality:**
+
+```python
+if faithfulness_score > 0.9:
+    print("retriever is good")
+```
+
+*Bug:* Faithfulness measures whether the answer is supported by retrieved context, not whether retrieval found the right context.  
+*Fix:* Measure context recall and context precision for retrieval, and faithfulness for grounding.
+
+**S143 — pgvector dimension mismatch:**
+
+```sql
+embedding VECTOR(1536)   -- embeddings from BAAI/bge-small-en-v1.5 (384 dims)
+```
+
+*Bug:* Inserts fail or the schema is wrong because the column dimension does not match the embedding model.  
+*Fix:* Use `VECTOR(384)` for `bge-small-en-v1.5` (or the dimension of the chosen model), and re-embed if the model changes.

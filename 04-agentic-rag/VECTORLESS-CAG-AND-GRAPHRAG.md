@@ -112,9 +112,8 @@ Asking *"Which acquired startup is linked to Dr. Priya Nair's employer?"* requir
 The bootcamp notebooks already use **`ChatGroq`** with `Neo4jGraph` and `GraphCypherQAChain`, and demonstrate a critical production fix in `promptstatergies.ipynb`: **raw zero-shot Cypher generation frequently hallucinates relationship names or directionality**. Adding a `FewShotPromptTemplate` with 3–5 verified `(question, cypher_query)` examples dramatically boosts Cypher accuracy:
 
 ```python
-from langchain_community.graphs import Neo4jGraph
+from langchain_neo4j import GraphCypherQAChain, Neo4jGraph
 from langchain_groq import ChatGroq
-from langchain.chains import GraphCypherQAChain
 from langchain_core.prompts import FewShotPromptTemplate, PromptTemplate
 
 graph = Neo4jGraph(
