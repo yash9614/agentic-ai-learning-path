@@ -321,3 +321,193 @@ Even though the 20-12-2026 folder is named for evaluation, the code covers A2A s
 ## 8. Interview questions
 
 See [Part I of the debugging scenarios](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-i--mcp-prompts-resources--subscriptions-a2a-agents-a2a-authentication--production-approvals) for answered questions Q163 onward and Spot-the-Bug scenarios S98 onward.
+
+---
+
+## 9. Code lab: runnable examples
+
+Runnable versions live in [`examples/production-patterns/`](../examples/production-patterns/README.md). They use the official MCP SDK's built-in FastMCP (`mcp.server.fastmcp`) and `a2a-sdk` 1.x, and read every key from environment variables.
+
+### 9.1 MCP server: tool, prompt, resource, template and subscriptions
+
+```python
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("Notes Server")
+notes: list[str] = ["Learn what MCP is", "Build an MCP server"]
+
+low_level_server = mcp._mcp_server          # private attribute: pin the SDK version
+subscribers: dict[str, set] = {"notes://all": set()}   # set => idempotent subscribe
+
+@low_level_server.subscribe_resource()
+async def on_subscribe(uri) -> None:
+    if str(uri) not in subscribers:
+        raise ValueError(f"Unknown resource: {uri}")
+    subscribers[str(uri)].add(low_level_server.request_context.session)
+
+@low_level_server.unsubscribe_resource()
+async def on_unsubscribe(uri) -> None:
+    subscribers.get(str(uri), set()).discard(low_level_server.request_context.session)
+
+async def tell_subscribers(uri: str) -> None:
+    for session in list(subscribers.get(uri, set())):
+        try:
+            await session.send_resource_updated(uri)   # sends notifications/resources/updated
+        except Exception:
+            subscribers[uri].discard(session)          # drop disconnected clients
+
+@mcp.tool()
+async def add_note(text: str) -> str:
+    """Save a new note."""
+    notes.append(text)
+    await tell_subscribers("notes://all")
+    return f"Saved {text}"
+
+@mcp.prompt()
+def explain_topic(topic: str) -> str:
+    """A prompt that asks the LLM to explain a topic simply."""
+    return f"Explain {topic} to a beginner in 3 short bullet points."
+
+@mcp.resource("notes://all")
+def all_notes() -> str:
+    """All saved notes."""
+    return "\n".join(notes)
+
+@mcp.resource("notes://{index}")
+def one_note(index: int) -> str:
+    """One note, chosen by its position."""
+    if not 0 <= index < len(notes):
+        raise ValueError(f"No note at index {index}")
+    return notes[index]
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")     # http://127.0.0.1:8000/mcp
+```
+
+Full file: [`mcp_notes_server.py`](../examples/production-patterns/mcp_notes_server.py).
+
+### 9.2 MCP client: list, read and subscribe (no LLM needed)
+
+```python
+import asyncio
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+from mcp.types import ResourceUpdatedNotification, ServerNotification
+
+async def on_message(message) -> None:
+    if isinstance(message, ServerNotification) and isinstance(message.root, ResourceUpdatedNotification):
+        print("updated:", message.root.params.uri)   # only the URI; re-read to get content
+
+async def main() -> None:
+    async with streamablehttp_client("http://127.0.0.1:8000/mcp") as (read, write, _):
+        async with ClientSession(read, write, message_handler=on_message) as session:
+            await session.initialize()
+            print([p.name for p in (await session.list_prompts()).prompts])
+            print([t.uriTemplate for t in (await session.list_resource_templates()).resourceTemplates])
+            print((await session.read_resource("notes://1")).contents[0].text)
+
+            await session.subscribe_resource("notes://all")
+            await session.call_tool("add_note", {"text": "Learn subscriptions"})
+            await asyncio.sleep(1)
+            await session.unsubscribe_resource("notes://all")
+
+asyncio.run(main())
+```
+
+Full file: [`mcp_notes_client.py`](../examples/production-patterns/mcp_notes_client.py). Verified output: subscribing to `notes://all`, then calling `add_note` and `add_task`, delivers exactly one notification (`notes://all`); the new task is visible only when the client reads `tasks://all`.
+
+### 9.3 Letting an open-weight model use the MCP tools
+
+```python
+from langchain_groq import ChatGroq
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain.agents import create_agent
+
+client = MultiServerMCPClient({
+    "notes": {"transport": "streamable_http", "url": "http://127.0.0.1:8000/mcp"},
+})
+async def main():
+    tools = await client.get_tools()                 # MCP tools become LangChain tools
+    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)   # free-tier open-weight model
+    agent = create_agent(llm, tools)
+    result = await agent.ainvoke({"messages": [{"role": "user", "content": "Save a note: read MCP docs"}]})
+    print(result["messages"][-1].content)
+
+# import asyncio; asyncio.run(main())
+```
+
+### 9.4 A2A server with API-key authentication and per-skill scopes
+
+```python
+import hashlib, os
+from starlette.authentication import (AuthCredentials, AuthenticationBackend,
+                                      AuthenticationError, SimpleUser)
+
+API_KEY_HEADER, SEARCH_SCOPE, BOOK_SCOPE = "X-API-Key", "hotels:search", "hotels:book"
+PUBLIC_PATHS = {"/.well-known/agent-card.json"}
+
+def sha256(v: str) -> str:
+    return hashlib.sha256(v.encode()).hexdigest()
+
+# Store hashes only; demo keys come from the environment, production keys from a secrets manager.
+API_KEYS = {}
+if reader := os.getenv("HOTEL_READER_KEY"):
+    API_KEYS[sha256(reader)] = {"client": "travel-reader", "scopes": [SEARCH_SCOPE]}
+if booker := os.getenv("HOTEL_BOOKER_KEY"):
+    API_KEYS[sha256(booker)] = {"client": "travel-booker", "scopes": [SEARCH_SCOPE, BOOK_SCOPE]}
+
+class ApiKeyBackend(AuthenticationBackend):
+    async def authenticate(self, conn):
+        if conn.url.path in PUBLIC_PATHS:
+            return None                                   # card stays public
+        api_key = conn.headers.get(API_KEY_HEADER)
+        if not api_key:
+            raise AuthenticationError("missing API key")
+        entry = API_KEYS.get(sha256(api_key))
+        if entry is None:
+            raise AuthenticationError("invalid API key")
+        return AuthCredentials(entry["scopes"]), SimpleUser(entry["client"])
+```
+
+Authorization inside the executor, using an explicit skill from a structured request instead of a text prefix:
+
+```python
+async def execute(self, context, event_queue):
+    task = new_task_from_user_message(context.message)
+    await event_queue.enqueue_event(task)
+    updater = TaskUpdater(event_queue, task.id, task.context_id)
+
+    scopes = set(context.call_context.state["auth"].scopes)
+    skill = requested_skill(context)                     # "book_hotel" or "search_hotels"
+    needed = BOOK_SCOPE if skill == "book_hotel" else SEARCH_SCOPE
+
+    if needed not in scopes:
+        reason = new_text_message(f"Not allowed: this needs the '{needed}' scope.",
+                                  task_id=task.id, context_id=task.context_id)
+        await updater.reject(reason)                     # REJECTED, not an exception
+        return
+
+    await updater.start_work()
+    answer = book(context) if skill == "book_hotel" else search(context)
+    await updater.add_artifact([new_text_part(answer)])
+    await updater.complete()
+```
+
+Full files: [`a2a_hotel_agent_server.py`](../examples/production-patterns/a2a_hotel_agent_server.py) and [`a2a_hotel_agent_client.py`](../examples/production-patterns/a2a_hotel_agent_client.py). Verified outcomes: no key → HTTP 401, wrong key → HTTP 401, reader searches → `COMPLETED`, reader books → `TASK_STATE_REJECTED` with the missing scope named, booker books → `COMPLETED`.
+
+## 10. Key takeaways
+
+- Pick the MCP primitive by **who decides**: model → tool, application → resource, user → prompt.
+- A resource-updated notification is a **hint** carrying only the URI; the client re-reads.
+- Keep subscriber collections idempotent, drop dead sessions, and share them across replicas.
+- A2A wraps an existing agent; the caller never sees the framework or model inside.
+- Authentication (401, middleware) and authorization (`REJECTED`, executor) fail in different places with different signals.
+- Store key hashes, keep the Agent Card public, and authorize on an explicit operation, not on message wording.
+
+## 11. Common mistakes
+
+- Treating resources as tools (or the reverse) and putting writes behind resource reads.
+- Expecting notifications for URIs the client did not subscribe to.
+- Putting the Agent Card behind authentication, so clients cannot discover the rules.
+- Returning a 500 or raising when a scope is missing, instead of rejecting the task clearly.
+- Hard-coding demo API keys in client code or committing `api_keys.json` with real keys.

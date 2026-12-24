@@ -412,3 +412,46 @@ sequenceDiagram
 | Policy decision (refund eligibility) | Deterministic rules; LLM only recommends |
 | Money movement or irreversible action | Asynchronous human approval, row locks, re-validation, idempotent execution |
 | LLM recommendation disagrees with verified data | `MANUAL_REVIEW` |
+
+## Observability & MCP/A2A Debugging Matrices (Telusko Parts 33 & 34 Notes)
+
+Guides: [LLM Observability: Tracing, Monitoring, Cost and Latency](../06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md) · [MCP & A2A Integration Debugging](../07-mcp-integration/MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md)
+
+### Tracing vs Monitoring vs Evaluation
+
+| Question | Use | Output |
+|----------|-----|--------|
+| Why did this one request fail or answer badly? | Tracing | Run tree with inputs, outputs, timings, tokens, errors |
+| Is the system healthy across all users? | Monitoring | Trace/error counts, P50/P99 latency, cost, tokens, latency by tool |
+| Is the output good, and did a change improve it? | Evaluation | Scores on a dataset (LLM-as-judge, heuristics, references) |
+| Who should hear about a regression? | Alerts | Notifications on cost, errors, P99 latency, feedback score |
+
+### Latency Signal Selector
+
+| Signal | Describes | Use when |
+|--------|-----------|----------|
+| Average | Mean, pulled by outliers in either direction | Rough capacity estimates only |
+| P50 | Typical request | User experience for most traffic |
+| P95 / P99 | Tail / bad experience | SLOs, alerting, finding retry loops and slow tools |
+| Latency by tool | Median per tool | Deciding which tool to optimize or cache |
+
+### Observability Backend Selector
+
+| Constraint | Choice |
+|------------|--------|
+| LangChain / LangGraph app, zero code changes | LangSmith via `LANGSMITH_*` environment variables |
+| Data must stay in your infrastructure | Self-hosted Langfuse or Arize Phoenix |
+| Multiple backends or non-Python services | OpenTelemetry instrumentation |
+| Cost across many model providers | LLM gateway logging (LiteLLM) plus tracing |
+
+### MCP / A2A Symptom → First Check
+
+| Symptom | First check |
+|---------|-------------|
+| Import errors in a new MCP project | Project not named after a dependency (`mcp`) |
+| Cannot list prompts or templates | Use a client session (`list_prompts`, `list_resource_templates`) |
+| Subscribed but silent | URI spelling on both sides, `message_handler`, notify step called |
+| A2A client cannot find agent | Open `/.well-known/agent-card.json` |
+| No artifact in A2A stream | Executor calls `add_artifact` before `complete()`; check terminal state |
+| Orchestrator answers from memory | Grounding instruction in the system prompt; confirm remote calls in traces |
+| 401 vs `REJECTED` | 401 = authentication (middleware); `REJECTED` = authorization (executor) |
