@@ -20,7 +20,7 @@ Progressive notebooks:
 7. LangSmith tracing
 8. HITL (`8_HITL.py`)
 
-Adapted versions (simple graph + HITL) are available in the generative path: [generative-ai-learning-path/examples/codebasics-companions/](https://github.com/yash9614/generative-ai-learning-path/tree/main/examples/codebasics-companions).
+**Adapted versions** (simple graph, conditional edges, tool call, tool agent, memory, HITL) are available in the generative path: [generative-ai-learning-path/examples/codebasics-companions/langgraph/](https://github.com/yash9614/generative-ai-learning-path/tree/main/examples/codebasics-companions/langgraph).
 
 **When to use:** After or alongside Stage 2 (LangGraph basics) and Stage 5 (HITL) in this path.
 
@@ -53,11 +53,13 @@ Adapted starter in the generative path: `examples/codebasics-companions/mcp/`.
 
 Borrow domain framing and tool design when building the priority support-ticket triage projects in this path. Prefer LangGraph + FastAPI + Docker + evaluation for final deliverables.
 
+Simplified skeletons live in the generative path under `examples/codebasics-companions/` (HR Assist + Travel Assistant).
+
 ---
 
 ## Recommendation
 
-1. Use Codebasics LangGraph notebooks for progressive hands-on practice.
+1. Use Codebasics LangGraph notebooks or the adapted `.py` files for progressive hands-on practice.
 2. Return to this path for durable checkpoints, production approvals, MCP industrial practices, evaluation, and the two priority projects.
 3. Keep CrewAI optional.
 
