@@ -62,6 +62,8 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 
 [CREWAI-CREWS-AND-FLOWS.md](CREWAI-CREWS-AND-FLOWS.md) — agents, tasks, crews, sequential vs hierarchical processes, tools, guardrails and structured output, memory and knowledge sources, Flows (`@start`, `@listen`, `@router`, `and_`/`or_`, HITL, `@persist`), and the full-stack CrewAI support project.
 
+The guide now also covers `@CrewBase` + YAML project structure, task context and async tasks, guardrail retries and run limits, `@persist` resume vs fork, conversational flows (`@human_feedback` vs `handle_turn()`), knowledge vs memory vs RAG tools, tracing and cost, failure modes, and a CrewAI Flow vs LangGraph comparison. Runnable demo: [examples/crewai-support-triage](../examples/crewai-support-triage/README.md).
+
 ---
 
 ## Telusko Advanced LangGraph & Capstone Guide
@@ -80,7 +82,7 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 
 - [WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md](WORKFLOW-PATTERNS-CLAUDE-CODE-AND-TOOL-SERVING.md) — prompt chaining, parallelization, routing, orchestrator-worker (`Send` + reducer) and evaluator-optimizer walkthroughs; Claude Code harness (`CLAUDE.md`, skills, subagents, hooks, plugins, agent teams); PageIndex as agent tools; MCP multi-transport client; LangServe.
 
-**Worked patterns:** [CREWAI-CORE-PATTERNS-WORKED.md](CREWAI-CORE-PATTERNS-WORKED.md)
+**Worked patterns:** [CREWAI-CORE-PATTERNS-WORKED.md](CREWAI-CORE-PATTERNS-WORKED.md) (merged into [CREWAI-CREWS-AND-FLOWS.md](CREWAI-CREWS-AND-FLOWS.md))
 
 ---
 

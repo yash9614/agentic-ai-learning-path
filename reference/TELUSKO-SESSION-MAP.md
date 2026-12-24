@@ -56,3 +56,9 @@ Update this file when new session folders appear in the course repo.
 | 34: `AI Evaluation & LangSmith 20-12-2026` | `a2a_auth_project` (A2A auth); no LangSmith code was published | [Part 34 notes](../07-mcp-integration/notes/TELUSKO-Part-34-A2A-Auth-and-LangSmith.md) | [examples/course-a2a-auth-project](../examples/course-a2a-auth-project/README.md), [examples/langsmith-rag-eval](../examples/langsmith-rag-eval/README.md) (built for this repo) | [A2A security](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#4-securing-an-a2a-agent-api-keys-agent-card-security-schemes-per-skill-scopes), [LangSmith guide](../06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#14-langsmith-in-practice-the-canonical-rag-demo-datasets-experiments-studio) |
 
 Corrections applied to the course material: SHA-256 suits long random API keys but is not password storage; authorization is checked per action, not by `startswith("book")`; subscriptions use the public low-level server instead of `mcp._mcp_server`; "no code change" tracing applies to LangChain/LangGraph only; LangGraph Studio works for your own graph via `langgraph dev`.
+
+## CrewAI depth (support-triage demo)
+
+| Topic | Runnable code | Guide |
+|---|---|---|
+| CrewAI crews and Flows (`@CrewBase` + YAML, guardrails, `@persist` resume vs fork, human feedback, conversational flows) and the same router in LangGraph | [examples/crewai-support-triage](../examples/crewai-support-triage/README.md) | [CrewAI Crews & Flows, sections 10–18](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md#10-project-structure-crewai-create-crewbase-and-yaml) |

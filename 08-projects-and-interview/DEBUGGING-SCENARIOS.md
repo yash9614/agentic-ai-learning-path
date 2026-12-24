@@ -1756,3 +1756,33 @@ Text has many ways to express the same intent. The course checked `startswith("b
 
 **Q298. stdio vs Streamable HTTP transport in MCP?**  
 With stdio the client launches the server as a local subprocess and exchanges newline-delimited JSON-RPC over stdin/stdout, with credentials from the environment. Streamable HTTP serves one HTTP endpoint that many local or remote clients can share, and is where MCP's OAuth 2.1 authorization applies.
+
+---
+
+## Part N — CrewAI Crews, Flows & LangGraph Comparison
+
+Short answers based on the [CrewAI guide](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md) and the runnable demo in [`examples/crewai-support-triage/`](../examples/crewai-support-triage/README.md) (CrewAI 1.15.54, LangGraph 1.3.6).
+
+**Q299. Crew vs Flow in CrewAI?**  
+A crew is a team of agents doing tasks in a sequential or hierarchical process; the agents decide how to do the work. A Flow orchestrates steps with events (`@start`, `@listen`, `@router`), typed state and persistence. Typical design: a Flow controls the order, routing and state, and its steps call small crews for the LLM work.
+
+**Q300. When does a hierarchical process go wrong?**  
+The manager LLM plans, delegates and reviews every task, which adds calls, cost and latency, and it can delegate to the wrong agent or loop on validation. For a fixed pipeline a sequential crew (or a Flow) is simpler, cheaper and easier to debug. Hierarchical needs `manager_llm` or `manager_agent`.
+
+**Q301. How do guardrail retries work?**  
+A guardrail checks the task output and returns `(True, value)` or `(False, feedback)`. On failure CrewAI sends the feedback back to the agent to regenerate, up to `guardrail_max_retries`; after that the task raises an error. In the demo a refund promise is rejected once and fixed on retry, and a model that always promises a refund fails after 2 retries.
+
+**Q302. How do you resume a persisted Flow?**  
+`kickoff(inputs={"id": old_id})` resumes: it loads the latest snapshot and keeps writing under the same id (this form is deprecated). `kickoff(restore_from_state_id=old_id)` forks: it hydrates from that snapshot but records a new run with a new id, leaving the source history intact. In both cases the flow re-runs from `@start` with the restored state, so steps with side effects must be idempotent.
+
+**Q303. Why use Flows instead of one big crew?**  
+A single crew leaves ordering and branching to the agents, which is less predictable and costs more calls. A Flow makes routing explicit (`@router`), keeps typed Pydantic state, persists checkpoints with `@persist`, and can pause for human feedback, while each step still uses a crew where agent reasoning is useful.
+
+**Q304. CrewAI vs LangGraph?**  
+CrewAI is higher level: roles, tasks, crews and decorator-based Flows, quick for role-based collaboration. LangGraph is a state graph with explicit nodes, edges, reducers, `interrupt()` and checkpoint history, which gives finer control and easier inspection of every step. Choose CrewAI for fast multi-agent setup, LangGraph for custom loops, durable human-in-the-loop and complex state.
+
+**Q305. How do you control CrewAI cost?**  
+Set `max_iter`, `max_execution_time`, `max_rpm` and `guardrail_max_retries`, since each retry or tool loop is another paid call; split work into small crews called from a Flow; use a cheaper open-weight model on Groq for simple steps; and track `usage_metrics` (tokens per run) and traces to find expensive runs.
+
+**Q306. `@human_feedback` vs `handle_turn()`?**  
+`@human_feedback` pauses one step so a reviewer can approve or reject its output, and routes on the outcome. `handle_turn(message, session_id=...)` processes the next user message in a conversational flow and needs conversational mode (`@ConversationConfig`). A support bot uses `handle_turn()` for chat messages and `@human_feedback` or an async approval for steps like refunds.

@@ -571,3 +571,25 @@ flowchart TD
 | Extra LLM hop | No | Yes, inside the remote agent |
 | Debugging | Tool inputs/outputs visible | Remote reasoning opaque without shared tracing |
 | Use when | Adding capabilities to your agent | Delegating to agents owned by other teams/vendors |
+
+---
+
+## CrewAI Support-Triage Flow: Router, Persist Checkpoint & Human Feedback
+
+From [`examples/crewai-support-triage/support_flow.py`](../examples/crewai-support-triage/support_flow.py); explained in [CrewAI guide, section 13](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md#13-flows-in-depth-persist-resume-vs-fork-conversational-flows-usage).
+
+```mermaid
+flowchart TD
+    A["receive_ticket<br/>@start"] --> B["classify<br/>runs triage crew"]
+    B --> R{"route<br/>@router"}
+    R -->|"auto_reply"| S["send_reply"]
+    R -->|"refund"| H["review_refund<br/>@human_feedback"]
+    H -->|"approved"| AP["refund_approved"]
+    H -->|"rejected"| RJ["close_rejected"]
+    A -.-> P[("SQLite<br/>@persist checkpoint")]
+    B -.-> P
+    H -.-> P
+    S -.-> P
+    AP -.-> P
+    RJ -.-> P
+```
