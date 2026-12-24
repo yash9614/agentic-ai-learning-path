@@ -61,3 +61,9 @@ Across both dumps, four clean modular layouts show how to move from notebooks to
 ## Verification
 
 Run `python3 scripts/verify_advanced_rag_patterns.py` to test the deterministic guardrail filter, `GuardrailViolation` enforcement, complexity router, and automatic fallback chain offline.
+
+---
+
+## Code lab: LiteLLM fallback chain
+
+A runnable open-weight fallback chain (Groq primary → smaller Groq model → local Ollama) is in [`examples/production-patterns/litellm_fallback_chain.py`](../examples/production-patterns/litellm_fallback_chain.py), with the snippet explained in [LLM Observability, section 11.5](LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#115-litellm-fallback-chain-across-open-weight-providers).

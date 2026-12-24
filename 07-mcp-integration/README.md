@@ -78,3 +78,7 @@ These complement the distilled industry guide above.
 ## Integration Debugging: MCP Client Pitfalls & A2A Task Events (Telusko Parts 33 & 34 Notes)
 
 - [MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md](MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md) — distilled debugging knowledge from the full Part 33 & 34 notes: project naming trap, client discovery asymmetries (sessions for listing prompts and templates), subscription symptom → cause table, capabilities vs skills, executor contract, A2A event stream handling, orchestrator grounding instruction, auth edge cases, reviewer-model diversity, and a consolidated error table. Observability: [LLM Observability](../06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md).
+
+## Runnable Examples & Code Labs
+
+- [examples/production-patterns/](../examples/production-patterns/README.md) — runnable MCP notes server/client with subscriptions and A2A hotel agent with API-key auth and per-skill scopes. Code labs: [MCP guide section 9](MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#9-code-lab-runnable-examples), [debugging guide section 11](MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md#11-code-lab-robust-event-handling-and-orchestrator-grounding). Interview prep: [Part K](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-k--code-reading-production-patterns--system-design-code-labs-for-mcp-a2a-approvals-hitl--observability).

@@ -93,3 +93,9 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## Industry Practice: LLM Observability, Tracing & Monitoring
 
 - [LLM-OBSERVABILITY-TRACING-AND-MONITORING.md](LLM-OBSERVABILITY-TRACING-AND-MONITORING.md) — distilled from the LangSmith half of Telusko Part 34: why LLM apps need tracing, project/trace/run, cost multipliers, monitoring dashboards, P50 vs P99, alerts, playground and evaluators, trace privacy and redaction, production practices, and Langfuse / Phoenix / OpenTelemetry alternatives. Interview questions: [Part J](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-j--llm-observability-tracing--monitoring-and-mcp--a2a-integration-debugging).
+
+---
+
+## Runnable Examples & Code Labs
+
+- [examples/production-patterns/](../examples/production-patterns/README.md) — deterministic refund rules with locked idempotent approvals, LangGraph `interrupt()` approval, LangSmith-traced RAG with custom evaluators, LiteLLM fallback chain. Code labs: [Production Approvals section 10](PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md#10-code-lab-deterministic-rules-idempotent-requests-and-locked-approvals), [LLM Observability section 11](LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#11-code-lab-tracing-and-evaluating-a-rag-pipeline). Interview prep: [Part K](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-k--code-reading-production-patterns--system-design-code-labs-for-mcp-a2a-approvals-hitl--observability).

@@ -186,3 +186,148 @@ Because the business rules are deterministic, swapping the model changes recomme
 ## 9. Interview questions
 
 See [Part I of the debugging scenarios](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-i--mcp-prompts-resources--subscriptions-a2a-agents-a2a-authentication--production-approvals).
+
+---
+
+## 10. Code lab: deterministic rules, idempotent requests and locked approvals
+
+The guide above described the pattern; this section shows it as runnable code. [`refund_approval_service.py`](../examples/production-patterns/refund_approval_service.py) uses SQLite from the standard library, so it runs offline. `BEGIN IMMEDIATE` serializes writers the way `SELECT ... FOR UPDATE` locks rows in Postgres.
+
+### 10.1 Deterministic eligibility rules
+
+```python
+from datetime import datetime, timedelta, timezone
+
+REFUND_WINDOW = timedelta(days=7)
+
+def evaluate_order(order, now=None):
+    """Return (eligible, reason, amount). Pure, unit-testable, no LLM involved."""
+    now = now or datetime.now(timezone.utc)
+    if order is None:
+        return False, "Order not found for this customer.", 0
+    if order["payment_status"] != "PAID":
+        return False, "Order is not paid.", 0
+    if order["refunded"]:
+        return False, "Order was already refunded.", 0
+    if order["course_completed"]:
+        return False, "Course already completed.", 0
+    if now - datetime.fromisoformat(order["purchased_at"]) > REFUND_WINDOW:
+        return False, "Refund window of 7 days has passed.", 0
+    if not order["amount"] or order["amount"] <= 0:
+        return False, "Order amount is missing or invalid.", 0
+    return True, "Eligible for refund.", order["amount"]
+
+def find_order(conn, customer_id, order_id):
+    # Ownership check: both ids must match.
+    return conn.execute("SELECT * FROM orders WHERE id = ? AND customer_id = ?",
+                        (order_id, customer_id)).fetchone()
+```
+
+### 10.2 Request path: idempotency key + LLM recommendation checked against rules
+
+```python
+def create_refund_ticket(conn, customer_id, order_id, llm_recommendation, idempotency_key):
+    with write_txn(conn):
+        existing = conn.execute("SELECT id, status FROM tickets WHERE idempotency_key = ?",
+                                (idempotency_key,)).fetchone()
+        if existing:                      # retried POST: return the same ticket
+            return existing["id"], existing["status"]
+
+        eligible, reason, amount = evaluate_order(find_order(conn, customer_id, order_id))
+        if not eligible:
+            status, refund_amount = "REFUND_NOT_ELIGIBLE", None
+        elif (llm_recommendation.get("eligible") is True
+              and llm_recommendation.get("refund_amount") == amount):
+            status, refund_amount = "AWAITING_APPROVAL", amount
+        else:
+            status, refund_amount = "MANUAL_REVIEW", amount   # LLM disagrees with verified data
+        ...
+```
+
+### 10.3 Approval path: lock, state check, re-validation, audit
+
+```python
+def decide_refund(conn, ticket_id, approve: bool, admin: str):
+    if not admin:
+        raise PermissionError("admin authentication required")
+    with write_txn(conn):                 # serializes concurrent approvals
+        ticket = conn.execute("SELECT * FROM tickets WHERE id = ?", (ticket_id,)).fetchone()
+        if ticket["status"] != "AWAITING_APPROVAL":
+            raise Conflict(f"ticket is {ticket['status']}, not AWAITING_APPROVAL")   # HTTP 409
+
+        if not approve:
+            new_status = "REFUND_REJECTED"
+        else:
+            order = find_order(conn, ticket["customer_id"], ticket["order_id"])
+            eligible, reason, amount = evaluate_order(order)      # re-validate at approval time
+            if not eligible:
+                new_status = "REFUND_NOT_ELIGIBLE"
+            elif amount != ticket["refund_amount"]:
+                new_status = "MANUAL_REVIEW"
+            else:
+                conn.execute("UPDATE orders SET refunded = 1 WHERE id = ?", (order["id"],))
+                new_status = "REFUND_SIMULATED"
+        conn.execute("UPDATE tickets SET status = ? WHERE id = ?", (new_status, ticket_id))
+        audit(conn, ticket_id, admin, "approve" if approve else "reject", new_status)
+        return new_status
+```
+
+Postgres equivalent of the lock:
+
+```sql
+BEGIN;
+SELECT * FROM tickets WHERE id = $1 FOR UPDATE;
+SELECT * FROM orders  WHERE id = $2 FOR UPDATE;
+-- check status, re-run rules, update, insert audit row
+COMMIT;
+```
+
+Verified demo output: a retried request with the same idempotency key returns the same ticket; another customer's order and an expired window end in `REFUND_NOT_ELIGIBLE`; an LLM amount that disagrees ends in `MANUAL_REVIEW`; two admins approving at once produce one `REFUND_SIMULATED` and one `409`; the audit log records who approved.
+
+### 10.4 LangGraph HITL approval with `interrupt()` and `Command(resume=...)`
+
+When the approval happens inside a graph run (for example an internal tool), LangGraph can pause the graph durably and resume it when the human answers:
+
+```python
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
+
+def ask_human(state):
+    # Pauses here; the payload is returned to the caller as an interrupt.
+    # On resume, interrupt() returns the value from Command(resume=...).
+    answer = interrupt({"question": "Approve this refund?",
+                        "order_id": state["order_id"], "amount": state["amount"]})
+    return {"decision": str(answer).strip().lower()}
+
+def execute(state):
+    return {"status": "REFUND_APPROVED" if state["decision"] == "approve" else "REFUND_REJECTED"}
+
+graph = builder.compile(checkpointer=InMemorySaver())   # a checkpointer is required
+
+config = {"configurable": {"thread_id": "t-approve"}}
+paused = graph.invoke({"order_id": 1, "amount": 4999}, config)
+print(paused["__interrupt__"])                          # show the approval request
+done = graph.invoke(Command(resume="approve"), config)  # same thread_id resumes the run
+print(done["status"])                                  # REFUND_APPROVED
+```
+
+Full file: [`langgraph_hitl_approval.py`](../examples/production-patterns/langgraph_hitl_approval.py). Use a durable checkpointer (Postgres/SQLite) in production; `InMemorySaver` loses paused approvals on restart. The database-backed approval queue in 10.3 is usually better for approvals that can wait days and be handled by any admin.
+
+## 11. Key takeaways
+
+- The LLM recommends; deterministic code decides; a human approves money movement.
+- Rules are pure functions with reasons, unit-tested without an LLM.
+- Bind ownership in code (`customer_id` + `order_id`), never from LLM arguments.
+- Approvals are asynchronous and durable, lock rows, check the expected state, and re-validate rules.
+- Idempotency keys protect ticket creation and refund execution from retries.
+- Authenticate and authorize admin endpoints, and write every decision to an audit log.
+
+## 12. Common mistakes
+
+- Putting eligibility rules in the prompt.
+- Blocking the agent with `input()` while waiting for a human.
+- Checking rules only when the request is created, not again at approval time.
+- Approving without a lock or state check, so two admins can execute twice.
+- Leaving admin endpoints unauthenticated.
+- Letting the model report that a refund "has been executed".

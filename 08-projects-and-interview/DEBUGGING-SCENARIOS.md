@@ -1142,3 +1142,303 @@ Observability shows what happened in real runs; evaluation judges whether it was
 **S119 — Unbounded retries hidden from cost estimates:**  
 *Bug:* A cost estimate assumes one model call per request, but a retry loop re-asks until a grader accepts the answer, with no cap, so real spend is several times higher.  
 *Fix:* Cap retries, measure model calls per request from traces, alert on cost, and include the tail of calls per request in estimates.
+
+
+## Part K — Code-Reading, Production Patterns & System Design (Code Labs for MCP, A2A, Approvals, HITL & Observability)
+
+Source context: the runnable examples in [examples/production-patterns](../examples/production-patterns/README.md) and the code labs added to [MCP Resources, Subscriptions & A2A Security](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#9-code-lab-runnable-examples), [MCP & A2A Integration Debugging](../07-mcp-integration/MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md#11-code-lab-robust-event-handling-and-orchestrator-grounding), [Production Approvals & Deterministic Business Rules](../06-workflows-and-routing/PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md#10-code-lab-deterministic-rules-idempotent-requests-and-locked-approvals) and [LLM Observability](../06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#11-code-lab-tracing-and-evaluating-a-rag-pipeline).
+
+### Interview Questions (Q223–Q254)
+
+#### MCP code reading
+
+**Q223. What does this server-side handler do, and why is `subscribers` a dict of sets?**
+
+```python
+subscribers: dict[str, set] = {"notes://all": set()}
+
+@low_level_server.subscribe_resource()
+async def on_subscribe(uri) -> None:
+    if str(uri) not in subscribers:
+        raise ValueError(f"Unknown resource: {uri}")
+    subscribers[str(uri)].add(low_level_server.request_context.session)
+```
+
+It registers the calling client's session as a subscriber of the given resource URI. `request_context.session` identifies the connection that sent the subscribe request. A set makes subscribing idempotent: the same session subscribing twice is stored once and notified once. Unknown URIs are rejected with an error instead of raising `KeyError`.
+
+**Q224. Why does `tell_subscribers` iterate over `list(subscribers.get(uri, set()))` and catch exceptions?**  
+Iterating over a copy allows removing dead sessions from the set during iteration without a "set changed size during iteration" error. Catching send failures lets the server drop clients that disconnected instead of failing the write operation (for example `add_note`) for everyone else.
+
+**Q225. What does this client handler print, and what must the client do afterwards?**
+
+```python
+async def on_message(message) -> None:
+    if isinstance(message, ServerNotification) and isinstance(message.root, ResourceUpdatedNotification):
+        print("updated:", message.root.params.uri)
+```
+
+It prints the URI of a resource that changed. The notification carries no new content, so if the client needs the data it must call `read_resource` on that URI. The two `isinstance` checks are needed because the handler receives every server message.
+
+**Q226. A developer writes `await client.get_prompts()` with `MultiServerMCPClient` and gets an `AttributeError`. What is the correct code?**  
+Listing prompts is only available on a session:
+
+```python
+async with client.session("notes") as session:
+    prompts = (await session.list_prompts()).prompts
+```
+
+Fetching one prompt works directly with `await client.get_prompt("notes", "explain_topic", arguments={...})`. Resource templates have the same split: `session.list_resource_templates()`.
+
+**Q227. Why should MCP resources stay read-only while tools perform writes?**  
+Resources are application-controlled context and can be subscribed to; tools are model-controlled actions. Keeping writes in tools makes permission reviews and approval gates simpler, because every side effect goes through one kind of primitive that can be annotated and guarded.
+
+**Q228. What is the risk of `mcp._mcp_server`, and how do you manage it?**  
+It is a private attribute used to reach the low-level server because FastMCP has no subscribe/unsubscribe decorator. It may change between SDK versions. Pin versions, isolate that access in one place, and add a test that subscribes, mutates and asserts a notification.
+
+#### A2A security code reading
+
+**Q229. Why does this backend return `None` for some paths?**
+
+```python
+async def authenticate(self, conn):
+    if conn.url.path in PUBLIC_PATHS:
+        return None
+    ...
+```
+
+`PUBLIC_PATHS` contains `/.well-known/agent-card.json`. Returning `None` lets the request through unauthenticated, so any client can read the Agent Card and learn which header and scopes are required before it has a key. If the card required a key, discovery would be impossible.
+
+**Q230. What is the difference between these two Agent Card fields?**
+
+```python
+security_schemes={"apiKey": SecurityScheme(api_key_security_scheme=APIKeySecurityScheme(location="header", name="X-API-Key"))},
+security_requirements=[SecurityRequirement(schemes={"apiKey": StringList()})],
+```
+
+`security_schemes` describes a way to authenticate (an API key in the `X-API-Key` header). `security_requirements` makes using it mandatory. A scheme without a requirement is only an offer.
+
+**Q231. Why store `sha256(api_key)` instead of the API key, and what does it not protect against?**  
+If the key store leaks, an attacker sees hashes, client names and scopes but cannot present a valid key, because SHA-256 is not reversible. It does not protect weak or guessable keys from brute force, keys leaked in transit without TLS, or keys logged by clients. Use high-entropy keys, TLS, rotation, and constant-time comparisons where relevant.
+
+**Q232. Compare these two ways of deciding the required scope. Which is safer and why?**
+
+```python
+# A
+is_booking = question.strip().lower().startswith("book")
+# B
+skill = requested_skill(context)   # from a structured data part: {"skill": "book_hotel"}
+```
+
+B is safer. A depends on wording: "Please book..." works, but "I want to book" or another language does not, and wording can be manipulated. B uses an explicit operation. Best of all, enforce the scope at the point where the side effect happens (inside the booking function), so no request path can skip it.
+
+**Q233. Why does the executor call `updater.reject(reason)` instead of raising an exception when a scope is missing?**  
+The caller is another agent. `reject` ends the task in `REJECTED` with a clear message naming the missing scope, which the caller's model or code can act on. An exception becomes a server error or timeout that is hard to interpret and may trigger pointless retries.
+
+**Q234. In the five-call demo, which calls fail in the middleware and which in the executor?**  
+No key and wrong key fail in the authentication middleware with HTTP 401. A valid reader key asking to book passes authentication but fails authorization in the executor with `REJECTED`. Reader searching and booker booking succeed.
+
+**Q235. What is wrong with trusting `X-Client-Name` sent by the caller?**  
+It is client-controlled text. Authorization, quotas, tenant isolation and audit must use the identity derived from the verified credential on the server (the key lookup result), not a header or label the caller chooses.
+
+#### Approvals and HITL code reading
+
+**Q236. What does this check do?**
+
+```python
+order = conn.execute("SELECT * FROM orders WHERE id = ? AND customer_id = ?",
+                     (order_id, customer_id)).fetchone()
+```
+
+It is an ownership check: the order is returned only if it belongs to the customer. Looking up by `order_id` alone would let a customer request a refund for someone else's order by guessing IDs. In production `customer_id` comes from the authenticated session, not from the request body.
+
+**Q237. Why return the existing ticket when the idempotency key was already used?**  
+Clients and gateways retry after timeouts. Without an idempotency key, a retry creates a second ticket and possibly a second approval request or refund. Returning the original ticket makes retries safe. The key column should be unique so concurrent duplicates cannot both insert.
+
+**Q238. Why re-run `evaluate_order` inside `decide_refund`?**  
+Conditions can change between request and approval: the customer may complete the course, the 7-day window may pass, or another ticket may already have refunded the order. Re-validation at approval time prevents approving a refund that is no longer eligible.
+
+**Q239. What happens if two admins approve the same ticket at the same time in the example service?**  
+The first approval takes the write lock (`BEGIN IMMEDIATE` in SQLite, `SELECT ... FOR UPDATE` in Postgres), re-validates, marks the order refunded and sets `REFUND_SIMULATED`. The second waits, then reads the new status, sees it is not `AWAITING_APPROVAL`, and raises a conflict mapped to HTTP 409. The refund happens once.
+
+**Q240. What does `interrupt()` return, and why does the graph need a checkpointer?**  
+`interrupt(payload)` pauses the graph and surfaces the payload to the caller. When the graph is resumed with `Command(resume=value)`, `interrupt()` returns that value. A checkpointer saves the paused state under the `thread_id`, so the run can resume later, possibly in another process. Without it, the paused approval cannot be resumed.
+
+**Q241. When would you use a database approval queue instead of LangGraph `interrupt()`?**  
+Use a durable approval queue (ticket status in the database, admin endpoints) when approvals can wait hours or days, be handled by any authorized admin, and need audit trails and queries like "all pending approvals". `interrupt()` fits approvals inside a single graph conversation where the same thread resumes. Both must re-validate rules at approval time.
+
+**Q242. Why should the LLM never report that a refund "has been executed"?**  
+The LLM only recommends. Execution happens in deterministic code after human approval. If the model claims execution, customers may be misinformed and downstream systems may act on a false statement. Instruct the model accordingly and generate execution confirmations from the system of record.
+
+#### Observability code reading
+
+**Q243. What does `@traceable(run_type="retriever")` add?**  
+It records calls to the function as retriever runs in LangSmith, nested inside the parent trace, with inputs, outputs (the retrieved documents) and timing. That lets you see whether the right documents were retrieved without adding manual logging.
+
+**Q244. Why use separate `retrieval_hit` and `answer_contains_reference` evaluators?**  
+They isolate failure causes. Low retrieval hits mean fix chunking, embeddings, $k$ or filters. Good retrieval with poor answers means fix the prompt or model. A single end-to-end score cannot tell you which part to change.
+
+**Q245. Given latencies of 2.0 s for 98 requests and 30 s and 31 s for two requests, what do the average, P50 and P99 tell you?**  
+The average is about 2.57 s, which hides the problem. P50 is 2.0 s, the typical experience. P99 is 30 s, showing that a small share of requests is very slow, which is what users complain about and what to investigate (retries, loops, rate-limit backoff).
+
+**Q246. After adding a fallback chain, why log `response.model`?**  
+After a fallback, a different model may have answered. If monitoring and evaluation do not record which model actually answered, quality or latency changes caused by fallback traffic are invisible.
+
+**Q247. What should happen before enabling `LANGSMITH_TRACING=true` on an app handling personal data?**  
+Decide what may leave your system. Redact or mask PII in inputs and outputs, separate projects by environment, set retention and access controls, and use a self-hosted backend such as Langfuse or Arize Phoenix if residency rules require it.
+
+#### System design
+
+**Q248. System design: design an MCP server for an internal knowledge base with change notifications.**  
+Expose documents as resources (`kb://docs/{id}`) and collections as `kb://docs/all`, search as a read-only tool, and curated prompts for common tasks. Subscriptions stored in shared state (Redis or database) with fan-out through pub/sub across replicas; idempotent subscribe, cleanup of dead sessions, authorization on subscribe equal to read. Notifications carry URIs only; clients re-read. Authenticate clients, rate-limit, audit access, and trace tool calls and notifications.
+
+**Q249. System design: design a secure A2A booking agent used by partner agents.**  
+Public Agent Card advertising a header API-key or OAuth scheme and per-skill scopes. Authentication in middleware with hashed keys or signed tokens; authorization in the executor using explicit operations, enforced again at the booking action. `REJECTED` for missing scopes. Idempotency keys for bookings, durable task store, timeouts and cancellation for long tasks, audit logs, per-client rate limits, and tracing with a correlation ID across hops. Treat partner messages as untrusted input.
+
+**Q250. System design: design refund approvals for a support agent at scale.**  
+LLM classifies and recommends with structured output; deterministic rules decide eligibility with ownership checks; disagreements go to manual review. Tickets persist `AWAITING_APPROVAL`; admins use authenticated endpoints; approval locks rows, checks state, re-validates and executes idempotently through the payment provider with reconciliation. Background workers process tickets; idempotency keys on creation; audit log; evaluation on a golden set; dashboards for approval overrides and failures.
+
+**Q251. System design: design observability for a multi-agent system using open-weight models on Groq and self-hosted Hugging Face models.**  
+Instrument with OpenTelemetry and export to a self-hosted backend if needed. Propagate trace IDs across agents, tag model name (including fallback), prompt version, tenant and thread. Track P50/P99 latency, errors, tokens, cost or quota usage, steps and tool calls per request. Alert on error rate, P99, usage budget and feedback. Redact sensitive data. Feed bad traces into evaluation datasets and compare models before switching.
+
+**Q252. System design: how would you test the examples in `examples/production-patterns/` in CI without paid APIs?**  
+Run the offline pieces directly: refund rules, idempotency, concurrent approvals and audit; LangGraph interrupt/resume. Start the MCP and A2A servers locally and run contract tests: discovery lists, subscription notification within a timeout, 401 for missing/invalid keys, `REJECTED` for missing scope, public card. Stub or record LLM calls, or use a small local open-weight model, for model-dependent paths.
+
+**Q253. What does this assertion check?**
+
+```python
+missing = {"ask_weather_agent", "ask_hotel_agent"} - agents_called(result["messages"])
+assert not missing, f"orchestrator skipped: {missing}"
+```
+
+It checks that the orchestrator actually called both remote agents for a question that needs both, by collecting the names of `ToolMessage`s. It catches grounding failures where the model answers from memory without delegating.
+
+**Q254. What is the trade-off between returning HTTP 401 and a `REJECTED` task for authorization failures?**  
+401/403 are HTTP-level signals suited to authentication or blanket access denial before any task exists. A `REJECTED` task keeps the A2A task lifecycle intact and returns a structured reason, which is better when the caller is authenticated but not allowed to perform a specific skill. Mixing them up makes client handling and monitoring (401 rate vs rejected rate) harder.
+
+### Spot-the-Bug Scenarios (S120–S131)
+
+**S120 — Subscriber list appends duplicates:**
+
+```python
+subscribers[str(uri)].append(low_level_server.request_context.session)
+...
+subscribers[str(uri)].remove(client_session)
+```
+
+*Bug:* A repeated subscribe stores the session twice (duplicate notifications), and unsubscribing a session that never subscribed raises `ValueError`.  
+*Fix:* Use a `set`, `add` on subscribe and `discard` on unsubscribe.
+
+**S121 — Notification treated as the new value:**
+
+```python
+async def on_message(message):
+    cache["notes"] = message.root.params.uri   # expects content
+```
+
+*Bug:* The notification only carries the URI, so the cache stores a URI string instead of notes.  
+*Fix:* On notification, call `read_resource(uri)` and cache the returned content.
+
+**S122 — Agent Card behind authentication:**
+
+```python
+PUBLIC_PATHS = set()
+```
+
+*Bug:* Clients cannot read `/.well-known/agent-card.json` without a key, so they cannot discover how to authenticate.  
+*Fix:* Keep the card path public: `PUBLIC_PATHS = {"/.well-known/agent-card.json"}`.
+
+**S123 — Plain-text keys in the key store:**
+
+```python
+API_KEYS = {"demo-booker-key": {"client": "travel-booker", "scopes": ["hotels:book"]}}
+entry = API_KEYS.get(api_key)
+```
+
+*Bug:* Usable keys are stored in plain text; a leaked file grants access.  
+*Fix:* Store `sha256(key)` and look up `sha256(incoming_key)`; keep real keys in a secrets manager.
+
+**S124 — Scope chosen by wording:**
+
+```python
+needed = BOOK_SCOPE if "book" in question.lower() else SEARCH_SCOPE
+...
+answer = book(context)   # booking executed whenever the word appears
+```
+
+*Bug:* "facebook" or "book recommendations" can trigger the wrong branch, and "reserve" bypasses the booking scope.  
+*Fix:* Use an explicit operation/skill field and enforce the booking scope inside the booking action.
+
+**S125 — Missing scope raised as an exception:**
+
+```python
+if needed not in scopes:
+    raise PermissionError("nope")
+```
+
+*Bug:* The calling agent gets a server error instead of a clear task outcome.  
+*Fix:* `await updater.reject(reason)` with a message naming the missing scope.
+
+**S126 — Approval without a lock or state check:**
+
+```python
+ticket = get_ticket(ticket_id)
+if ticket.status == "AWAITING_APPROVAL":
+    execute_refund(ticket)
+    ticket.status = "REFUND_SIMULATED"
+```
+
+*Bug:* Two concurrent approvals can both read `AWAITING_APPROVAL` and refund twice.  
+*Fix:* Lock the ticket row (`FOR UPDATE`) inside a transaction, re-check the status after locking, and make execution idempotent.
+
+**S127 — Rules checked only at request time:**
+
+```python
+if ticket.eligible_at_request:
+    execute_refund(ticket)
+```
+
+*Bug:* Eligibility may have changed before approval.  
+*Fix:* Re-run the deterministic rules at approval time and move to `REFUND_NOT_ELIGIBLE` if they fail.
+
+**S128 — Retry creates duplicate tickets:**
+
+```python
+@app.post("/api/tickets")
+def create(req):
+    return db.insert_ticket(req)   # no idempotency key
+```
+
+*Bug:* A client retry after a timeout creates a second ticket and approval request.  
+*Fix:* Accept an `Idempotency-Key`, store it with a unique constraint, and return the existing ticket on retry.
+
+**S129 — Resuming an interrupt on the wrong thread:**
+
+```python
+graph.invoke({"order_id": 1, "amount": 4999}, {"configurable": {"thread_id": "a"}})
+graph.invoke(Command(resume="approve"), {"configurable": {"thread_id": "b"}})
+```
+
+*Bug:* The resume uses a different `thread_id`, so it does not continue the paused approval.  
+*Fix:* Resume with the same `thread_id` and a durable checkpointer.
+
+**S130 — Last artifact wins and failures look like answers:**
+
+```python
+answer = ""
+async for event in client.send_message(request):
+    if event.HasField("artifact_update"):
+        answer = get_artifact_text(event.artifact_update.artifact)
+return answer
+```
+
+*Bug:* Earlier artifacts are overwritten, and a `FAILED` or `REJECTED` task returns an empty string as if it were an answer.  
+*Fix:* Accumulate artifacts, check the terminal state, and return a structured error when the task did not complete.
+
+**S131 — Tracing sensitive prompts without redaction:**
+
+```bash
+LANGSMITH_TRACING=true   # enabled on a medical assistant with patient data
+```
+
+*Bug:* Prompts, retrieved documents and answers containing personal health data are uploaded to a hosted tracing service.  
+*Fix:* Redact or mask inputs and outputs, confirm policy and residency requirements, or use a self-hosted backend.

@@ -210,3 +210,93 @@ A class question asked why a reviewer agent should use a different model. A mode
 ## 10. Interview questions
 
 See [Part J of the debugging scenarios](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-j--llm-observability-tracing--monitoring-and-mcp--a2a-integration-debugging).
+
+---
+
+## 11. Code lab: robust event handling and orchestrator grounding
+
+### 11.1 Accumulate artifacts and check the terminal state
+
+```python
+from a2a.helpers import get_artifact_text, get_message_text
+from a2a.types import TaskState
+
+TERMINAL = {"TASK_STATE_COMPLETED", "TASK_STATE_FAILED", "TASK_STATE_REJECTED",
+            "TASK_STATE_CANCELED", "TASK_STATE_INPUT_REQUIRED"}
+
+async def call_remote_agent(client, request) -> dict:
+    artifacts, terminal, note = [], None, ""
+    async for event in client.send_message(request):
+        if event.HasField("artifact_update"):
+            artifacts.append(get_artifact_text(event.artifact_update.artifact))
+        elif event.HasField("status_update"):
+            st = event.status_update.status
+            terminal = TaskState.Name(st.state)
+            note = get_message_text(st.message) if st.HasField("message") else note
+        elif event.HasField("task"):
+            terminal = TaskState.Name(event.task.status.state)
+
+    if terminal != "TASK_STATE_COMPLETED":
+        # Give the orchestrator a structured error it can act on, not an empty answer.
+        return {"ok": False, "state": terminal, "error": note or "remote task did not complete"}
+    return {"ok": True, "answer": "\n".join(artifacts)}
+```
+
+### 11.2 Orchestrator grounding with an open-weight model
+
+```python
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_groq import ChatGroq
+from langgraph.graph import START, MessagesState, StateGraph
+from langgraph.prebuilt import ToolNode, tools_condition
+
+llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0).bind_tools(tools)  # tools wrap A2A calls
+
+system_prompt = SystemMessage(
+    "You are a travel agent. You don't know the weather or hotels yourself. "
+    "Always ask the other agents with your tools. If a tool returns an error, say so; do not guess."
+)
+
+def call_llm(state: MessagesState):
+    return {"messages": [llm.invoke([system_prompt] + state["messages"])]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("llm", call_llm)
+builder.add_node("tools", ToolNode(tools))
+builder.add_edge(START, "llm")
+builder.add_conditional_edges("llm", tools_condition)
+builder.add_edge("tools", "llm")
+graph = builder.compile()
+```
+
+To verify grounding, inspect the returned messages for `ToolMessage`s from each expected remote agent, or filter traces by tool name.
+
+### 11.3 Checking which agents were actually called
+
+```python
+from langchain_core.messages import ToolMessage
+
+def agents_called(messages) -> set[str]:
+    return {m.name for m in messages if isinstance(m, ToolMessage)}
+
+result = await graph.ainvoke({"messages": [HumanMessage("Going to Goa: weather and where to stay?")]})
+missing = {"ask_weather_agent", "ask_hotel_agent"} - agents_called(result["messages"])
+assert not missing, f"orchestrator skipped: {missing}"
+```
+
+## 12. Key takeaways
+
+- Most "protocol" failures in the session were environment or naming problems: project names, URI typos, missing handlers.
+- Listing prompts and templates needs a session; reading a filled-in template does not.
+- Subscriptions are per URI, notifications are hints, and nothing notifies unless your code does.
+- An A2A stream has progress events and a terminal state; handle both.
+- Giving an orchestrator tools does not make it use them: instruct it and verify with traces.
+- In key-based auth the key decides; self-declared names are labels.
+
+## 13. Common mistakes
+
+- Naming a project after a dependency.
+- Assuming `get_resources()` lists templates.
+- Keeping only the last artifact, or returning an empty answer when the task failed or was rejected.
+- Omitting the grounding instruction and trusting a plausible answer.
+- Authorizing on message wording ("starts with book") instead of an explicit operation.
