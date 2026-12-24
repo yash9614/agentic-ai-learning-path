@@ -48,3 +48,7 @@ Add an approval interrupt to a sensitive tool, then make the same graph survive 
 ## Bootcamp Round 3: HITL State, Time Travel & Streaming
 
 - [HITL-STATE-TIME-TRAVEL-AND-STREAMING.md](HITL-STATE-TIME-TRAVEL-AND-STREAMING.md) — `interrupt_before` breakpoints, `get_state`/`get_state_history`, `update_state` with `as_node`, time-travel replay, and `stream`/`astream`/`astream_events` modes.
+
+## Runnable example
+- [examples/14_hitl_sqlite.py](examples/14_hitl_sqlite.py) — interrupt + durable SqliteSaver
+

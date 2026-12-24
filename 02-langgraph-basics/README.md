@@ -62,3 +62,8 @@ Build a graph with parallel nodes + a reducer, then add a subgraph with its own 
 ## LangGraph Mechanics: Send, Subgraphs, Checkpointers & Streaming
 
 - [LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md](LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md) — runnable, consolidated guide to parallel fan-out with reducers, `Send` map-reduce, subgraphs, `Command(goto=...)`, interrupts, SQLite/Postgres checkpointers and sync/async streaming. Examples: [examples/review-gaps/](../examples/review-gaps/README.md).
+
+## Additional checkpointer examples
+- [examples/12_parallel_interrupts.py](examples/12_parallel_interrupts.py)
+- [examples/13_time_travel.py](examples/13_time_travel.py)
+

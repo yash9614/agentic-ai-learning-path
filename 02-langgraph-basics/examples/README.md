@@ -17,3 +17,6 @@ One short script per concept. Run from this folder after `uv sync`.
 | 11_command_and_send.py | Command and Send patterns |
 
 These are the reusable building blocks for Project 1 and Project 2.
+
+| 12_parallel_interrupts.py | Parallel interrupts, resume by interrupt id |
+| 13_time_travel.py | get_state, get_state_history, update_state, replay |
