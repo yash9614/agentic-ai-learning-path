@@ -74,3 +74,7 @@ Detailed original session notes (19–20 Dec 2026):
 - [notes/TELUSKO-Part-34-A2A-Auth-and-LangSmith.md](notes/TELUSKO-Part-34-A2A-Auth-and-LangSmith.md) — Complete notes on A2A authentication & authorization (API keys, scopes, public agent card), plus LangSmith observability (tracing, monitoring, playground, evaluators).
 
 These complement the distilled industry guide above.
+
+## Integration Debugging: MCP Client Pitfalls & A2A Task Events (Telusko Parts 33 & 34 Notes)
+
+- [MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md](MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md) — distilled debugging knowledge from the full Part 33 & 34 notes: project naming trap, client discovery asymmetries (sessions for listing prompts and templates), subscription symptom → cause table, capabilities vs skills, executor contract, A2A event stream handling, orchestrator grounding instruction, auth edge cases, reviewer-model diversity, and a consolidated error table. Observability: [LLM Observability](../06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md).

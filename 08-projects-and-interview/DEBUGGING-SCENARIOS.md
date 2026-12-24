@@ -999,3 +999,146 @@ Validate requests with Pydantic and check that the order belongs to the customer
 *Bug:* `POST /api/admin/tickets/{id}/approve` has no authentication, so any caller can approve refunds.  
 *Fix:* Require admin authentication and role authorization, and write the approver to an audit log.
 
+
+
+## Part J — LLM Observability, Tracing & Monitoring, and MCP / A2A Integration Debugging
+
+Source context: the Telusko *Agentic AI Engineering with Python* session notes for Part 33 (19 Dec 2026: MCP prompts, resources, subscriptions and A2A basics) and Part 34 (20 Dec 2026: A2A authentication and LangSmith observability), stored in [07-mcp-integration/notes](../07-mcp-integration/notes/TELUSKO-Part-33-MCP-Prompts-Resources-Subscriptions-A2A.md). Guides: [LLM Observability: Tracing, Monitoring, Cost and Latency](../06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md) · [MCP & A2A Integration Debugging: Client Pitfalls, Orchestrator Grounding and Task Events](../07-mcp-integration/MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md).
+
+### Interview Questions (Q193–Q222)
+
+#### LLM observability: tracing and monitoring
+
+**Q193. Why do LLM applications need tracing when ordinary application logs already exist?**  
+Ordinary services are deterministic, so you know the few places a request can fail and log there. An LLM application picks its control flow at run time (tool choice, retries, loop length), and many failures are silent: a wrong answer still returns HTTP 200. Logging the request and final response cannot show whether the retriever returned the wrong chunks, the context was assembled badly, or the model ignored good context. A trace records each intermediate step with its inputs, outputs, timing, tokens and cost.
+
+**Q194. Explain project, trace and run in LangSmith.**  
+A **project** is one application or environment. A **trace** is one end-to-end execution, such as one `invoke` or one user turn. A **run** is one component inside a trace: prompt template, retriever, document formatter, model call, parser, tool or graph node. Runs nest into a tree, which is how you see which step was slow or wrong.
+
+**Q195. How do you enable LangSmith tracing, and what do you check when no traces appear?**  
+Set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, and `LANGSMITH_PROJECT` (optionally `LANGSMITH_ENDPOINT`) in the environment; LangChain and LangGraph code needs no changes. If nothing appears, check that tracing is actually `true`, that `.env` was loaded by the process, that the key is valid, and that you are looking at the right project. Plain Python functions need `@traceable` to appear as runs.
+
+**Q196. A RAG answer is wrong. How do you use a trace to find the cause?**  
+Open the trace and inspect runs in order. The retriever run shows which chunks came back and their metadata: if the right chunk is missing, it is a retrieval problem (chunking, embeddings, $k$, filters). The prompt-template run shows the assembled context: if the chunk is present but missing from the prompt, it is an assembly problem. The model run shows exactly what was sent: if the context is correct and the answer is not, it is a generation or prompt problem. The timings also show whether slowness came from retrieval or generation.
+
+**Q197. What is the difference between tracing and monitoring?**  
+Tracing explains **one** execution in detail. Monitoring aggregates **all** executions: trace and error counts, latency percentiles, LLM call counts, total cost, token usage, and latency by tool. You debug a specific failure with a trace, and detect regressions and trends with monitoring.
+
+**Q198. Why report P50 and P99 latency instead of the average?**  
+P50 is the median: half of requests are faster, so it describes the typical experience. P99 is the latency that 99% of requests beat, so it describes the bad experience users complain about. An average hides the tail because a few very slow requests barely move it. A P99 far above P50 signals that a small share of requests is much slower, often from retries, long tool loops, rate-limit backoff or cold starts.
+
+**Q199. How can design choices multiply the cost of one request, and how do you estimate it?**  
+Retries, larger $k$, grading calls, tool loops and uncapped agent steps each add model calls. In the session example a \$0.05 call became about \$0.50 per request after retrieval and retries, before multiplying by users. Estimate $C_{request} = \sum_{i=1}^{N_{calls}} (t^{in}_i p^{in} + t^{out}_i p^{out})$ and measure the average and tail of $N_{calls}$ from traces rather than assuming one call per request. Then cap steps and retries, trim history, and cache.
+
+**Q200. Why does cost per turn grow during a long conversation?**  
+Each turn re-sends earlier turns, so the input grows roughly linearly with turn number (about $2n - 1$ messages after turn $n$, plus system, tool and context messages), and cumulative input over the conversation grows roughly quadratically. Fixes: trim or summarize history, keep retrieved context scoped, and use prompt caching where supported.
+
+**Q201. What should you alert on in an LLM application?**  
+Cost against a budget, error rate, P99 latency against an SLO, and feedback score drops. Deliver alerts to a channel the team watches, and alert on rates or percentiles over a window rather than single traces to avoid noise. Feedback-based alerts catch quality drops that error rates miss.
+
+**Q202. How do you use observability when migrating to a different or open-weight model?**  
+Compare the current and candidate models on real prompts in a playground, then confirm with a dataset evaluation (LLM-as-judge plus task-specific checks) rather than a few examples. After rollout, watch traces and monitoring for changes in latency, token usage, tool-call behaviour and feedback. For example, compare a proprietary model with Groq `llama-3.3-70b-versatile` or a self-hosted Hugging Face model.
+
+**Q203. What data does a tracing service receive, and how do you protect sensitive data?**  
+Whatever the application sends to or receives from the model: prompts, retrieved documents, tool results and answers. Decide what may leave your system before enabling tracing. Redact or mask PII (for example with `hide_inputs` / `hide_outputs` masking in the LangSmith client), separate projects per environment, set retention and access controls, and self-host an open-source option such as Langfuse or Arize Phoenix when data residency requires it.
+
+**Q204. How do you trace a multi-agent or A2A request across process boundaries?**  
+Propagate one correlation or trace ID from the user request through the orchestrator, the A2A client, the remote executor and its inner tools, and tag spans with client, skill, task ID and authorization decision. Use OpenTelemetry as the vendor-neutral layer when spans go to more than one backend.
+
+**Q205. Which metrics would you track specifically for agents, beyond latency and cost?**  
+Steps per request, model calls and tool calls per request, exits caused by step or recursion caps, retry counts, fallback-model usage, tool error rates, and for secured A2A the 401 and `REJECTED` rates per client. These reveal runaway loops and integration problems that aggregate latency hides.
+
+**Q206. System design: design observability for a customer-support agent with RAG, tools and a remote A2A billing agent.**  
+Instrument every step with tracing and propagate a trace ID across the A2A hop. Tag traces with tenant, conversation ID, model and prompt version. Redact PII before upload. Build dashboards for P50/P99 latency, error rate, cost per conversation, tokens, latency per tool, retrieval quality signals and hand-off outcomes to the billing agent. Alert on cost, errors, P99 and feedback. Sample successful traces but keep all errors and slow traces. Feed bad traces into an evaluation dataset, and choose a self-hosted backend if customer data cannot leave your infrastructure.
+
+#### MCP and A2A integration debugging
+
+**Q207. A fresh MCP project fails on import with confusing errors. What is a common cause?**  
+The project or folder is named `mcp`, so a local package named `mcp` shadows the installed `mcp` library. The same applies to names like `langchain`, `crewai` or `openai`. Rename the project (for example `mcp_project`) and confirm with `python -c "import mcp; print(mcp.__file__)"`.
+
+**Q208. Why can you fetch one MCP prompt with the client but need a session to list prompts?**  
+In `langchain-mcp-adapters`, `client.get_prompt(...)` exists but `client.get_prompts()` does not; listing requires `async with client.session(name) as s: await s.list_prompts()`. The same split applies to resource templates: `client.get_resources()` lists static resources only, and `session.list_resource_templates()` lists templates. It is an API shape, not a server problem.
+
+**Q209. Why would an MCP server ship prompts, and what is the security concern?**  
+The server author knows which phrasing works with their tools and data, so a server prompt gives clients that knowledge instead of letting each client guess. The concern: a prompt from a server you do not control is text your model will follow, so treat third-party prompts and resource contents as untrusted input.
+
+**Q210. A client subscribed to a resource never receives notifications. How do you debug it?**  
+Check that both sides use exactly the same URI (a typo caused this live in the session), that the client registered `session_kwargs={"message_handler": ...}`, that the handler checks for `ResourceUpdatedNotification`, and that whatever changed the data actually called the notify step, because MCP does not watch data automatically. Add a test that subscribes, mutates and asserts a notification within a timeout, since a silent subscription looks the same as a broken one.
+
+**Q211. What is the difference between an A2A capability and a skill?**  
+A skill is a job the agent performs, such as `get_weather` or `book_hotel`. A capability describes how the agent communicates, such as supporting streaming or push notifications. Both are advertised on the Agent Card.
+
+**Q212. How does an A2A client discover a remote agent, and what is the first check when discovery fails?**  
+The client fetches the card from the fixed path `/.well-known/agent-card.json` under the agent's base URL and builds its client from the card. If discovery fails, open that path directly: a failure there means the agent is not running or the port or URL is wrong, which separates deployment issues from client bugs.
+
+**Q213. What events does a streaming A2A response contain, and how should a client handle them?**  
+Typically the task (`SUBMITTED`), a status update (`WORKING`), one or more artifact updates carrying the answer, and a final status (`COMPLETED`, or `FAILED`, `REJECTED`, `CANCELED`, `INPUT_REQUIRED`). A robust client accumulates all artifacts, checks the terminal state, and returns a structured error instead of an empty answer when the task did not complete.
+
+**Q214. The orchestrator has tools that call remote agents, but it answers from memory. Why, and how do you fix it?**  
+Having tools does not make a model use them. Add a system instruction stating what the orchestrator does not know and must obtain through its tools, then verify with traces that the expected remote agents were called, and test that removing the instruction brings the behaviour back.
+
+**Q215. Why might `cancel` raise `NotImplementedError` in an A2A executor, and when is that acceptable?**  
+`cancel` is part of the executor contract and must be implemented. Raising `NotImplementedError` is acceptable for short tasks that cannot be stopped meaningfully, but long-running or costly tasks should implement real cancellation so callers can stop work and release resources.
+
+**Q216. A caller identifies itself as a read-only client but sends a key with booking scope, and the booking succeeds. Is that a bug?**  
+Not necessarily. In key-based authentication the key is the credential and the client name is only a label, so authorization follows the key's scopes. It becomes a problem if the system relies on the self-declared name for quotas, audit or tenant isolation. Derive identity from the verified credential on the server and never trust client-supplied identity.
+
+**Q217. Why use a different model for a reviewer agent than for the generator?**  
+A model is poorly placed to find its own mistakes, and models of the same family share blind spots. A different reviewer model, or at least a different role and prompt, reduces correlated errors. Open-weight models make this cheap, for example generating with Groq `llama-3.3-70b-versatile` and reviewing with a Qwen or Gemma model served locally. Deterministic checks remain the final gate.
+
+**Q218. What risk comes from building subscriptions on `mcp._mcp_server`?**  
+It is a private attribute of FastMCP, used because FastMCP has no subscribe/unsubscribe decorator. It can change between versions. Pin the SDK version, isolate the dependency in one module, and cover subscribe/notify behaviour with tests.
+
+**Q219. System design: how would you test an MCP server with subscriptions and an A2A agent before release?**  
+Contract tests for discovery (tool, prompt, resource and template lists; the Agent Card schema and well-known path). Subscription tests: subscribe, mutate, assert notification and re-read; duplicate subscribe and unknown unsubscribe must not error; disconnected clients are removed. A2A tests: event sequence and artifacts, terminal failure states, unsupported cancel. Security tests: missing and invalid keys return 401, missing scope returns `REJECTED`, and the card stays public. Behavioural tests with traces: the orchestrator calls the right remote agents. Run model-dependent tests against an open-weight model on Groq or a local Hugging Face model in CI where possible.
+
+**Q220. How do you tell a retrieval problem from a generation problem using monitoring alone?**  
+Monitoring alone cannot separate them, but it narrows the search: latency by tool or retriever shows slow retrieval, and error spikes show failures. Diagnosing answer quality needs traces (which chunks were retrieved, what prompt was sent) plus retrieval and groundedness evaluation on a dataset.
+
+**Q221. When would you choose Langfuse or Arize Phoenix over LangSmith?**  
+When you need open-source, self-hostable tracing for data residency or cost control, or vendor-neutral OpenTelemetry pipelines. LangSmith is convenient for zero-code LangChain/LangGraph tracing. The concepts (traces, spans, tokens, cost, evaluation) transfer across tools.
+
+**Q222. What is the relationship between observability and evaluation?**  
+Observability shows what happened in real runs; evaluation judges whether it was good, on datasets with references or rubrics. Production traces supply realistic evaluation examples, and evaluation results explain which changes improved quality. Together they form the feedback loop for improving an agent.
+
+### Spot-the-Bug Scenarios (S110–S119)
+
+**S110 — Project named after its dependency:**  
+*Bug:* A new folder `mcp/` with `import mcp` fails in confusing ways because the local package shadows the library.  
+*Fix:* Rename the project, for example to `mcp_project`, and check `mcp.__file__` points to site-packages.
+
+**S111 — Listing prompts on the client object:**  
+*Bug:* `prompts = await client.get_prompts()` raises `AttributeError`.  
+*Fix:* Open a session and list there: `async with client.session("notes") as s: prompts = (await s.list_prompts()).prompts`.
+
+**S112 — Subscription without a message handler:**  
+*Bug:* The server logs that it notified subscribers, but the client never prints anything because the client was created without a handler.  
+*Fix:* Create the client with `session_kwargs={"message_handler": on_server_message}` and filter for resource-updated notifications.
+
+**S113 — Non-idempotent subscriber list:**  
+*Bug:* `subscribers[uri].append(session)` on every subscribe, and `remove` on unsubscribe; a repeated subscribe notifies twice and unsubscribing a non-subscriber raises `ValueError`.  
+*Fix:* Use a `set` per URI, add idempotently, and `discard` on unsubscribe.
+
+**S114 — Orchestrator without a grounding instruction:**  
+*Bug:* A travel agent with `ask_weather_agent` and `ask_hotel_agent` tools answers weather questions from the model's own knowledge.  
+*Fix:* Add a system prompt that says it does not know weather or hotels and must use its tools, and verify remote calls in traces.
+
+**S115 — Client keeps only the last artifact and ignores failures:**  
+*Bug:* `answer = get_artifact_text(...)` overwrites earlier artifacts, and if the task ends `FAILED` the empty string is returned as a normal answer.  
+*Fix:* Accumulate artifacts, inspect the terminal status, and return a structured error for non-completed tasks.
+
+**S116 — Trusting a self-declared client name:**  
+*Bug:* Authorization checks `request.headers["X-Client-Name"] == "travel-booker"` instead of the scopes of the verified key.  
+*Fix:* Derive client identity and scopes from the authenticated credential on the server.
+
+**S117 — Tracing enabled on sensitive data without redaction:**  
+*Bug:* `LANGSMITH_TRACING=true` is switched on for a healthcare assistant, so patient details in prompts and retrieved documents are uploaded to a hosted tracing service.  
+*Fix:* Redact or mask inputs and outputs, confirm policy and residency requirements, or use a self-hosted tracing backend.
+
+**S118 — Judging latency by the average:**  
+*Bug:* A dashboard reports mean latency of 2.3 s and declares the SLO met, while 1% of requests take over 30 s because of retry loops.  
+*Fix:* Track P50 and P99 (and P95), alert on P99, and inspect slow traces for retries and loops.
+
+**S119 — Unbounded retries hidden from cost estimates:**  
+*Bug:* A cost estimate assumes one model call per request, but a retry loop re-asks until a grader accepts the answer, with no cap, so real spend is several times higher.  
+*Fix:* Cap retries, measure model calls per request from traces, alert on cost, and include the tail of calls per request in estimates.

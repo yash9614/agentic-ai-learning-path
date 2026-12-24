@@ -87,3 +87,9 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 ## Industry Practice: Production Approvals & Deterministic Business Rules
 
 - [PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md](PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md) — from the full-stack CrewAI support project: LLM recommends, deterministic rules decide, asynchronous human approval for refunds; structured outputs and guardrails, customer-scoped tools, row locks (`SELECT ... FOR UPDATE`), re-validation at approval time, `MANUAL_REVIEW`, ticket state machine, failure handling, and production hardening (admin auth, background workers, idempotency, audit).
+
+---
+
+## Industry Practice: LLM Observability, Tracing & Monitoring
+
+- [LLM-OBSERVABILITY-TRACING-AND-MONITORING.md](LLM-OBSERVABILITY-TRACING-AND-MONITORING.md) — distilled from the LangSmith half of Telusko Part 34: why LLM apps need tracing, project/trace/run, cost multipliers, monitoring dashboards, P50 vs P99, alerts, playground and evaluators, trace privacy and redaction, production practices, and Langfuse / Phoenix / OpenTelemetry alternatives. Interview questions: [Part J](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-j--llm-observability-tracing--monitoring-and-mcp--a2a-integration-debugging).
