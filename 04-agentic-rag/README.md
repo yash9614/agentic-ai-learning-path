@@ -153,3 +153,8 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 
 - [RAGAS-EVALUATION-RUNNABLE.md](RAGAS-EVALUATION-RUNNABLE.md) — run RAGAS faithfulness, answer relevancy, context precision and context recall with a Groq open-weight judge and local Hugging Face embeddings; how RAGAS fits with LangSmith tracing and datasets.
 - [SECURE-ENTERPRISE-RAG-ARCHITECTURE.md §9](SECURE-ENTERPRISE-RAG-ARCHITECTURE.md#9-pgvector-with-langchain-langchain-postgres-pgvector) — `langchain-postgres` `PGVector`, metadata filters, MMR retriever, HNSW index.
+
+## Runnable Examples
+
+- [examples/01_corrective_rag_mini.py](examples/01_corrective_rag_mini.py) — Mini corrective RAG graph (retrieve → grade → rewrite or generate)
+

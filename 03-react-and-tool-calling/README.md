@@ -72,3 +72,8 @@ Build a ReAct agent with at least two tools. Add conditional routing so it stops
 [LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md](LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md) — agent evolution (legacy `AgentExecutor`/prompt ReAct → `create_agent` → deep agents), store-assistant tools, the `eval` calculator pitfall and an AST-based alternative, trace inspection, structured output with `structured_response`, memory with checkpointers, HITL and summarization middleware, streaming, agent architectures, and Deep Agents planning/filesystem/subagents (Sourangshu Pal tutorials).
 
 **LangChain tutorials extract:** [LANGCHAIN-RAG-AND-AGENTS-FROM-TUTORIALS.md](LANGCHAIN-RAG-AND-AGENTS-FROM-TUTORIALS.md)
+
+## Runnable Examples
+
+- [examples/01_manual_tool_loop.py](examples/01_manual_tool_loop.py) — Manual tool-calling loop (the pattern LangGraph formalizes)
+

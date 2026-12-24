@@ -68,3 +68,8 @@ Agents are not magic. They are loops: think → act → observe → think again,
 ## Bootcamp Round 4: Customization, RAG Phases & Agentic AI
 
 - [CUSTOMIZATION-RAG-PHASES-AND-AGENTIC-AI.md](CUSTOMIZATION-RAG-PHASES-AND-AGENTIC-AI.md) — prompt engineering vs fine-tuning vs RAG (pros, cons, best for), why RAG and its business impact, the three RAG architecture phases, and AI agents vs agentic AI.
+
+## Runnable Examples
+
+- [examples/01_lcel_and_structured.py](examples/01_lcel_and_structured.py) — LCEL chains, streaming, structured output
+
