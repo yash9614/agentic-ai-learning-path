@@ -181,3 +181,24 @@ flowchart TD
 6. How does `@persist()` support long-running flows?
 
 **Next:** [Diagrams & Decision Matrices](../08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md)
+
+
+---
+
+## 9. Groq / open-weight LLM configuration and a runnable example
+
+CrewAI reaches providers through LiteLLM-style model names. For Groq, prefix the model with `groq/` and set `GROQ_API_KEY`:
+
+```python
+import os
+from crewai import LLM, Agent
+
+llm = LLM(model=os.getenv("CREWAI_MODEL", "groq/llama-3.3-70b-versatile"), temperature=0.2)
+agent = Agent(role="Course Researcher", goal="Find the right course.",
+              backstory="You know the catalog.", llm=llm)
+
+# Local alternative: an Ollama or vLLM server hosting a Hugging Face model
+# llm = LLM(model="ollama/llama3.1", base_url="http://localhost:11434")
+```
+
+For hierarchical crews, pass the same kind of model as `manager_llm`. A runnable example that builds a two-agent sequential crew with a custom tool, plus a `Flow` with `@start`, `@router` and `@listen`, is [`examples/review-gaps/crewai_crew_and_flow.py`](../examples/review-gaps/crewai_crew_and_flow.py) (verified with CrewAI 1.15.54; the flow runs offline, the crew calls Groq only when `GROQ_API_KEY` is set).

@@ -70,7 +70,7 @@ The notebook uses Groq (`groq:gemma2-9b-it`) and an MMR retriever (`k=4`):
 
 1. Decompose: `"Decompose the following complex question into 2 to 4 smaller ... sub-questions"`.
 2. Parse the returned list (strip bullets and numbering).
-3. For each sub-question: retrieve → answer with `create_stuff_documents_chain`.
+3. For each sub-question: retrieve → answer with `create_stuff_documents_chain` (legacy; the LCEL equivalent is `prompt | llm | StrOutputParser()` over the formatted documents).
 4. Return each `Q: ... / A: ...` pair.
 
 ```python
@@ -100,7 +100,7 @@ Two strategies:
 The notebook shows two implementations:
 
 1. **Manual:** `get_hyde_doc(query)` asks the LLM (Groq) for a detailed hypothetical explanation, then `base_retriever.invoke(hypothetical_doc)` searches Chroma with it.
-2. **`HypotheticalDocumentEmbedder`** from `langchain.chains.hyde.base`:
+2. **`HypotheticalDocumentEmbedder`** from `langchain.chains.hyde.base` (legacy; in LangChain 1.x it lives in `langchain-classic`, or write the same two steps in LCEL as in option 1):
    - `from_llm(llm=llm, base_embeddings=base_embeddings, prompt_key="web_search")`
    - Built-in prompt keys listed in the notebook: `web_search`, `sci_fact`, `arguana`, `trec_covid`, `fiqa`, `dbpedia_entity`, `trec_news`, `mr_tydi`.
    - Or pass `custom_prompt=PromptTemplate.from_template("Generate a concise hypothetical answer for this topic: {query}")`.
@@ -124,7 +124,16 @@ hybrid_retriever = EnsembleRetriever(
     retrievers=[dense_retriever, sparse_retriever],
     weights=[0.7, 0.3],
 )
-rag_chain = create_retrieval_chain(hybrid_retriever, create_stuff_documents_chain(llm, prompt))
+def format_docs(docs):
+    return "\n\n".join(d.page_content for d in docs)
+
+# LCEL replacement for the legacy create_retrieval_chain / create_stuff_documents_chain
+rag_chain = (
+    {"context": hybrid_retriever | format_docs, "question": RunnablePassthrough()}
+    | prompt
+    | llm
+    | StrOutputParser()
+)
 ```
 
 `EnsembleRetriever` merges the ranked lists with **weighted Reciprocal Rank Fusion**:
@@ -135,7 +144,7 @@ with a default constant $c = 60$. With `weights=[0.7, 0.3]`, dense ranks count m
 
 This differs from the weighted-score fusion in `reference/SOURANGSHUPAL-LANGCHAIN-EXTRACT.md`, which normalizes raw scores with min-max and combines them with `alpha`. RRF only needs ranks, so it is less sensitive to score scales.
 
-The notebook then wraps the hybrid retriever in `create_retrieval_chain` and prints both `response["answer"]` and `response["context"]`, which is handy for checking what was retrieved.
+The notebook then wraps the hybrid retriever in `create_retrieval_chain` (legacy `langchain.chains` API, moved out of `langchain` in 1.x; the snippet above shows the LCEL form) and prints both `response["answer"]` and `response["context"]`, which is handy for checking what was retrieved.
 
 ---
 
@@ -171,7 +180,16 @@ $$\text{MMR} = \arg\max_{d_i \in R \setminus S}\left[\lambda \cdot \text{Sim}(d_
 
 ```python
 retriever = vectorstore.as_retriever(search_type="mmr", search_kwargs={"k": 3})
-rag_chain = create_retrieval_chain(retriever, create_stuff_documents_chain(llm, prompt))
+def format_docs(docs):
+    return "\n\n".join(d.page_content for d in docs)
+
+# LCEL replacement for the legacy create_retrieval_chain / create_stuff_documents_chain
+rag_chain = (
+    {"context": retriever | format_docs, "question": RunnablePassthrough()}
+    | prompt
+    | llm
+    | StrOutputParser()
+)
 ```
 
 Useful `search_kwargs`: `fetch_k` (candidates pulled before MMR selection, default 20) and `lambda_mult` (default 0.5; 1.0 = pure relevance, 0.0 = pure diversity).

@@ -29,14 +29,14 @@ flowchart LR
 The notebook uses Groq (`ChatGroq(model="Gemma2-9b-It")`) as the chat model.
 
 ```python
-from langchain_community.chat_message_histories import ChatMessageHistory
+from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.chat_history import BaseChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 
 store = {}
 def get_session_history(session_id: str) -> BaseChatMessageHistory:
     if session_id not in store:
-        store[session_id] = ChatMessageHistory()
+        store[session_id] = InMemoryChatMessageHistory()
     return store[session_id]
 
 with_message_history = RunnableWithMessageHistory(model, get_session_history)

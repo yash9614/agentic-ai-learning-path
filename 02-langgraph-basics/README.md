@@ -58,3 +58,7 @@ Build a graph with parallel nodes + a reducer, then add a subgraph with its own 
 - [CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md](CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md) — `RunnableWithMessageHistory` with `session_id`, managing history with `trim_messages`, RAG with persistent memory using `MemorySaver` and `thread_id`, and TypedDict vs dataclass vs Pydantic state schemas.
 
 **Worked patterns:** [LANGGRAPH-CORE-PATTERNS-WORKED.md](LANGGRAPH-CORE-PATTERNS-WORKED.md)
+
+## LangGraph Mechanics: Send, Subgraphs, Checkpointers & Streaming
+
+- [LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md](LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md) — runnable, consolidated guide to parallel fan-out with reducers, `Send` map-reduce, subgraphs, `Command(goto=...)`, interrupts, SQLite/Postgres checkpointers and sync/async streaming. Examples: [examples/review-gaps/](../examples/review-gaps/README.md).

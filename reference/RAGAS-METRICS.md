@@ -39,9 +39,9 @@ For each retrieved chunk, an LLM judges whether it is useful for the question. T
 ### Answer Correctness
 Weighted combination of:
 - **Factual Correctness** (F1 over TP/FP/FN facts vs ground truth):
-  \[
+  $$
   F1 = \frac{|TP|}{|TP| + 0.5 \times (|FP| + |FN|)}
-  \]
+  $$
 - **Semantic Similarity** (embedding similarity to ground truth).
 
 Weights are configurable.
