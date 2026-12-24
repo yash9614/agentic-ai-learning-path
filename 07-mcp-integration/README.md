@@ -65,3 +65,12 @@ Connect a LangGraph agent to at least one MCP server and call its tools. Optiona
 ## Telusko MCP & A2A Sessions (19–20 Dec 2026): Resources, Subscriptions & A2A Security
 
 - [MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md](MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) — MCP tools vs resources vs resource templates vs prompts (who controls each), resource subscriptions and `notifications/resources/updated` with multi-replica pitfalls, three agents over A2A (LangGraph + CrewAI servers behind one protocol), A2A API-key authentication with hashed keys, public Agent Card, per-skill scopes, 401 vs `REJECTED`, production hardening, and Groq open-weight swap.
+
+## Full Session Notes (Telusko Parts 33 & 34)
+
+Detailed original session notes (19–20 Dec 2026):
+
+- [notes/TELUSKO-Part-33-MCP-Prompts-Resources-Subscriptions-A2A.md](notes/TELUSKO-Part-33-MCP-Prompts-Resources-Subscriptions-A2A.md) — Complete notes on MCP prompts, resources, resource templates, subscriptions with server notifications, and the A2A protocol (agent card, AgentExecutor, multi-framework agents).
+- [notes/TELUSKO-Part-34-A2A-Auth-and-LangSmith.md](notes/TELUSKO-Part-34-A2A-Auth-and-LangSmith.md) — Complete notes on A2A authentication & authorization (API keys, scopes, public agent card), plus LangSmith observability (tracing, monitoring, playground, evaluators).
+
+These complement the distilled industry guide above.
