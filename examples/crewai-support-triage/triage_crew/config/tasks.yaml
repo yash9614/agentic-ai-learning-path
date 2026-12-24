@@ -1,0 +1,17 @@
+classify_ticket:
+  agent: classifier
+  description: >
+    Classify this support ticket.
+    Ticket: {ticket}
+    Categories: billing, technical, refund, general. Priority: low, normal, high.
+    Reply with JSON: {"category": ..., "priority": ..., "reason": ...}
+  expected_output: A JSON object with category, priority and reason.
+
+draft_reply:
+  agent: responder
+  description: >
+    Draft a reply to this support ticket. Use the lookup_order tool if the ticket mentions an order id.
+    Ticket: {ticket}
+    The classification from the previous task is in your context.
+    Reply with JSON: {"category": ..., "reply": ...}
+  expected_output: A JSON object with category and a reply of at most 80 words.

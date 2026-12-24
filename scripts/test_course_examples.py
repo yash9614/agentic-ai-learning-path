@@ -7,6 +7,7 @@ script runs `uv run --locked test_offline.py` inside each project folder:
 - examples/course-a2a-project       A2A card discovery and task completion (offline mode)
 - examples/course-a2a-auth-project  401 in middleware, REJECTED in executor, "please book" bypass blocked
 - examples/langsmith-rag-eval       offline RAG evaluation and P50/P99 latency
+- examples/crewai-support-triage    CrewAI crew + Flow (persistence, human feedback) and the LangGraph comparison
 
 No API keys are needed. If `uv` is not installed, the projects are run with the
 current interpreter instead (their dependencies must then be installed).
@@ -28,6 +29,7 @@ PROJECTS = [
     "examples/course-a2a-project",
     "examples/course-a2a-auth-project",
     "examples/langsmith-rag-eval",
+    "examples/crewai-support-triage",
 ]
 
 

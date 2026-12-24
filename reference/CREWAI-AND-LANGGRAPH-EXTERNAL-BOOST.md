@@ -1,9 +1,7 @@
 # CrewAI + LangGraph External Boost
 
-d-hackmt/Agentic-Rag-Crew-Ai — document search + web fallback with CrewAI.
+> Merged into the main CrewAI guide. This file is kept as a pointer.
 
-Decision guide:
-- Fine-grained state, reducers, interrupts → LangGraph
-- Rapid role-based crews, knowledge tools, Flows → CrewAI
-
-Combined study order included in the progressive plan.
+- Document search with web fallback (d-hackmt/Agentic-Rag-Crew-Ai): [CrewAI guide, section 14](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md#14-knowledge-vs-memory-vs-a-rag-tool)
+- Decision guide (CrewAI vs LangGraph vs OpenAI Agents SDK): [CrewAI guide, section 17](../06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md#17-choosing-crewai-vs-langgraph-vs-openai-agents-sdk)
+- Study order: [LANGGRAPH-PROGRESSIVE-STUDY-PLAN.md](LANGGRAPH-PROGRESSIVE-STUDY-PLAN.md)
