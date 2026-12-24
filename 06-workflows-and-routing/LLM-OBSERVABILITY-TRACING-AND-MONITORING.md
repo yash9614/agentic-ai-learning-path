@@ -71,7 +71,7 @@ A failed trace is still a trace: when a step was removed from the chain on purpo
 
 ## 3. Switching tracing on
 
-For LangChain and LangGraph applications, tracing is enabled with environment variables and needs no code change:
+For LangChain and LangGraph applications, tracing is enabled with environment variables and needs no code change. Plain OpenAI SDK or CrewAI code is different: it needs `@traceable` on your functions or a wrapper such as `wrap_openai` (see [section 14.1](#141-setup-and-what-traces-automatically)).
 
 ```bash
 # .env  (never commit this file)
@@ -388,3 +388,102 @@ Full file: [`litellm_fallback_chain.py`](../examples/production-patterns/litellm
 - Judging latency or cost from averages or best-case single calls.
 - Not recording the prompt version or the model that actually answered (after fallback).
 - Treating an LLM-as-a-judge score as ground truth without spot checks.
+
+
+---
+
+## 14. LangSmith in practice: the canonical RAG demo (datasets, experiments, Studio)
+
+This guide is the **single home for LangSmith** in this repo. All examples below come from [`examples/langsmith-rag-eval/`](../examples/langsmith-rag-eval/README.md), a small RAG demo written for this repo because the course published no LangSmith code. It uses **synthetic data only**.
+
+```bash
+cd examples/langsmith-rag-eval
+uv sync
+uv run rag_eval.py offline     # no keys: local evaluation + P50/P99
+uv run test_offline.py         # 7/7 checks
+
+export LANGSMITH_API_KEY=...   # LANGSMITH_TRACING=true, LANGSMITH_PROJECT=synthetic-support-rag
+export GROQ_API_KEY=...        # optional open-weight model on Groq
+uv run rag_eval.py online      # uploads the synthetic dataset and runs client.evaluate
+```
+
+### 14.1 Setup and what traces automatically
+
+```bash
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=<your-langsmith-key>
+LANGSMITH_PROJECT=synthetic-support-rag
+```
+
+"No code change" is true **for LangChain and LangGraph**, which emit traces when these variables are set. Code that calls a model directly, such as the plain OpenAI SDK or CrewAI, is not traced automatically: decorate your functions with `@traceable`, or wrap the client with `langsmith.wrappers.wrap_openai(OpenAI())`. The demo decorates plain Python functions, so it works the same whichever model library is underneath:
+
+```python
+from langsmith import traceable
+
+@traceable(run_type="retriever", name="keyword_retriever")
+def retrieve(question: str, k: int = 2) -> list[dict]: ...
+
+@traceable(run_type="llm", name="generate_answer")
+def generate(question: str, docs: list[dict]) -> str: ...
+
+@traceable(name="rag_pipeline")
+def rag(question: str) -> dict:
+    docs = retrieve(question)
+    return {"answer": generate(question, docs), "doc_ids": [d["id"] for d in docs]}
+```
+
+### 14.2 Diagram: trace / run tree
+
+```mermaid
+flowchart TD
+    P["Project: synthetic-support-rag<br/>(one application)"] --> T1["Trace: one question"]
+    P --> T2["Trace: next question"]
+    T1 --> R1["Run: rag_pipeline (root run)"]
+    R1 --> R2["Run: keyword_retriever<br/>run_type=retriever<br/>inputs: question, outputs: kb-01"]
+    R1 --> R3["Run: generate_answer<br/>run_type=llm<br/>prompt, answer, tokens, latency"]
+```
+
+A **project** groups all traces of one application; a **trace** is one end-to-end execution; each **run** is one step inside it. Child runs nest under the run that called them, which is how you see which step was slow or wrong.
+
+### 14.3 Datasets, experiments and `client.evaluate`
+
+- A **dataset** is a named collection of examples: `inputs` (the question) and reference `outputs` (expected document and fact).
+- An **experiment** is one run of your application over a dataset, scored by evaluators. Comparing experiments shows whether a prompt or model change helped.
+- `evaluate(target, data=..., evaluators=[...])` runs the target on every example, applies each evaluator, and records the experiment.
+
+```python
+from langsmith import Client, evaluate
+
+client = Client()
+if not client.has_dataset(dataset_name="synthetic-support-rag-eval"):
+    ds = client.create_dataset(dataset_name="synthetic-support-rag-eval")
+    client.create_examples(dataset_id=ds.id, examples=[...])   # synthetic examples only
+
+results = evaluate(
+    lambda inputs: rag(inputs["question"]),
+    data="synthetic-support-rag-eval",
+    evaluators=[retrieval_hit, answer_contains_reference, grounded_in_context],
+    experiment_prefix="rag-groq",
+)
+```
+
+The three evaluators are plain functions: `retrieval_hit` (expected document retrieved, or nothing for unanswerable questions), `answer_contains_reference` (expected fact present) and `grounded_in_context` (answer words come from retrieved documents, or the model abstains). Offline mode runs the same functions locally. Verified offline with the extractive generator: all three mean scores 1.0 over 7 synthetic examples.
+
+### 14.4 P50 vs P99 and cost multipliers
+
+Offline mode reports nearest-rank percentiles over repeated runs. P50 is the typical latency; P99 shows the slow tail caused by retries, rate-limit backoff or long tool loops. Cost grows the same way: if an agent step is retried up to $r$ times, or a tool loop runs $n$ iterations, each carrying a growing history, the tokens per request scale with those retries and iterations, not with one call. Trace and count calls per request before estimating cost.
+
+### 14.5 What LangSmith sees, and redact before tracing
+
+LangSmith stores what your runs send and receive: inputs, prompts, retrieved documents, tool arguments and results, outputs, errors, token counts and timings. If real customer tickets flow through your agent, they end up in traces and datasets. Use synthetic or anonymized data for development and evaluation, redact personal data before tracing, or disable tracing for sensitive paths (`LANGSMITH_TRACING=false`).
+
+### 14.6 LangGraph Studio works for your own graph
+
+The session note says Studio is "available for agents built in LangSmith, not for an external project". That is outdated. The current LangGraph docs describe running **your own** graph locally: install `"langgraph-cli[inmem]"`, declare the graph in `langgraph.json`, and run `langgraph dev`. This starts a local Agent Server (default `http://localhost:2024`) and opens Studio against it at `https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024`, so you can visualize, run and step through a graph that lives in your own project. With `LANGSMITH_TRACING=false`, no data leaves the local server.
+
+```json
+{
+  "dependencies": ["."],
+  "graphs": {"agent": "./agent.py:graph"}
+}
+```

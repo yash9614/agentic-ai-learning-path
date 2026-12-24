@@ -1,0 +1,20 @@
+{
+  "note": "Synthetic support-desk data only. No real customer data. Safe to send to LangSmith.",
+  "documents": [
+    {"id": "kb-01", "text": "Refunds are issued within 7 days of purchase if less than 20 percent of the course has been watched."},
+    {"id": "kb-02", "text": "The Pro plan costs 499 rupees per month and includes priority support."},
+    {"id": "kb-03", "text": "Priority support replies to technical tickets within one business day."},
+    {"id": "kb-04", "text": "Password reset links expire after 30 minutes and can be requested from the login page."},
+    {"id": "kb-05", "text": "Invoices are emailed on the first day of each billing cycle and can be downloaded from account settings."},
+    {"id": "kb-06", "text": "Students can switch between monthly and yearly billing at any time; the change applies at the next renewal."}
+  ],
+  "examples": [
+    {"inputs": {"question": "How long do I have to ask for a refund?"}, "outputs": {"answer": "Within 7 days of purchase.", "expected_doc": "kb-01", "must_contain": "7 days"}},
+    {"inputs": {"question": "How much is the Pro plan?"}, "outputs": {"answer": "499 rupees per month.", "expected_doc": "kb-02", "must_contain": "499"}},
+    {"inputs": {"question": "How fast does priority support reply?"}, "outputs": {"answer": "Within one business day.", "expected_doc": "kb-03", "must_contain": "one business day"}},
+    {"inputs": {"question": "When does a password reset link expire?"}, "outputs": {"answer": "After 30 minutes.", "expected_doc": "kb-04", "must_contain": "30 minutes"}},
+    {"inputs": {"question": "Where can I download my invoices?"}, "outputs": {"answer": "From account settings.", "expected_doc": "kb-05", "must_contain": "account settings"}},
+    {"inputs": {"question": "Can I switch from monthly to yearly billing?"}, "outputs": {"answer": "Yes, at any time; it applies at the next renewal.", "expected_doc": "kb-06", "must_contain": "renewal"}},
+    {"inputs": {"question": "Do you ship hardware internationally?"}, "outputs": {"answer": "I don't know.", "expected_doc": null, "must_contain": "don't know"}}
+  ]
+}

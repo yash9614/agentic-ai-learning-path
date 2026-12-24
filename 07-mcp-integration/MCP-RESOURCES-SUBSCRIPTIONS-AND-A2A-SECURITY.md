@@ -26,7 +26,7 @@ The server keeps two in-memory lists, `notes` and `tasks`, and exposes:
 - tools: `add`, `add_note`, `add_task`
 - prompts: `explain_topic` ("Explain {topic} to a beginner in 3 short bullet points.") and `quiz_me` ("Ask me 3 short quiz questions about {topic}. Do not give the answers.")
 - resources: `notes://all`, `tasks://all`, and the template `notes://{index}`
-- subscription handlers registered on the low-level server (`mcp._mcp_server`)
+- subscription handlers registered on the low-level server (the course reached it through the private `mcp._mcp_server`; the trimmed example uses the low-level server directly, see section 12)
 - transport: Streamable HTTP on `http://127.0.0.1:8000/mcp`
 
 ```python
@@ -187,13 +187,11 @@ flowchart TD
     K -->|yes| H["sha256(key) lookup in api_keys.json"]
     H -->|not found| E401B["401 invalid API key"]
     H -->|found| AUTH["Authenticated: client name + scopes"]
-    AUTH --> SK{"Message starts with 'book'?"}
-    SK -->|yes| NB{"hotels:book in scopes?"}
-    SK -->|no| NS{"hotels:search in scopes?"}
-    NB -->|no| REJ["Task state REJECTED:<br/>Not allowed: needs hotels:book"]
-    NS -->|no| REJ
-    NB -->|yes| OK["WORKING → artifact → COMPLETED"]
-    NS -->|yes| OK
+    AUTH --> SK{"metadata.skillId names<br/>a known skill?"}
+    SK -->|no| REJ["Task state REJECTED:<br/>name the skill explicitly"]
+    SK -->|yes| SC{"Caller has the scope<br/>that skill requires?"}
+    SC -->|no| REJ2["Task state REJECTED:<br/>Not allowed: needs hotels:book"]
+    SC -->|yes| OK["WORKING → artifact → COMPLETED"]
 ```
 
 ### 4.1 Declaring security on the Agent Card
@@ -227,7 +225,7 @@ class ApiKeyBackend(AuthenticationBackend):
         return AuthCredentials(entry["scopes"]), SimpleUser(entry["client"])
 ```
 
-The key file stores **only SHA-256 hashes** mapped to a client name and scopes:
+The key file stores **only SHA-256 hashes** mapped to a client name and scopes. SHA-256 is acceptable here because API keys are long random tokens. It is **not** how password storage works: passwords are low-entropy, so they need a slow, salted password hash such as bcrypt or argon2.
 
 | Client | Scopes |
 |--------|--------|
@@ -239,15 +237,23 @@ Failed authentication returns **HTTP 401** with `WWW-Authenticate: ApiKey header
 ### 4.3 Authorization: scopes checked inside the executor
 
 ```python
-scopes = context.call_context.state["auth"].scopes
-is_booking = question.strip().lower().startswith("book")
-needed_scope = BOOK_SCOPE if is_booking else SEARCH_SCOPE
+# Action-level authorization (examples/course-a2a-auth-project/hotel_agent.py).
+# The client names the skill in message metadata; the text is never used to decide permissions.
+SKILL_SCOPES = {"search_hotels": "hotels:search", "book_hotel": "hotels:book"}
 
-if needed_scope not in scopes:
-    reason = new_text_message(f"Not allowed: this needs the '{needed_scope}' scope.", ...)
+scopes = context.call_context.state["auth"].scopes
+skill = MessageToDict(context.message.metadata).get("skillId") if context.message.HasField("metadata") else None
+
+if skill not in SKILL_SCOPES:
+    await updater.reject(new_text_message("Rejected: name the skill in message metadata.", ...))
+    return
+if SKILL_SCOPES[skill] not in scopes:
+    reason = new_text_message(f"Not allowed: '{skill}' needs the '{SKILL_SCOPES[skill]}' scope.", ...)
     await updater.reject(reason)   # task state: REJECTED
     return
 ```
+
+**Why not read the message text?** The course version chose the scope with `question.strip().lower().startswith("book")`. Running it with the reader key (scope `hotels:search` only) and the message "please book Sakura Inn for 1 night" did **not** trigger the booking check: the text does not start with "book", so the request was handled as a search and completed. In this demo the search branch only returns a list, but the same pattern in front of a real booking action would let a reader reach it by rewording. Permissions must be tied to the **action** being requested (an explicit skill ID, checked again inside the function that performs the side effect), never inferred from free text. `examples/course-a2a-auth-project/test_offline.py` sends the "please book" message with `skillId: book_hotel` and asserts `REJECTED`.
 
 **Authentication vs authorization in A2A:** a missing or wrong key is rejected at the HTTP layer (401) before any task exists. A valid key without the required scope is accepted as a caller, but the **task** ends in `REJECTED`. In HTTP terms this is the 401 (who are you?) vs 403 (you may not do this) distinction, expressed through task state.
 
@@ -260,7 +266,7 @@ The client reads the card, finds the header-based API-key scheme, and sends five
 | No key | 401 `missing API key` |
 | Wrong key | 401 `invalid API key` |
 | Reader key, search | answered |
-| Booker key, booking labelled "reader" in the output | answered (the label is only printed text; the key decides the scopes) |
+| Reader key, booking (the course client mislabelled a booker-key call as "reader") | `REJECTED` |
 | Booker key, booking | answered |
 
 ### 4.5 Production hardening checklist for A2A / agent API security
@@ -511,3 +517,111 @@ Full files: [`a2a_hotel_agent_server.py`](../examples/production-patterns/a2a_ho
 - Putting the Agent Card behind authentication, so clients cannot discover the rules.
 - Returning a 500 or raising when a scope is missing, instead of rejecting the task clearly.
 - Hard-coding demo API keys in client code or committing `api_keys.json` with real keys.
+
+---
+
+## 12. Course code, transports and the MCP features the session did not cover
+
+Runnable course code: [`examples/course-mcp-project/`](../examples/course-mcp-project/README.md) (trimmed `MCP_Project`, pinned `mcp==1.30.0`, `uv.lock`). Offline test: `uv run test_offline.py` (18/18 checks over Streamable HTTP and stdio).
+
+### 12.1 Diagram: MCP primitives
+
+```mermaid
+flowchart LR
+    subgraph Host["MCP host / client application"]
+        U["User picks a prompt"]
+        A["Application decides<br/>what context to load"]
+        M["Model decides<br/>which action to call"]
+    end
+    subgraph Server["MCP server (Notes Server)"]
+        P["Prompts<br/>explain_topic, quiz_me<br/>(prompts/list, prompts/get)"]
+        R["Resources<br/>notes://all, tasks://all<br/>(resources/list, resources/read)"]
+        T["Resource template<br/>notes://{index}"]
+        TL["Tools<br/>add, add_note, add_task<br/>(tools/list, tools/call)"]
+        S["Subscriptions<br/>resources/subscribe"]
+    end
+    U --> P
+    A --> R
+    A --> T
+    M --> TL
+    TL -->|add_note changes notes://all| S
+    S -->|notifications/resources/updated| A
+```
+
+### 12.2 Diagram: subscription sequence
+
+```mermaid
+sequenceDiagram
+    participant C as Client session
+    participant S as Notes Server
+    C->>S: resources/subscribe {uri: notes://all}
+    S-->>C: empty result (session stored for notes://all)
+    C->>S: tools/call add_note("Learn subscriptions")
+    S->>S: notes.append(...)
+    S-->>C: notifications/resources/updated {uri: notes://all}
+    C->>S: resources/read notes://all
+    S-->>C: new notes text
+    C->>S: tools/call add_task("...")
+    Note over S: tasks://all changed, but this client<br/>only subscribed to notes://all: no notification
+    C->>S: resources/unsubscribe {uri: notes://all}
+    C->>S: tools/call add_note("After unsubscribe")
+    Note over C,S: no notification arrives
+```
+
+### 12.3 Why subscriptions need the low-level server
+
+FastMCP (both the standalone `fastmcp` 3.x package used in the course and the SDK's `mcp.server.fastmcp`) offers decorators for tools, prompts and resources, but **none for `resources/subscribe` / `resources/unsubscribe`**. The course therefore reached the wrapped low-level server through the private attribute `mcp._mcp_server`. Private attributes are not part of the public API and can be renamed or removed on upgrade.
+
+The trimmed example avoids the private attribute by building the server on `mcp.server.lowlevel.Server` directly, which exposes the handlers publicly:
+
+```python
+from mcp.server.lowlevel import Server
+
+server = Server("Notes Server", version="1.0.0")
+subscribers: dict[str, set] = {"notes://all": set(), "tasks://all": set()}
+
+@server.subscribe_resource()
+async def on_subscribe(uri) -> None:
+    subscribers[str(uri)].add(server.request_context.session)
+
+@server.unsubscribe_resource()
+async def on_unsubscribe(uri) -> None:
+    subscribers.get(str(uri), set()).discard(server.request_context.session)
+```
+
+The trade-off is that the low-level server needs explicit `list_tools`, `call_tool`, `list_resources`, `read_resource`, `list_prompts` and `get_prompt` handlers instead of decorators on functions. One more detail found while testing: in `mcp` 1.30.0 the default capability builder reports `resources.subscribe: false` even when subscribe handlers exist, so the example overrides `get_capabilities` to advertise `subscribe: true`.
+
+### 12.4 stdio vs Streamable HTTP
+
+| | stdio | Streamable HTTP |
+|---|---|---|
+| How it connects | The client launches the server as a subprocess and exchanges newline-delimited JSON-RPC over stdin/stdout | The client sends JSON-RPC over HTTP POST to one endpoint (e.g. `/mcp`); responses may be JSON or an SSE stream |
+| Who runs the server | The client, locally | Anyone, locally or remotely; many clients can share one server |
+| Credentials | From the environment of the subprocess | OAuth 2.1 bearer tokens (see 12.6) or API keys |
+| Logging | Server logs must go to stderr, never stdout (stdout carries protocol messages) | Normal server logs |
+| Typical use | IDE integrations, desktop apps, local dev tools | Shared or remote servers, multi-user backends |
+
+`examples/course-mcp-project/server.py` supports both: `uv run server.py` (HTTP) and `uv run server.py --stdio`; `uv run client.py --stdio` makes the client launch the server itself.
+
+### 12.5 Client features: sampling, roots, elicitation
+
+These are features the **client** offers to the **server** (the reverse direction of tools):
+
+| Feature | What it does | Status in spec 2026-07-28 |
+|---|---|---|
+| **Sampling** | The server asks the client's model for a completion (`sampling/createMessage`), so the server needs no model API key of its own; the client keeps control of model choice and can ask the user to approve | Deprecated; new implementations should call model providers directly |
+| **Roots** | The client tells the server which directories or files are relevant (`roots/list`); informational, not an access-control boundary | Deprecated; pass paths as tool parameters, resource URIs or configuration instead |
+| **Elicitation** | The server asks the user for more information through the client: **form mode** (structured input validated by a JSON schema) or **URL mode** (send the user to an external page for sensitive input). Servers must not ask for passwords or API keys in form mode | Current |
+
+Protocol version note: `mcp` 1.30.0 (pinned in the example) speaks protocol version `2025-11-25`, where subscriptions use `resources/subscribe` and sessions use the `initialize` handshake. Spec revision **2026-07-28** made MCP stateless, replaced `resources/subscribe` with a `subscriptions/listen` stream, and replaced server-initiated requests (sampling, roots, elicitation) with multi round-trip requests. Check which protocol version your SDK implements before copying subscription code.
+
+### 12.6 MCP authorization (OAuth)
+
+MCP authorization is optional and defined for **HTTP-based transports**; stdio servers should take credentials from their environment instead. It is based on OAuth 2.1:
+
+1. The client calls the MCP server without a token and gets **401** with a `WWW-Authenticate` header pointing to the protected resource metadata.
+2. The client reads the **Protected Resource Metadata** (RFC 9728) to find the authorization server, then the authorization server metadata (RFC 8414 / OpenID Connect discovery).
+3. The client obtains a token (authorization code flow with PKCE for user-delegated access; client registration via Client ID Metadata Documents or dynamic registration).
+4. The client sends `Authorization: Bearer <token>` on each request. The token must be issued **for this MCP server** (resource indicators, RFC 8707); the server must reject tokens meant for another audience and must not pass client tokens through to upstream APIs.
+
+This is the same authentication-vs-authorization split as in the A2A auth example: a missing or invalid token fails at the HTTP layer (401), while a valid token without the needed scope is refused for that operation (403).

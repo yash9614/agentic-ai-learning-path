@@ -119,3 +119,14 @@ Being able to explain *your* design matters more than reciting pre-written answe
 - **DSPy** — programming and optimizing LM pipelines with signatures and optimizers instead of hand-written prompts: [dspy.ai](https://dspy.ai/).
 - **AutoGen / AG2** — Microsoft's multi-agent conversation framework; compare with CrewAI and LangGraph using the framework matrix in [DIAGRAMS-AND-DECISION-MATRICES.md](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md).
 - **Amazon Bedrock AgentCore** — managed runtime, memory, gateway and observability for deploying agents on AWS: [AWS docs](https://docs.aws.amazon.com/bedrock-agentcore/).
+
+## Course Code: MCP, A2A and LangSmith (Telusko Sessions 33–34)
+
+This repo is the **single home** for MCP, A2A and LangSmith depth; other repos link here.
+
+- [`examples/course-mcp-project/`](examples/course-mcp-project/README.md) — trimmed course `MCP_Project`: tools, prompts, resources, template and subscriptions on the low-level MCP server, over Streamable HTTP or stdio.
+- [`examples/course-a2a-project/`](examples/course-a2a-project/README.md) — trimmed course `A2A_Project`: Weather (LangGraph), Hotel (CrewAI) and Travel agents over A2A, Groq by default, offline mode.
+- [`examples/course-a2a-auth-project/`](examples/course-a2a-auth-project/README.md) — trimmed course `a2a_auth_project`: API-key authentication (401) and action-level scope authorization (`REJECTED`), locally generated keys.
+- [`examples/langsmith-rag-eval/`](examples/langsmith-rag-eval/README.md) — LangSmith RAG demo with `@traceable`, a synthetic dataset, `client.evaluate` and offline P50/P99.
+- Guides: [MCP prompts, resources, subscriptions and gaps](07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#12-course-code-transports-and-the-mcp-features-the-session-did-not-cover) · [A2A and MCP interoperability](07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) · [LangSmith guide (canonical)](06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#14-langsmith-in-practice-the-canonical-rag-demo-datasets-experiments-studio)
+- Session map: [reference/TELUSKO-SESSION-MAP.md](reference/TELUSKO-SESSION-MAP.md#sessions-3334-course-code-guides-and-examples) · Interview: [Part M](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-m--course-code-mcp-primitives-a2a-a2a-security--langsmith-sessions-3334)

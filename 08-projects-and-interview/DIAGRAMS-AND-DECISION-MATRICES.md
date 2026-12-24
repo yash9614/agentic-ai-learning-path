@@ -494,3 +494,80 @@ Guides: [LLM Observability: Tracing, Monitoring, Cost and Latency](../06-workflo
 | How good is retrieval and grounding on a golden set? | RAGAS (context precision/recall, faithfulness, relevancy) |
 | Did a change improve results across versions? | LangSmith datasets + experiments, with RAGAS or custom evaluators |
 | Are tool calls and goals correct for agents? | RAGAS agent metrics, trajectory checks, task-specific tests |
+
+
+---
+
+## Course Code Diagrams: MCP, A2A Security & LangSmith (Sessions 33–34)
+
+### MCP primitives
+
+```mermaid
+flowchart LR
+    U["User picks a prompt"] --> P["Prompts<br/>explain_topic, quiz_me"]
+    A["Application loads context"] --> R["Resources<br/>notes://all, tasks://all"]
+    A --> T["Resource template<br/>notes://{index}"]
+    M["Model chooses an action"] --> TL["Tools<br/>add, add_note, add_task"]
+    TL -->|resource changed| S["Subscriptions"]
+    S -->|notifications/resources/updated| A
+```
+
+### Subscription sequence
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Notes Server
+    C->>S: resources/subscribe notes://all
+    S-->>C: ok
+    C->>S: tools/call add_note
+    S-->>C: notifications/resources/updated notes://all
+    C->>S: resources/read notes://all
+    S-->>C: updated notes
+    C->>S: resources/unsubscribe notes://all
+```
+
+### A2A discovery and task states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Discovered: read public Agent Card
+    Discovered --> SUBMITTED: SendMessage
+    SUBMITTED --> WORKING
+    WORKING --> COMPLETED: artifact returned
+    WORKING --> REJECTED: missing scope / skill
+    WORKING --> FAILED: exception
+    WORKING --> INPUT_REQUIRED: needs more input
+    WORKING --> AUTH_REQUIRED: needs more credentials
+    WORKING --> CANCELED: canceled
+```
+
+### Auth flow: 401 in middleware vs REJECTED in executor
+
+```mermaid
+flowchart TD
+    REQ["Request"] --> KEY{"Valid X-API-Key?"}
+    KEY -->|no| E401["HTTP 401<br/>(middleware: authentication)"]
+    KEY -->|yes| SK{"skillId known and<br/>scope granted?"}
+    SK -->|no| REJ["Task REJECTED<br/>(executor: authorization)"]
+    SK -->|yes| OK["WORKING -> COMPLETED"]
+```
+
+### LangSmith trace / run tree
+
+```mermaid
+flowchart TD
+    P["Project: synthetic-support-rag"] --> T["Trace: one question"]
+    T --> R1["Run: rag_pipeline"]
+    R1 --> R2["Run: keyword_retriever (retriever)"]
+    R1 --> R3["Run: generate_answer (llm)"]
+```
+
+### MCP vs A2A decision matrix (with trade-offs)
+
+| Question | MCP | A2A |
+|---|---|---|
+| Other side | Tool / data / prompt | Autonomous agent with its own model |
+| Extra LLM hop | No | Yes, inside the remote agent |
+| Debugging | Tool inputs/outputs visible | Remote reasoning opaque without shared tracing |
+| Use when | Adding capabilities to your agent | Delegating to agents owned by other teams/vendors |
