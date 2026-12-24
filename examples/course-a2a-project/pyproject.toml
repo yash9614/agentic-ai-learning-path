@@ -1,0 +1,20 @@
+[project]
+name = "course-a2a-project"
+version = "1.0.0"
+description = "Trimmed course A2A_Project: weather (LangGraph), hotel (CrewAI) and travel (LangGraph) agents over A2A, on Groq"
+requires-python = ">=3.11"
+dependencies = [
+    "a2a-sdk[http-server]==1.4.1",
+    "crewai==1.15.54",
+    "httpx==0.28.1",
+    "langchain-core==1.9.6",
+    "langchain-groq==1.2.1",
+    "langchain-openai==1.8.11",
+    "langgraph==1.3.6",
+    "python-dotenv==1.2.4",
+    "starlette==1.11.2",
+    "uvicorn==0.58.0",
+]
+
+[tool.uv]
+package = false

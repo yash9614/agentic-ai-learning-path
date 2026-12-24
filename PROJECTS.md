@@ -16,6 +16,7 @@ Cut from ~28 “must-do” items. These two are the ones that move the 6-month c
 - FastAPI endpoint (`/triage` and `/triage/stream`)
 - Dockerfile + docker-compose (Postgres + app)
 - Eval script that reports real numbers (e.g. classification accuracy or retrieval Hit@K on a small labeled set)
+- LangSmith tracing of `/triage` and one eval run (labeled dataset + `client.evaluate` experiment), using synthetic data only
 - README with architecture diagram, how to run, and sample outputs / screenshots
 
 **Spec:** [08-projects-and-interview/PROJECT-1-SUPPORT-TRIAGE-SPEC.md](08-projects-and-interview/PROJECT-1-SUPPORT-TRIAGE-SPEC.md)

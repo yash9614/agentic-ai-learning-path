@@ -106,3 +106,7 @@ Build a parent graph that invokes a subgraph (or uses it as a node) for one step
 
 - [OPENAI-AGENTS-SDK.md](OPENAI-AGENTS-SDK.md) — Agent, Runner, function tools, handoffs vs agents-as-tools, input/output/tool guardrails, sessions, tracing, and running open-weight models through Groq or local Hugging Face endpoints. Example: [examples/review-gaps/openai_agents_sdk_groq.py](../examples/review-gaps/openai_agents_sdk_groq.py).
 - CrewAI with Groq: see [section 9 of CREWAI-CREWS-AND-FLOWS.md](CREWAI-CREWS-AND-FLOWS.md#9-groq--open-weight-llm-configuration-and-a-runnable-example).
+
+## LangSmith (canonical guide)
+
+- [LLM Observability section 14](LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#14-langsmith-in-practice-the-canonical-rag-demo-datasets-experiments-studio) — setup, `@traceable`, trace/run tree, datasets, experiments, `client.evaluate`, P50 vs P99, privacy, Studio via `langgraph dev`. Demo: [examples/langsmith-rag-eval](../examples/langsmith-rag-eval/README.md).

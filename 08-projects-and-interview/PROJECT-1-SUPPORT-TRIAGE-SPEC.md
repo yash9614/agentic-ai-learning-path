@@ -43,6 +43,9 @@ flowchart TD
    - Small labeled set (20–50 tickets)
    - Script that reports at least one real metric (classification accuracy or retrieval Hit@K / MRR)
    - Results committed or shown in README
+   - **LangSmith tracing** of `/triage` runs (project, traces, runs for retrieval, classification and suggestion)
+   - **LangSmith eval run**: upload the labeled set as a dataset and run `client.evaluate(...)` with custom evaluators to create an experiment
+   - **Synthetic data only** in traces and datasets, so no real customer data reaches LangSmith (see the [LangSmith RAG demo](../examples/langsmith-rag-eval/README.md))
 
 6. **Proof**
    - README with architecture, setup, sample request/response
@@ -58,6 +61,7 @@ flowchart TD
 - `docker compose up` works
 - `/triage` returns a sensible classification + suggestion with citations
 - Eval script prints numbers
+- LangSmith shows traces for `/triage` requests, and one `client.evaluate` experiment over the labeled dataset is recorded (synthetic data only)
 - You can explain every major design choice in an interview
 
 ---

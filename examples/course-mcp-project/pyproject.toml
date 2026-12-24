@@ -1,0 +1,18 @@
+[project]
+name = "course-mcp-project"
+version = "1.0.0"
+description = "Trimmed course MCP_Project: tools, prompts, resources, templates and subscriptions on the low-level MCP server"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp==1.30.0",
+    "langchain-core==1.9.6",
+    "langchain-mcp-adapters==0.3.2",
+    "langchain-groq==1.2.1",
+    "langchain-openai==1.8.11",
+    "python-dotenv==1.2.4",
+    "starlette==1.11.2",
+    "uvicorn==0.58.0",
+]
+
+[tool.uv]
+package = false

@@ -1713,3 +1713,46 @@ embedding VECTOR(1536)   -- embeddings from BAAI/bge-small-en-v1.5 (384 dims)
 
 *Bug:* Inserts fail or the schema is wrong because the column dimension does not match the embedding model.  
 *Fix:* Use `VECTOR(384)` for `bge-small-en-v1.5` (or the dimension of the chosen model), and re-embed if the model changes.
+
+
+---
+
+## Part M — Course Code: MCP Primitives, A2A, A2A Security & LangSmith (Sessions 33–34)
+
+Short answers based on the runnable course examples in [`examples/course-mcp-project/`](../examples/course-mcp-project/README.md), [`examples/course-a2a-project/`](../examples/course-a2a-project/README.md), [`examples/course-a2a-auth-project/`](../examples/course-a2a-auth-project/README.md) and [`examples/langsmith-rag-eval/`](../examples/langsmith-rag-eval/README.md).
+
+**Q287. What is the difference between MCP tools, resources and prompts?**  
+Tools are **model-controlled** actions the LLM decides to call (`tools/call`). Resources are **application-controlled**, read-only context the host decides to load (`resources/read`), optionally through a URI template such as `notes://{index}`. Prompts are **user-controlled** templates, such as a slash command the user picks.
+
+**Q288. Why do resource subscriptions need the low-level MCP server?**  
+FastMCP has decorators for tools, prompts and resources but no public decorator for `resources/subscribe` and `resources/unsubscribe`. The course reached the wrapped server through the private `mcp._mcp_server` attribute, which can break on upgrade; the low-level `Server` exposes `subscribe_resource()` and `unsubscribe_resource()` publicly.
+
+**Q289. MCP vs A2A, including trade-offs?**  
+MCP connects an agent to tools, and the caller's model does the thinking. A2A connects an agent to another autonomous agent that runs its own model. A2A adds an extra LLM hop, cost, latency and harder debugging because the remote reasoning is opaque, so it pays off mainly across teams, vendors or frameworks; most junior roles need to understand it, not build it.
+
+**Q290. Authentication vs authorization?**  
+Authentication establishes **who** the caller is; in the A2A example a missing or wrong API key is rejected by middleware with HTTP 401 before any task exists. Authorization decides **what** an authenticated caller may do; a valid key without the required scope leads to a task that ends `REJECTED` in the executor.
+
+**Q291. Why is the A2A agent card public?**  
+A client must learn where the agent is, what skills it offers and how to authenticate before it has credentials. Putting the card behind auth would make discovery impossible, so the card must contain no secrets.
+
+**Q292. REJECTED vs error (FAILED)?**  
+`REJECTED` is a deliberate decision: the agent understood the request and refuses it, for example for a missing scope. `FAILED` means something went wrong while processing. "Reject, don't fail" gives the calling agent a clear outcome it can act on instead of an ambiguous error.
+
+**Q293. P50 vs P99 latency?**  
+P50 (median) is the typical request: half are faster. P99 is the slow tail: 99% are faster. Averages hide a few very slow requests, so a P99 far above P50 points to retries, tool loops, rate-limit backoff or cold starts.
+
+**Q294. How do retries and tool loops multiply cost?**  
+Each retry repeats the model call and its tokens, and each tool-loop iteration adds another call that usually carries the growing conversation history. Cost per user request therefore scales with retries times loop iterations, not with a single call, which is why you trace and count calls per request.
+
+**Q295. What data does LangSmith see?**  
+Whatever the traced runs send and receive: inputs, prompts, retrieved documents, tool arguments and results, outputs, errors, token counts and timings. Treat it as data leaving your system: use synthetic data in development and evaluation, and redact personal data before tracing.
+
+**Q296. Is SHA-256 fine for API keys and passwords?**  
+For long random API keys, yes: a 32-byte random token cannot be brute-forced from its SHA-256 hash. For passwords, no: people choose low-entropy passwords, so storage needs a slow, salted password hash such as bcrypt or argon2.
+
+**Q297. Why is authorization based on message text bypassable?**  
+Text has many ways to express the same intent. The course checked `startswith("book")`, so "please book ..." was not recognized as a booking and was handled as a search. Tie permissions to an explicit action or skill (and re-check inside the function that performs the side effect), never to wording.
+
+**Q298. stdio vs Streamable HTTP transport in MCP?**  
+With stdio the client launches the server as a local subprocess and exchanges newline-delimited JSON-RPC over stdin/stdout, with credentials from the environment. Streamable HTTP serves one HTTP endpoint that many local or remote clients can share, and is where MCP's OAuth 2.1 authorization applies.

@@ -1,0 +1,16 @@
+[project]
+name = "course-a2a-auth-project"
+version = "1.0.0"
+description = "Trimmed course a2a_auth_project: A2A API-key authentication and action-level scope authorization"
+requires-python = ">=3.11"
+dependencies = [
+    "a2a-sdk[http-server]==1.4.1",
+    "httpx==0.28.1",
+    "python-dotenv==1.2.4",
+    "python-dotenv>=1.2.4",
+    "starlette==1.11.2",
+    "uvicorn==0.58.0",
+]
+
+[tool.uv]
+package = false

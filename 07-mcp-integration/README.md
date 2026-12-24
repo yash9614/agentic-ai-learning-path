@@ -82,3 +82,9 @@ These complement the distilled industry guide above.
 ## Runnable Examples & Code Labs
 
 - [examples/production-patterns/](../examples/production-patterns/README.md) — runnable MCP notes server/client with subscriptions and A2A hotel agent with API-key auth and per-skill scopes. Code labs: [MCP guide section 9](MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#9-code-lab-runnable-examples), [debugging guide section 11](MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md#11-code-lab-robust-event-handling-and-orchestrator-grounding). Interview prep: [Part K](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-k--code-reading-production-patterns--system-design-code-labs-for-mcp-a2a-approvals-hitl--observability).
+
+## Course Code (Sessions 33–34)
+
+- [examples/course-mcp-project](../examples/course-mcp-project/README.md) and [examples/course-a2a-project](../examples/course-a2a-project/README.md), [examples/course-a2a-auth-project](../examples/course-a2a-auth-project/README.md) — trimmed, pinned, runnable course projects with offline tests.
+- [MCP guide section 12](MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#12-course-code-transports-and-the-mcp-features-the-session-did-not-cover) — primitives and subscription diagrams, low-level server for subscriptions, stdio vs Streamable HTTP, sampling, roots, elicitation, OAuth authorization.
+- [A2A and MCP interoperability](A2A-AND-MCP-INTEROPERABILITY.md) — A2A guide based on sessions 33–34, with trade-offs and diagrams.

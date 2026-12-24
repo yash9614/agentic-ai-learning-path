@@ -65,7 +65,8 @@ def main() -> int:
             failed += 1
             print(f"[FAILED]  {name}: {type(e).__name__}: {e}")
 
-    files = sorted((ROOT / "examples").rglob("*.py")) + sorted((ROOT / "02-langgraph-basics" / "examples").glob("*.py"))
+    skip = {".venv", "venv", "__pycache__"}
+    files = sorted(f for f in (ROOT / "examples").rglob("*.py") if not skip & set(f.parts)) + sorted((ROOT / "02-langgraph-basics" / "examples").glob("*.py"))
     compiled = 0
     for f in files:
         try:

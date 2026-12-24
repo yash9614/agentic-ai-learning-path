@@ -2,7 +2,7 @@
 
 Maps session folders in [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) to the stages in this learning path.
 
-Last synced with course repo: **18 Dec 2026** (detailed notes key concepts added).
+Last synced with course repo: **18 Dec 2026** (detailed notes key concepts added); sessions 33–34 (19–20 Dec 2026) mapped below.
 
 ## Stage Mapping
 
@@ -47,3 +47,12 @@ Update this file when new session folders appear in the course repo.
 | `MCP & A2A Connecting Agents to Tools and to Each Other 19-12-2026` | [MCP Resources, Subscriptions & A2A Security](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) |
 | `AI Evaluation & LangSmith 20-12-2026` (A2A API-key authentication and per-skill scopes) | [MCP Resources, Subscriptions & A2A Security](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) |
 | `CrewAI Project 13-12-2026` (refund rules + admin approval) | [Production Approvals & Deterministic Business Rules](../06-workflows-and-routing/PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md) |
+
+## Sessions 33–34 (course code, guides and examples)
+
+| Session | Course projects | Notes | Runnable code | Guides |
+|---|---|---|---|---|
+| 33: `MCP & A2A Connecting Agents to Tools and to Each Other 19-12-2026` | `MCP_Project`, `A2A_Project` | [Part 33 notes](../07-mcp-integration/notes/TELUSKO-Part-33-MCP-Prompts-Resources-Subscriptions-A2A.md) | [examples/course-mcp-project](../examples/course-mcp-project/README.md), [examples/course-a2a-project](../examples/course-a2a-project/README.md) | [MCP prompts, resources, subscriptions](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md), [A2A and MCP interoperability](../07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) |
+| 34: `AI Evaluation & LangSmith 20-12-2026` | `a2a_auth_project` (A2A auth); no LangSmith code was published | [Part 34 notes](../07-mcp-integration/notes/TELUSKO-Part-34-A2A-Auth-and-LangSmith.md) | [examples/course-a2a-auth-project](../examples/course-a2a-auth-project/README.md), [examples/langsmith-rag-eval](../examples/langsmith-rag-eval/README.md) (built for this repo) | [A2A security](../07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#4-securing-an-a2a-agent-api-keys-agent-card-security-schemes-per-skill-scopes), [LangSmith guide](../06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#14-langsmith-in-practice-the-canonical-rag-demo-datasets-experiments-studio) |
+
+Corrections applied to the course material: SHA-256 suits long random API keys but is not password storage; authorization is checked per action, not by `startswith("book")`; subscriptions use the public low-level server instead of `mcp._mcp_server`; "no code change" tracing applies to LangChain/LangGraph only; LangGraph Studio works for your own graph via `langgraph dev`.
