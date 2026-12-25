@@ -3,6 +3,8 @@
 > Source: a publicly shared interview-experience post ("JPMorgan Chase Interview Experience, Role: Applied AI/ML Engineer") with three rounds and 19 questions. It is **not** an official JPMorgan Chase publication, so treat the questions as reported, not confirmed.
 >
 > How to use: each answer starts with a **30-second answer** you can say out loud, then goes deeper, with a financial-services example, trade-offs, likely follow-ups and what interviewers look for. Links point to the deeper guides and runnable examples in this repo.
+>
+> See also the [Wipro AI/ML interview set](WIPRO-AI-ML-INTERVIEW.md).
 
 ## Contents
 

@@ -1,0 +1,9 @@
+[project]
+name = "wipro-interview-snippets"
+version = "1.0.0"
+description = "Coding answers for the Wipro AI/ML interview set: second-largest element, flatten nested list, maximum element (standard library only)"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false

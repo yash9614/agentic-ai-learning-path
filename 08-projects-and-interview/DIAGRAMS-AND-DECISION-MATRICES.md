@@ -720,3 +720,84 @@ flowchart LR
     DEC -->|"yes"| RT["Alert, investigate,<br/>retrain or roll back"]
     RT --> TR
 ```
+
+---
+
+## Wipro AI/ML Interview Set: Selected Diagrams
+
+From [WIPRO-AI-ML-INTERVIEW.md](WIPRO-AI-ML-INTERVIEW.md).
+
+### Chunking strategy decision flow (Wipro Q10)
+
+```mermaid
+flowchart TD
+    D["Document"] --> T{"What kind of<br/>document?"}
+    T -->|"Plain text,<br/>uniform"| F["Fixed-size or<br/>recursive splitting"]
+    T -->|"Markdown, HTML,<br/>code, manuals"| S["Structure-aware:<br/>split on headings,<br/>sections, functions"]
+    T -->|"Long prose with<br/>topic shifts"| SEM["Semantic chunking:<br/>split where embedding<br/>similarity drops"]
+    T -->|"Needs precise match<br/>+ broad context"| PC["Parent-child:<br/>search small chunks,<br/>return parent section"]
+    T -->|"Chunks lose context<br/>(pronouns, references)"| LC["Late chunking or<br/>contextual chunk headers"]
+    F --> E["Evaluate retrieval on<br/>a question set"]
+    S --> E
+    SEM --> E
+    PC --> E
+    LC --> E
+```
+
+### Bi-encoder retrieval then cross-encoder reranking (Wipro Q12)
+
+```mermaid
+flowchart LR
+    Q["Query"] --> BE["Bi-encoder:<br/>embed query"]
+    BE --> VS[("Vector / hybrid
+search")]
+    D["Chunks embedded<br/>offline"] --> VS
+    VS -->|"top 30–50 candidates"| CE["Cross-encoder reranker:<br/>score (query, chunk) pairs jointly"]
+    Q --> CE
+    CE -->|"top 3–5 reordered"| P["Prompt context"]
+    P --> LLM["LLM answer<br/>with citations"]
+```
+
+### POC-to-production pipeline (Wipro Q21)
+
+```mermaid
+flowchart LR
+    POC["POC:<br/>works on demo cases"] --> REQ["Production requirements:<br/>SLAs, security, cost,
+acceptance metrics"]
+    REQ --> DATA["Data hardening:<br/>pipelines, freshness,
+access control, PII"]
+    DATA --> SAFE["Guardrails + HITL<br/>for high-impact outputs"]
+    SAFE --> EVAL["Eval sets + regression
+gates in CI"]
+    EVAL --> CICD["CI/CD: version prompts,<br/>indexes, models;
+staged rollout"]
+    CICD --> OBS["Observability:<br/>traces, quality, latency,
+tokens, cost"]
+    OBS --> PILOT["Pilot with real users"]
+    PILOT --> PROD["Production + rollback plan"]
+    OBS -.->|"regressions"| CICD
+```
+
+### Model-failure triage flow (Wipro Q24)
+
+```mermaid
+flowchart TD
+    A["Alert: failures or
+poor accuracy"] --> B{"System failure or
+quality problem?"}
+    B -->|"system: errors,<br/>timeouts, outage"| S1["Check logs, dependencies,<br/>provider status, resources"]
+    S1 --> S2["Retry / fallback model /<br/>roll back deployment"]
+    B -->|"quality: wrong or<br/>inaccurate outputs"| Q1["Reproduce and measure<br/>on a fixed eval set"]
+    Q1 --> Q2{"Data issue?<br/>drift, leakage, labels,
+pipeline change"}
+    Q2 -->|"yes"| Q3["Fix data / pipeline,<br/>retrain if needed"]
+    Q2 -->|"no"| Q4{"Model or retrieval<br/>issue?"}
+    Q4 -->|"classic ML"| Q5["Error analysis by segment,<br/>features, threshold, retrain"]
+    Q4 -->|"GenAI / RAG"| Q6["Check retrieval, chunking,<br/>prompts, grounding;
+add guardrails"]
+    Q3 --> V["Validate fix on eval set"]
+    Q5 --> V
+    Q6 --> V
+    S2 --> M["Monitor and document<br/>root cause"]
+    V --> M
+```
