@@ -593,3 +593,130 @@ flowchart TD
     AP -.-> P
     RJ -.-> P
 ```
+
+---
+
+## JPMorgan Applied AI/ML Interview Set: Selected Diagrams
+
+From [JPMORGAN-APPLIED-AI-ML-INTERVIEW.md](JPMORGAN-APPLIED-AI-ML-INTERVIEW.md).
+
+### RAG pipeline with hybrid retrieval and reranking (R1-Q6)
+
+```mermaid
+flowchart LR
+    subgraph OFF["Indexing (offline)"]
+        D["Documents:<br/>policies, regulations"] --> C["Chunk + metadata<br/>(source, date, access tags)"]
+        C --> E["Embed chunks"]
+        E --> V[("Vector index")]
+        C --> K[("Keyword index<br/>BM25")]
+    end
+    subgraph ON["Answering (online)"]
+        Q["User question"] --> ACL["Access filter<br/>(user permissions)"]
+        ACL --> RW["Query rewrite /<br/>multi-query"]
+        RW --> V
+        RW --> K
+        V --> F["Hybrid fusion<br/>(e.g. RRF)"]
+        K --> F
+        F --> RR["Cross-encoder<br/>reranker"]
+        RR --> P["Prompt: question +<br/>top chunks"]
+        P --> LLM["LLM (open-weight,<br/>e.g. on Groq)"]
+        LLM --> A["Answer + citations"]
+        A --> CK["Citation / grounding check"]
+    end
+```
+
+### Production agentic AI for financial services (R2-Q1)
+
+```mermaid
+flowchart TB
+    U["Customer / analyst"] --> GW["API gateway:<br/>authN, rate limits"]
+    GW --> PII["PII detection +<br/>redaction / tokenisation"]
+    PII --> IG["Input guardrails:<br/>injection, policy, scope"]
+    IG --> ORCH["Agent orchestrator<br/>(LangGraph state machine)"]
+    ORCH --> MEM[("Session state +<br/>long-term memory")]
+    ORCH --> RET["Permission-filtered<br/>hybrid retrieval + rerank"]
+    RET --> KB[("Policies, product docs,<br/>regulations")]
+    ORCH --> MCP["MCP tool servers"]
+    MCP --> CORE[("Core banking, CRM,<br/>case management")]
+    ORCH --> LLM["Model gateway:<br/>routing, fallback, quotas"]
+    LLM --> M1["Open-weight LLM<br/>(Groq / self-hosted HF)"]
+    ORCH --> RISK{"High-risk action?<br/>(refund, account change,
+SAR draft)"}
+    RISK -->|"yes"| HITL["Human approval queue"]
+    RISK -->|"no"| OG["Output guardrails:<br/>grounding, PII leak, tone"]
+    HITL -->|"approved"| OG
+    HITL -->|"rejected"| ESC["Escalate / explain"]
+    OG --> U
+    ORCH -.-> OBS[("Traces, audit log,<br/>eval + drift dashboards")]
+    HITL -.-> OBS
+    OG -.-> OBS
+```
+
+### MCP vs A2A sequence (R2-Q4)
+
+```mermaid
+sequenceDiagram
+    participant H as Host app + LLM (MCP client)
+    participant S as MCP server (accounts tool)
+    participant C as Agent A (A2A client)
+    participant R as Agent B (A2A server)
+    H->>S: initialize / capability negotiation
+    S-->>H: supported capabilities
+    H->>S: tools/list
+    S-->>H: tool names, descriptions, input schemas
+    H->>S: tools/call get_transactions(account)
+    S-->>H: tool result (data)
+    Note over H: host's model reasons over the result
+    C->>R: GET /.well-known/agent-card.json
+    R-->>C: Agent Card (skills, URL, auth)
+    C->>R: SendMessage (task)
+    R-->>C: Task SUBMITTED -> WORKING
+    Note over R: remote agent runs its own model + tools
+    R-->>C: artifact + COMPLETED
+```
+
+### Guardrail and evaluation layers for agents (R2-Q5)
+
+```mermaid
+flowchart TB
+    subgraph RUN["Runtime guardrails"]
+        I["User input"] --> G1["Input guardrails:<br/>injection detection, PII masking,<br/>scope / topic policy"]
+        G1 --> AG["Agent reasoning"]
+        AG --> G2["Tool guardrails:<br/>allow-list, schema validation,<br/>permissions, rate limits"]
+        G2 --> TL["Tools / retrieval"]
+        TL --> AG
+        AG --> G3{"High-risk action?"}
+        G3 -->|"yes"| HR["Human approval"]
+        G3 -->|"no"| G4["Output guardrails:<br/>grounding / citations, PII leak,<br/>format, toxicity"]
+        HR --> G4
+        G4 --> O["Response"]
+    end
+    subgraph EVAL["Evaluation layers"]
+        E1["Component: retrieval<br/>recall@k, MRR"]
+        E2["Answer: faithfulness,<br/>relevance, correctness"]
+        E3["Trajectory: tool choice,<br/>arguments, steps"]
+        E4["Safety: red-team,<br/>injection, leakage"]
+        E5["Online: traces, feedback,<br/>escalations, drift"]
+    end
+    RUN -.->|"traces + logs"| E5
+    E1 --> GATE{"Release gate<br/>in CI"}
+    E2 --> GATE
+    E3 --> GATE
+    E4 --> GATE
+```
+
+### MLOps deploy and monitor loop (R2-Q7)
+
+```mermaid
+flowchart LR
+    DC["Data + code +<br/>config versions"] --> TR["Training pipeline<br/>(reproducible)"]
+    TR --> EV["Validation:<br/>metrics, bias, robustness"]
+    EV --> REG[("Model registry<br/>+ approval")]
+    REG --> SH["Shadow / canary<br/>deployment"]
+    SH --> PR["Production serving<br/>(batch or online)"]
+    PR --> MON["Monitoring:<br/>latency, errors, data drift,<br/>prediction drift, quality"]
+    MON --> DEC{"Drift or quality<br/>drop?"}
+    DEC -->|"no"| PR
+    DEC -->|"yes"| RT["Alert, investigate,<br/>retrain or roll back"]
+    RT --> TR
+```
