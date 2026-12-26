@@ -2,6 +2,8 @@
 
 Start here. These are the ideas you must understand before diving into code.
 
+**Mental model:** [reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md) — Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A.
+
 ## Agent vs Agentic AI
 
 | Term | Meaning |
