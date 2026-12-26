@@ -31,7 +31,7 @@ Practice these out loud. Draw the graph when possible.
 11. How does tool calling work?
 12. Agentic RAG vs standard RAG?
 13. Corrective RAG (CRAG) flow?
-14. Name three RAGAS metrics and what they measure.
+14. Name three RAGAS metrics and what they measure?
 15. How do you prevent infinite agent loops?
 16. Hybrid search (BM25 + dense + RRF) vs pure vector — when does it help?
 17. If an answer is wrong, how do you tell whether the failure is retrieval or generation?
@@ -86,3 +86,4 @@ Answered questions Q55–Q76 (Runnables, loaders, splitters, vector stores, exte
 - CrewAI crews, Flows and the LangGraph comparison — short answers Q299–Q306 (Crew vs Flow, hierarchical going wrong, guardrail retries, `@persist` resume vs fork, why Flows over one crew, CrewAI vs LangGraph, cost control, `@human_feedback` vs `handle_turn()`): [DEBUGGING-SCENARIOS.md — Part N](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-n--crewai-crews-flows--langgraph-comparison).
 - JPMorgan Chase Applied AI/ML Engineer interview set (reported, not official): 19 questions across technical ML/DL, applied AI system design, and hiring-manager rounds, with detailed answers, financial-services examples and diagrams: [08-projects-and-interview/JPMORGAN-APPLIED-AI-ML-INTERVIEW.md](08-projects-and-interview/JPMORGAN-APPLIED-AI-ML-INTERVIEW.md).
 - Wipro AI/ML Engineer interview set (reported, not official): 24 questions across technical Python & AI/ML, GenAI/RAG and coding, and client/managerial rounds, with detailed answers, client-delivery examples and diagrams: [08-projects-and-interview/WIPRO-AI-ML-INTERVIEW.md](08-projects-and-interview/WIPRO-AI-ML-INTERVIEW.md).
+- TCS Applied AI Engineer interview set (reported, not official): 16 questions covering Transformers, RAG vs fine-tuning, chunking, LangGraph state, FastAPI auth, sampling, enterprise RAG access control, retrieval evaluation, LangChain vs LangGraph, agentic workflows, Excel RAG, vector DB updates, hallucinations, MCP, latency/scalability, and production monitoring, with short answers and module links: [08-projects-and-interview/TCS-APPLIED-AI-ENGINEER-INTERVIEW.md](08-projects-and-interview/TCS-APPLIED-AI-ENGINEER-INTERVIEW.md).
