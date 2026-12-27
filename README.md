@@ -12,7 +12,8 @@ Other sources (Krish Naik bootcamps, Codebasics, Nrish, Sourangshu Pal, d-hackmt
 1. [ROADMAP.md](ROADMAP.md) — short sequenced path (Telusko order)
 2. [PROJECTS.md](PROJECTS.md) — two priority projects only
 3. [reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md) — mental model (Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A)
-4. Work the stages below in order
+4. [reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md) — Prompt → Context → Harness → Loop → Graph progression
+5. Work the stages below in order
 
 ---
 
@@ -87,6 +88,7 @@ Everything else is optional.
 ## Interview Practice
 
 - **[reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md)** — 9 core concepts (Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A)
+- **[reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md)** — 5 layers (Prompt, Context, Harness, Loop, Graph Engineering)
 - **[reference/TELUSKO-MUST-KNOW-EXAMPLES.md](reference/TELUSKO-MUST-KNOW-EXAMPLES.md)** — Must-know code patterns from Telusko (MCP server, interrupt/HITL, reducers, Send, tool calling)
 - **[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Industry-focused practices and strong interview answers
 - [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) — core question list
