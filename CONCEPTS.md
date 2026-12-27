@@ -2,7 +2,9 @@
 
 Start here. These are the ideas you must understand before diving into code.
 
-**Mental model:** [reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md) — Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A.
+**Mental models:**
+- [reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md) — Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A
+- [reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md) — Prompt → Context → Harness → Loop → Graph (for data scientists moving to AI engineering)
 
 ## Agent vs Agentic AI
 
