@@ -13,7 +13,8 @@ Other sources (Krish Naik bootcamps, Codebasics, Nrish, Sourangshu Pal, d-hackmt
 2. [PROJECTS.md](PROJECTS.md) — two priority projects only
 3. [reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md) — mental model (Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A)
 4. [reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md) — Prompt → Context → Harness → Loop → Graph progression
-5. Work the stages below in order
+5. [reference/23-AI-ENGINEERING-CONCEPTS.md](reference/23-AI-ENGINEERING-CONCEPTS.md) — 23-concept checklist (tokens through LLMOps)
+6. Work the stages below in order
 
 ---
 
@@ -89,6 +90,7 @@ Everything else is optional.
 
 - **[reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md)** — 9 core concepts (Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A)
 - **[reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md)** — 5 layers (Prompt, Context, Harness, Loop, Graph Engineering)
+- **[reference/23-AI-ENGINEERING-CONCEPTS.md](reference/23-AI-ENGINEERING-CONCEPTS.md)** — 23-concept checklist (tokens through LLMOps)
 - **[reference/TELUSKO-MUST-KNOW-EXAMPLES.md](reference/TELUSKO-MUST-KNOW-EXAMPLES.md)** — Must-know code patterns from Telusko (MCP server, interrupt/HITL, reducers, Send, tool calling)
 - **[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Industry-focused practices and strong interview answers
 - [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) — core question list
