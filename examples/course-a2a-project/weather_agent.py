@@ -1,5 +1,7 @@
 """Weather Agent: a LangGraph tool-calling agent behind an A2A AgentExecutor (port 9001)."""
 
+import os
+
 import uvicorn
 from langchain_core.messages import HumanMessage
 from langchain_core.tools import tool
@@ -58,7 +60,7 @@ agent_card = AgentCard(
     name="Weather Agent",
     description="Tells you the current weather in a city.",
     version="1.0.0",
-    supported_interfaces=[AgentInterface(url="http://127.0.0.1:9001", protocol_binding="JSONRPC", protocol_version="1.0")],
+    supported_interfaces=[AgentInterface(url=os.getenv("WEATHER_AGENT_URL", "http://127.0.0.1:9001"), protocol_binding="JSONRPC", protocol_version="1.0")],
     capabilities=AgentCapabilities(streaming=True),
     default_input_modes=["text/plain"],
     default_output_modes=["text/plain"],
@@ -96,4 +98,4 @@ app = Starlette(routes=create_agent_card_routes(agent_card) + create_jsonrpc_rou
 
 if __name__ == "__main__":
     print(f"Weather Agent starting (LLM provider: {provider()})")
-    uvicorn.run(app, host="127.0.0.1", port=9001)
+    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("WEATHER_AGENT_PORT", "9001")))
