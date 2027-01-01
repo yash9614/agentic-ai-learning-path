@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "description": "Entirely synthetic data for the fictional store Lumen Cart. No real customers.",
+  "split": "past_tickets",
+  "documents": [
+    {
+      "id": "PT-001",
+      "category": "billing",
+      "severity": "medium",
+      "title": "Resolved synthetic ticket PT-001",
+      "content": "A customer reported being billed two times for one purchase. Billing confirmed that one entry was a pending authorization, which disappeared after three business days.",
+      "related_policy": "KB-BIL-DUP"
+    },
+    {
+      "id": "PT-002",
+      "category": "technical",
+      "severity": "medium",
+      "title": "Resolved synthetic ticket PT-002",
+      "content": "The mobile app kept closing immediately after launch. Updating the app and clearing its cache fixed the crashing for this customer.",
+      "related_policy": "KB-TEC-APP"
+    },
+    {
+      "id": "PT-003",
+      "category": "account",
+      "severity": "low",
+      "title": "Resolved synthetic ticket PT-003",
+      "content": "A customer could not receive the password reset email. The email was found in the spam folder and the customer reset the password.",
+      "related_policy": "KB-ACC-PASS"
+    },
+    {
+      "id": "PT-004",
+      "category": "shipping",
+      "severity": "medium",
+      "title": "Resolved synthetic ticket PT-004",
+      "content": "A parcel had not moved for four days beyond its delivery estimate. Shipping opened a carrier investigation and the package arrived two days later.",
+      "related_policy": "KB-SHP-DELAY"
+    },
+    {
+      "id": "PT-005",
+      "category": "returns",
+      "severity": "medium",
+      "title": "Resolved synthetic ticket PT-005",
+      "content": "A ceramic mug arrived shattered. The customer uploaded photos within 7 days and the returns team reviewed a replacement.",
+      "related_policy": "KB-RET-DAMAGED"
+    },
+    {
+      "id": "PT-006",
+      "category": "billing",
+      "severity": "low",
+      "title": "Resolved synthetic ticket PT-006",
+      "content": "A customer needed a copy of an old invoice for expenses. They downloaded the PDF from the Orders page.",
+      "related_policy": "KB-BIL-INV"
+    }
+  ]
+}
