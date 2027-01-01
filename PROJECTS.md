@@ -2,6 +2,8 @@
 
 Cut from ~28 “must-do” items. These two are the ones that move the 6-month checkpoint.
 
+**Runnable implementation:** [projects/support-triage/](projects/support-triage/README.md) — both projects, with Docker Compose, evaluation and a recorded verification checklist.
+
 ---
 
 ## Project 1 — Support-Ticket Triage Agent

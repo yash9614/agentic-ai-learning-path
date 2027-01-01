@@ -43,7 +43,7 @@ Everything else is optional reading.
 1. Support-ticket triage agent (LangGraph + RAG + FastAPI + Docker + eval)
 2. HITL approval variant of the same agent
 
-See [PROJECTS.md](PROJECTS.md) for specs.
+See [PROJECTS.md](PROJECTS.md) for specs and [projects/support-triage/](projects/support-triage/README.md) for the runnable implementation.
 
 ---
 

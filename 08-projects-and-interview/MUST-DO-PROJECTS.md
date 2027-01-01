@@ -1,4 +1,4 @@
-> **RETIRED.** Only two priority projects remain. See [PROJECTS.md](../PROJECTS.md).
+> **RETIRED.** Only two priority projects remain. See [PROJECTS.md](../PROJECTS.md) and the runnable [support-triage implementation](../projects/support-triage/README.md).
 
 # Must-Do Projects
 

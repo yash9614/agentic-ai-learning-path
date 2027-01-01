@@ -70,6 +70,8 @@ See [PROJECTS.md](PROJECTS.md) and the specs in `08-projects-and-interview/`.
 1. **Support-ticket triage agent** — LangGraph + RAG (pgvector) + FastAPI + Docker + eval script  
 2. **HITL approval variant** of the same agent
 
+Run both from [projects/support-triage/](projects/support-triage/README.md).
+
 Everything else is optional.
 
 ---

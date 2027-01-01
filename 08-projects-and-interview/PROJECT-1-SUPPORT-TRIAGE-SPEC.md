@@ -1,5 +1,7 @@
 # Project 1 Spec — Support-Ticket Triage Agent
 
+**Implementation:** [projects/support-triage/](../projects/support-triage/README.md) — see its Definition of Done for what has been verified.
+
 ## Goal
 A deployable LangGraph agent that triages support tickets using a RAG knowledge base.  
 Demonstrates the target stack and leverages support-domain experience.

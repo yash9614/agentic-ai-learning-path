@@ -67,4 +67,4 @@ For `/triage/stream`:
 - https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python
 - https://github.com/laxmimerit/preprocess_kgptalkie
 
-**Status:** Supporting material for the two priority projects only.
+**Status:** Supporting material for the two priority projects only. These patterns are implemented in [projects/support-triage/](../projects/support-triage/README.md).
