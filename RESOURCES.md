@@ -2,6 +2,8 @@
 
 [Back to the learning path](README.md)
 
+- [Start Here](#start-here)
+- [Core Path (Telusko session order)](#core-path-telusko-session-order)
 - [Provisional / Optional](#provisional--optional)
 - [Interview Practice](#interview-practice)
 - [Industry Guides: MCP Resources & Subscriptions, A2A Security, Production Approvals](#industry-guides-mcp-resources--subscriptions-a2a-security-production-approvals)
@@ -10,6 +12,45 @@
 - [Review-Gap Guides: LangGraph Mechanics, OpenAI Agents SDK, RAGAS, pgvector & LCEL Migration](#review-gap-guides-langgraph-mechanics-openai-agents-sdk-ragas-pgvector--lcel-migration)
 - [Next to Learn (Optional)](#next-to-learn-optional)
 - [Course Code: MCP, A2A and LangSmith (Telusko Sessions 33–34)](#course-code-mcp-a2a-and-langsmith-telusko-sessions-3334)
+
+## Start Here
+
+1. [ROADMAP.md](ROADMAP.md) — short sequenced path (Telusko order)
+2. [PROJECTS.md](PROJECTS.md) — two priority projects only
+3. [reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md) — mental model (Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A)
+4. [reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md) — Prompt → Context → Harness → Loop → Graph progression
+5. [reference/23-AI-ENGINEERING-CONCEPTS.md](reference/23-AI-ENGINEERING-CONCEPTS.md) — 23-concept checklist (tokens through LLMOps)
+6. Work the stages below in order
+
+---
+
+## Core Path (Telusko session order)
+
+```mermaid
+graph LR
+    A[Foundations] --> B[LangGraph Basics → HITL]
+    B --> C[Tools & ReAct]
+    C --> D[Agentic RAG]
+    D --> E[HITL + Durable Checkpoints]
+    E --> F[Workflows & Multi-Agent]
+    F --> G[MCP]
+    G --> H[Two Priority Projects]
+```
+
+| Stage | Folder | Focus |
+|-------|--------|-------|
+| 1 | [01-foundations-agents](01-foundations-agents) | Agentic mindset, first LLM calls |
+| 2 | [02-langgraph-basics](02-langgraph-basics) | State, nodes, edges, reducers, foundations → HITL |
+| 3 | [03-react-and-tool-calling](03-react-and-tool-calling) | Tools, ReAct, create_agent |
+| 4 | [04-agentic-rag](04-agentic-rag) | Corrective / adaptive RAG, hybrid search |
+| 5 | [05-human-in-the-loop](05-human-in-the-loop) | Interrupts, checkpoints |
+| 6 | [06-workflows-and-routing](06-workflows-and-routing) | Routing, subgraphs, CrewAI (optional) |
+| 7 | [07-mcp-integration](07-mcp-integration) | MCP tools |
+| 8 | [08-projects-and-interview](08-projects-and-interview) | Interview practice + project specs |
+
+**Key guide:** [02-langgraph-basics/LANGGRAPH-FOUNDATIONS-TO-HITL.md](02-langgraph-basics/LANGGRAPH-FOUNDATIONS-TO-HITL.md)
+
+---
 
 ## Provisional / Optional
 

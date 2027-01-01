@@ -5,6 +5,25 @@ Everything else is optional reading.
 
 ---
 
+## Time Estimates
+
+The focused path takes about **60 hours**. The same estimates appear in the [README learning path](README.md#learning-path). Optional deep dives and CrewAI are not included.
+
+| Roadmap phase | Stage | Hours |
+|---|---|---:|
+| 1 — Foundations | [01-foundations-agents](01-foundations-agents/README.md) | 4 |
+| 2 — LangGraph Foundations → HITL | [02-langgraph-basics](02-langgraph-basics/README.md) | 8 |
+| 3 — Tools & ReAct | [03-react-and-tool-calling](03-react-and-tool-calling/README.md) | 6 |
+| 4 — Agentic RAG | [04-agentic-rag](04-agentic-rag/README.md) | 8 |
+| 5 — HITL & Workflows | [05-human-in-the-loop](05-human-in-the-loop/README.md) (4 h) → [06-workflows-and-routing](06-workflows-and-routing/README.md) (6 h) | 10 |
+| 6 — MCP | [07-mcp-integration](07-mcp-integration/README.md) | 4 |
+| 7 — Two Priority Projects | [08 — Projects and interview](PROJECTS.md): Project 1 (10 h), Project 2 (4 h), interview practice (6 h) | 20 |
+| **Total** | | **60** |
+
+See the [Done when checklists](README.md#done-when) for each stage.
+
+---
+
 ## Phase 1 — Foundations (Telusko early sessions)
 - Agentic mindset: brain with no hands
 - First LLM calls, structured output
