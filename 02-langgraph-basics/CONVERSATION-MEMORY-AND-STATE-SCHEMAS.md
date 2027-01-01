@@ -220,3 +220,54 @@ Implementation details to be aware of:
 - [State, Routing & Checkpointing](STATE-ROUTING-CHECKPOINTING.md)
 - [HITL State, Time Travel & Streaming](../05-human-in-the-loop/HITL-STATE-TIME-TRAVEL-AND-STREAMING.md)
 - Run `python3 scripts/verify_bootcamp_round4.py`
+
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. After adding `trim_messages`, a chatbot no longer recalls an order number the user gave at the start of the conversation. What are your options?**
+
+<details>
+<summary>Show answer</summary>
+
+Trimming saves tokens by dropping older turns. Keep the order number as a separate structured state field, summarize older turns while retaining recent ones, or save important facts to long-term memory. Each option adds complexity, and summaries cost an extra model call and can lose details.
+
+</details>
+
+**2. A provider rejects a trimmed conversation because it begins with a tool result. Which trimming settings would you check?**
+
+<details>
+<summary>Show answer</summary>
+
+Set `start_on="human"` so the retained window begins with a human message, use `allow_partial=False` to avoid cutting messages, and use `include_system=True` if the system instructions must remain. Check that each retained tool result still follows the assistant message that requested the tool.
+
+</details>
+
+**3. Two users chat with the same bot at the same time, and one sees details from the other's conversation. The app saves intermediate data on a node object's `self` attributes. Why?**
+
+<details>
+<summary>Show answer</summary>
+
+The node object is shared across requests, so concurrent runs overwrite or read each other's data. Keep request data in graph state and give each conversation its own `thread_id`. In a multi-user service, also check that the authenticated user is allowed to use that thread.
+
+</details>
+
+**4. You are starting a new chatbot and find this guide's `RunnableWithMessageHistory` example. Which approach would you use?**
+
+<details>
+<summary>Show answer</summary>
+
+`RunnableWithMessageHistory` is deprecated in the pinned LangChain version; keep it only to understand or maintain existing chains. For a new chatbot, use a LangGraph checkpointer with `thread_id`, for example through `create_agent(..., checkpointer=...)`. Use SQLite or PostgreSQL if conversations must survive restarts; `InMemorySaver` loses them.
+
+</details>
+
+**5. A graph receives untrusted JSON from an API. Would you make the whole graph state Pydantic, or use a TypedDict?**
+
+<details>
+<summary>Show answer</summary>
+
+Use Pydantic where runtime validation matters, typically at the API boundary, because a TypedDict does not enforce its types at runtime. Internal graph state can remain a TypedDict to keep overhead low. Use Pydantic throughout if every update must satisfy a strict contract.
+
+</details>
+
+More practice: [Memory interview questions](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#memory) · [Query transforms and memory, Part H](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-h--bootcamp-query-transforms-retrieval-strategies-correctiveadaptive-rag-memory--state-schemas).

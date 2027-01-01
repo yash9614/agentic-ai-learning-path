@@ -26,7 +26,7 @@ About **60 hours** of focused study: 6 weeks at 10 hours a week, or 10 weeks at 
 | 5 | [05 — Human-in-the-loop](05-human-in-the-loop/README.md) | Interrupts, durable checkpoints | 4 | Phase 5 |
 | 6 | [06 — Workflows and routing](06-workflows-and-routing/README.md) | Routing, subgraphs, multi-agent systems, [long-term memory](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md); CrewAI optional | 6 | Phase 5 |
 | 7 | [07 — MCP integration](07-mcp-integration/README.md) | MCP tools, servers and clients; A2A overview | 4 | Phase 6 |
-| 8 | [08 — Projects and interview](PROJECTS.md) | Project 1 (10 h), Project 2 (4 h), [interview practice](08-projects-and-interview/INTERVIEW-QUESTIONS.md) (6 h) | 20 | Phase 7 |
+| 8 | [08 — Projects and interview](08-projects-and-interview/README.md) | Project 1 (10 h), Project 2 (4 h), [interview practice](08-projects-and-interview/INTERVIEW-QUESTIONS.md) (6 h) | 20 | Phase 7 |
 | | **Total** | **40 h for stages 01–07 + 20 h for stage 08** | **60** | |
 
 You can start Project 1 after stage 04 and add Project 2 after stage 05, then continue with stages 06 and 07. The broader [unified learning map](reference/UNIFIED-LEARNING-MAP.md#-recommended-unified-path-aligned-to-this-repos-stages) gives a longer, week-based plan that includes external courses.

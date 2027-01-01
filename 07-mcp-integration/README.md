@@ -88,3 +88,54 @@ These complement the distilled industry guide above.
 - [examples/course-mcp-project](../examples/course-mcp-project/README.md) and [examples/course-a2a-project](../examples/course-a2a-project/README.md), [examples/course-a2a-auth-project](../examples/course-a2a-auth-project/README.md) — trimmed, pinned, runnable course projects with offline tests.
 - [MCP guide section 12](MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#12-course-code-transports-and-the-mcp-features-the-session-did-not-cover) — primitives and subscription diagrams, low-level server for subscriptions, stdio vs Streamable HTTP, sampling, roots, elicitation, OAuth authorization.
 - [A2A and MCP interoperability](A2A-AND-MCP-INTEROPERABILITY.md) — A2A guide based on sessions 33–34, with trade-offs and diagrams.
+
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. A local MCP server worked until you added `print("starting")` for debugging. The same server now needs to be shared by several remote agents. What would you change?**
+
+<details>
+<summary>Show answer</summary>
+
+With stdio, stdout carries protocol messages, so write logs to stderr. For a shared remote server, use Streamable HTTP and add authentication, authorization and rate limits. In the pinned `mcp==1.30.0` SDK, `mcp.server.fastmcp.FastMCP` can run with `run(transport="stdio")` or `run(transport="streamable-http")`.
+
+</details>
+
+**2. You need to expose a read-only policy document, a reusable template the user selects, and an action that cancels an order. Which MCP primitive fits each?**
+
+<details>
+<summary>Show answer</summary>
+
+Expose the document as a resource (or a resource template if it takes an ID), because the host application chooses what context to read. Expose the template as a prompt, which the user selects. Expose cancellation as a tool, which the model can call, and require approval for that side effect.
+
+</details>
+
+**3. A refund tool receives a valid order ID and a positive amount, so Pydantic validation passes. Can the server execute it without further checks?**
+
+<details>
+<summary>Show answer</summary>
+
+No. Validation only checks the shape of the input. The server must still verify the caller's identity, that the caller may access that order, and the business limits. For actions that change data, return a pending request or require approval, and use an idempotency key so retries do not repeat the action.
+
+</details>
+
+**4. After scaling an MCP server to two replicas, some clients stop receiving resource-update notifications. Clients connected to the same replica as the writer still receive them. Why?**
+
+<details>
+<summary>Show answer</summary>
+
+If subscriptions are stored only in each process, a write on one replica does not notify subscribers on another. Share subscription state or distribute change events through Redis Pub/Sub, PostgreSQL `LISTEN/NOTIFY` or a message broker. Persist the underlying data as well. See [resources and subscriptions](MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md).
+
+</details>
+
+**5. A travel agent built with LangGraph must delegate a booking task to an independent hotel agent built with CrewAI, and it also needs access to a shared order database. Would you use MCP or A2A?**
+
+<details>
+<summary>Show answer</summary>
+
+Use MCP to give the agent standardized access to tools and data such as the order database. Use A2A to delegate a task to another autonomous agent that manages its own work. Authenticate the caller and check permissions in both cases. See [A2A and MCP interoperability](A2A-AND-MCP-INTEROPERABILITY.md).
+
+</details>
+
+More practice: [MCP and A2A, Part I](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-i--mcp-prompts-resources--subscriptions-a2a-agents-a2a-authentication--production-approvals) · [MCP and A2A debugging, Part J](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-j--llm-observability-tracing--monitoring-and-mcp--a2a-integration-debugging).

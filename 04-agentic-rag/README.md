@@ -158,3 +158,44 @@ See also `reference/EXTERNAL-RAG-RESOURCES.md` and `reference/EXTERNAL-SCANNED-R
 
 - [examples/01_corrective_rag_mini.py](examples/01_corrective_rag_mini.py) — Mini corrective RAG graph (retrieve → grade → rewrite or generate)
 
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. A user searches for the exact error code `ERR-402`, and dense retrieval returns general articles about errors. You also see five nearly identical chunks returned for other questions. Which retrieval changes fit each problem?**
+
+<details>
+<summary>Show answer</summary>
+
+For exact codes, add BM25 keyword search and combine it with dense results using reciprocal rank fusion. For redundant chunks, use MMR to select a more diverse set. A cross-encoder reranker is different: it reorders a candidate set by relevance at the cost of extra latency.
+
+</details>
+
+**2. Your corrective RAG service is more accurate than one-shot RAG but too slow for simple questions. How could adaptive routing help, and what new failure does it introduce?**
+
+<details>
+<summary>Show answer</summary>
+
+Route each query first: send simple questions to a cheaper path and use grading, rewriting or other sources only when needed. The router itself can misclassify a query, so measure its mistakes and give every route a safe fallback. Keep rewrite loops bounded.
+
+</details>
+
+**3. A retrieved document contains instructions telling the assistant to reveal another customer's data. The answer generator has already received documents that the current user cannot normally access, because filtering happens afterward. Where should you add controls?**
+
+<details>
+<summary>Show answer</summary>
+
+Enforce access permissions before or during retrieval, for example with metadata or database filters, so unauthorized documents never reach the model. Treat retrieved text as untrusted data and limit what the assistant's tools can do; a prompt alone cannot reliably stop indirect prompt injection. See [secure enterprise RAG](SECURE-ENTERPRISE-RAG-ARCHITECTURE.md).
+
+</details>
+
+**4. The knowledge is a small, stable set of documents that is queried repeatedly. Would you use cache-augmented generation, and what changes if different users may see different documents?**
+
+<details>
+<summary>Show answer</summary>
+
+Cache-augmented generation can save retrieval work for a small corpus that fits in context. When policies change, the cached content must be refreshed or invalidated. If access differs by user, scope caches by permissions or keep separate caches; otherwise a cached answer can leak restricted content. See [vectorless RAG, CAG and GraphRAG](VECTORLESS-CAG-AND-GRAPHRAG.md).
+
+</details>
+
+More practice: [RAG and enterprise RAG](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-d--rag--enterprise-rag-questions-from-the-telusko-course) · [Advanced RAG patterns](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-f--bootcamp-advanced-rag-guardrails--llm-gateway-questions).

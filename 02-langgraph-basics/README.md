@@ -67,3 +67,53 @@ Build a graph with parallel nodes + a reducer, then add a subgraph with its own 
 - [examples/12_parallel_interrupts.py](examples/12_parallel_interrupts.py)
 - [examples/13_time_travel.py](examples/13_time_travel.py)
 
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. Two parallel branches each return `{"findings": ["..."]}`. The graph fails with `InvalidUpdateError`. Later, every node starts appending to that same list and the context keeps growing. What do you do?**
+
+<details>
+<summary>Show answer</summary>
+
+Declare a reducer such as `Annotated[list[str], operator.add]` so writes from the same step are merged. Without a reducer, concurrent writes to one key fail. An appending reducer grows on every write, so keep only the fields and amount of history you need, or use a custom reducer. See [LangGraph mechanics](LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md).
+
+</details>
+
+**2. One request processes three documents, another processes twenty, and the number is known only at runtime. Would you draw a fixed set of parallel edges?**
+
+<details>
+<summary>Show answer</summary>
+
+Use a conditional edge that returns one `Send` per document to a registered worker node, and collect the worker outputs with a reducer. Fixed parallel edges are simpler when the branches are always the same. Limit concurrency if a large batch could hit model rate limits.
+
+</details>
+
+**3. A node returns `Command(goto="finish")`, but it also has a normal edge to `notify`. A developer expected only `finish` to run. What should they expect, and how do you keep routing readable?**
+
+<details>
+<summary>Show answer</summary>
+
+Both paths run: a normal outgoing edge still applies alongside `Command(goto=...)`. Remove the extra normal edge if `Command` should fully control routing. Use `Command` when the node decides the next step while producing an update; use a separate conditional edge when you want the routing rule to be easy to find and test.
+
+</details>
+
+**4. A parent graph stores `ticket_text`, while a reusable subgraph expects `text`. Should the compiled subgraph be attached directly as a node?**
+
+<details>
+<summary>Show answer</summary>
+
+Attach it directly when parent and subgraph share the relevant keys. Here, wrap the subgraph in a node function that maps `ticket_text` into `text` and maps the subgraph's output back to parent fields. The wrapper adds a little code but keeps the subgraph independent. See [subgraphs](LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md#3-subgraphs).
+
+</details>
+
+**5. A chat interface needs to show tokens as the model writes them, while a developer wants to see only what each node changed. Which streaming modes would you combine?**
+
+<details>
+<summary>Show answer</summary>
+
+Pass `stream_mode=["messages", "updates"]`. The first yields LLM tokens with metadata and the second yields each node's updates. Use `values` only if you need the full state after every step, which sends more data.
+
+</details>
+
+More practice: [LangGraph interview questions](../08-projects-and-interview/INTERVIEW-QUESTIONS.md#langgraph-specific) · [Answered LangGraph questions](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#langgraph) · [Conversation memory checks](CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md#check-your-understanding).

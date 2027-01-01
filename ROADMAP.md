@@ -17,7 +17,7 @@ The focused path takes about **60 hours**. The same estimates appear in the [REA
 | 4 — Agentic RAG | [04-agentic-rag](04-agentic-rag/README.md) | 8 |
 | 5 — HITL & Workflows | [05-human-in-the-loop](05-human-in-the-loop/README.md) (4 h) → [06-workflows-and-routing](06-workflows-and-routing/README.md) (6 h) | 10 |
 | 6 — MCP | [07-mcp-integration](07-mcp-integration/README.md) | 4 |
-| 7 — Two Priority Projects | [08 — Projects and interview](PROJECTS.md): Project 1 (10 h), Project 2 (4 h), interview practice (6 h) | 20 |
+| 7 — Two Priority Projects | [08 — Projects and interview](08-projects-and-interview/README.md): Project 1 (10 h), Project 2 (4 h), interview practice (6 h) | 20 |
 | **Total** | | **60** |
 
 See the [Done when checklists](README.md#done-when) for each stage.
