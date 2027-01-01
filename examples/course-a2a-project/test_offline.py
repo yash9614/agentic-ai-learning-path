@@ -70,9 +70,14 @@ def main() -> int:
     for k in ("GROQ_API_KEY", "OPENAI_API_KEY"):
         env.pop(k, None)  # force offline mode regardless of the caller's environment
     procs = []
-    # The agents bind fixed ports 9001/9002 in __main__; run them through uvicorn with chosen ports instead.
+    # Run both agents on free ports; each agent card advertises the port chosen here.
     for module, port in (("weather_agent", wp), ("hotel_agent", hp)):
-        procs.append(subprocess.Popen([sys.executable, "-m", "uvicorn", f"{module}:app", "--host", "127.0.0.1", "--port", str(port), "--log-level", "warning"], cwd=HERE, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        url = f"http://127.0.0.1:{port}"
+        agent_env = dict(env)
+        prefix = module.removesuffix("_agent").upper()
+        agent_env[f"{prefix}_AGENT_URL"] = url
+        agent_env[f"{prefix}_AGENT_PORT"] = str(port)
+        procs.append(subprocess.Popen([sys.executable, str(HERE / f"{module}.py")], cwd=HERE, env=agent_env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     try:
         wait_port(wp)
         wait_port(hp)

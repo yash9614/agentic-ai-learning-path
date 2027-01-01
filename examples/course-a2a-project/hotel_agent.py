@@ -1,5 +1,7 @@
 """Hotel Agent: a CrewAI agent behind an A2A AgentExecutor (port 9002)."""
 
+import os
+
 import uvicorn
 from crewai import Agent, Crew, Task
 from crewai.tools import tool
@@ -53,7 +55,7 @@ agent_card = AgentCard(
     name="Hotel Agent",
     description="Finds hotels in a city, with prices per night.",
     version="1.0.0",
-    supported_interfaces=[AgentInterface(url="http://127.0.0.1:9002", protocol_binding="JSONRPC", protocol_version="1.0")],
+    supported_interfaces=[AgentInterface(url=os.getenv("HOTEL_AGENT_URL", "http://127.0.0.1:9002"), protocol_binding="JSONRPC", protocol_version="1.0")],
     capabilities=AgentCapabilities(streaming=True),
     default_input_modes=["text/plain"],
     default_output_modes=["text/plain"],
@@ -85,4 +87,4 @@ app = Starlette(routes=create_agent_card_routes(agent_card) + create_jsonrpc_rou
 
 if __name__ == "__main__":
     print(f"Hotel Agent starting (LLM provider: {provider()})")
-    uvicorn.run(app, host="127.0.0.1", port=9002)
+    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("HOTEL_AGENT_PORT", "9002")))
