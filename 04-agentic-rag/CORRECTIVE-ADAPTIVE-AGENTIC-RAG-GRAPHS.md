@@ -34,7 +34,7 @@ The grader prompt says a document is relevant if it *"contains keyword(s) or sem
 
 ```python
 from langchain.chat_models import init_chat_model
-grader = init_chat_model("groq:llama-3.3-70b-versatile", temperature=0).with_structured_output(GradeDocuments)
+grader = init_chat_model("groq:openai/gpt-oss-120b", temperature=0).with_structured_output(GradeDocuments)
 ```
 
 - **Answer chain:** `hub.pull("rlm/rag-prompt") | llm | StrOutputParser()`.

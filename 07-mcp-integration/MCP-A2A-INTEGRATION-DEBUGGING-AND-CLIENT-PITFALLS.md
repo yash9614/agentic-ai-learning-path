@@ -183,7 +183,7 @@ Industry practice:
 
 ## 8. Reviewer agents and model diversity
 
-A class question asked why a reviewer agent should use a different model. A model that produced an answer is poorly placed to find its own mistakes, and models from the same family tend to share blind spots. Using a different model (or at least a different prompt and role) for review reduces correlated errors. With open-weight models this is easy and free: for example, generate with Groq `llama-3.3-70b-versatile` and review with a Qwen or Gemma model served locally through Hugging Face, Ollama or vLLM. Keep deterministic checks (schema validation, tests, rule checks) as the final gate regardless of which model reviews.
+A class question asked why a reviewer agent should use a different model. A model that produced an answer is poorly placed to find its own mistakes, and models from the same family tend to share blind spots. Using a different model (or at least a different prompt and role) for review reduces correlated errors. With open-weight models this is easy and free: for example, generate with Groq `openai/gpt-oss-120b` and review with a Qwen or Gemma model served locally through Hugging Face, Ollama or vLLM. Keep deterministic checks (schema validation, tests, rule checks) as the final gate regardless of which model reviews.
 
 ---
 
@@ -250,7 +250,7 @@ from langchain_groq import ChatGroq
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0).bind_tools(tools)  # tools wrap A2A calls
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0).bind_tools(tools)  # tools wrap A2A calls
 
 system_prompt = SystemMessage(
     "You are a travel agent. You don't know the weather or hotels yourself. "

@@ -2,7 +2,7 @@
 from pydantic import BaseModel
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 
 class State(BaseModel):
     approved: str = ""
@@ -15,7 +15,7 @@ g = StateGraph(State)
 g.add_node("ask", ask)
 g.add_edge(START, "ask")
 g.add_edge("ask", END)
-graph = g.compile(checkpointer=MemorySaver())
+graph = g.compile(checkpointer=InMemorySaver())
 
 if __name__ == "__main__":
     config = {"configurable": {"thread_id": "demo"}}

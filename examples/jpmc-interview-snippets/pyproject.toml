@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Runnable snippets for the JPMorgan Applied AI/ML interview set: NumPy training loop with backprop, cosine similarity, output guardrail, PSI drift"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "numpy==2.5.4",
+    "numpy==2.6.0",
 ]
 
 [tool.uv]

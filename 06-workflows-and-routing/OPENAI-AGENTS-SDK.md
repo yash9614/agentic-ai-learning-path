@@ -40,7 +40,7 @@ from openai import AsyncOpenAI
 from agents import OpenAIChatCompletionsModel
 
 client = AsyncOpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])
-model = OpenAIChatCompletionsModel(model="llama-3.3-70b-versatile", openai_client=client)
+model = OpenAIChatCompletionsModel(model="openai/gpt-oss-120b", openai_client=client)
 ```
 
 For a local Hugging Face model served by vLLM, point `base_url` at it (for example `http://localhost:8000/v1`) and use the served model name. Tool calling quality depends on the model and the server's tool-call parser, so test tool use before relying on it. OpenAI models remain a drop-in alternative by passing `model="gpt-..."` directly.

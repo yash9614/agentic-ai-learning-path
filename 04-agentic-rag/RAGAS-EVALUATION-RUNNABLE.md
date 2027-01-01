@@ -30,7 +30,7 @@ from ragas.embeddings import HuggingFaceEmbeddings
 from ragas.llms import llm_factory
 
 client = AsyncOpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])
-judge = llm_factory("llama-3.3-70b-versatile", provider="openai", client=client)
+judge = llm_factory("openai/gpt-oss-120b", provider="openai", client=client)
 embeddings = HuggingFaceEmbeddings(model="BAAI/bge-small-en-v1.5")
 ```
 

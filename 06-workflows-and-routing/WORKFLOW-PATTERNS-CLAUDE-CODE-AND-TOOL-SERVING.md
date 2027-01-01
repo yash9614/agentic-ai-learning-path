@@ -143,7 +143,7 @@ One `MultiServerMCPClient` connects to two servers over **different transports**
 - `"math"`: `stdio`, launched as a subprocess (`python mathserver.py`).
 - `"weather"`: `streamable_http` at `http://localhost:8000/mcp` (a `FastMCP("Weather")` server).
 
-`tools = await client.get_tools()` converts MCP tools into LangChain tools, which are then bound to a **Groq** model in `create_react_agent(model, tools)`. One agent can therefore use local and remote MCP servers together.
+`tools = await client.get_tools()` converts MCP tools into LangChain tools, which are then bound to a **Groq** model in the legacy prebuilt `create_react_agent(model, tools)`. One agent can therefore use local and remote MCP servers together.
 
 ### LangServe (`lcel/`)
 `serve.py` exposes an LCEL chain (`prompt | ChatGroq | StrOutputParser`) as a FastAPI app with `add_routes(app, chain, path="/chain")`, which adds `/chain/invoke`, `/chain/stream`, `/chain/batch` and a playground. `client.py` is a Streamlit UI that POSTs `{"input": {"language": ..., "text": ...}}` to `/chain/invoke`. LangServe is now in maintenance mode; for new projects, serve graphs with LangGraph's own API server or a plain FastAPI endpoint that calls `chain.invoke`. The pattern (chain → HTTP endpoint → UI client) still applies.

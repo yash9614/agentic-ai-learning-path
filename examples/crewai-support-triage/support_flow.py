@@ -63,7 +63,7 @@ def pick_llm(fake_mode: str = "normal"):
     if os.getenv("GROQ_API_KEY"):
         from crewai import LLM
 
-        return LLM(model=os.getenv("CREWAI_MODEL", "groq/llama-3.3-70b-versatile"), temperature=0)
+        return LLM(model=os.getenv("CREWAI_MODEL", "groq/openai/gpt-oss-120b"), temperature=0)
     return FakeLLM(fake_mode)
 
 
@@ -141,7 +141,7 @@ def report_usage(flow: SupportTriageFlow) -> None:
     if usage is None or usage.total_tokens == 0:
         print("  usage: no tokens recorded (offline fake model reports none; run with GROQ_API_KEY for real counts)")
         return
-    # Rough Groq llama-3.3-70b-versatile list price, for illustration only.
+    # Rough Groq openai/gpt-oss-120b list price, for illustration only.
     cost = usage.prompt_tokens / 1e6 * 0.59 + usage.completion_tokens / 1e6 * 0.79
     print(f"  usage: {usage.total_tokens} tokens ({usage.prompt_tokens} in, {usage.completion_tokens} out), ~${cost:.5f}")
 

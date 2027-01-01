@@ -32,7 +32,7 @@ def make_llm():
     if os.getenv("GROQ_API_KEY"):
         from langchain_groq import ChatGroq
 
-        return ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0)
+        return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0)
     if os.getenv("OPENAI_API_KEY"):
         from langchain_openai import ChatOpenAI
 

@@ -235,8 +235,8 @@ def verify_guardrails() -> None:
 def route_model(query: str) -> str:
     complex_markers = ("compare", "architecture", "trade-off", "multi-hop", "design")
     if len(query.split()) > 15 or any(m in query.lower() for m in complex_markers):
-        return "groq/llama-3.3-70b-versatile"
-    return "groq/llama-3.1-8b-instant"
+        return "groq/openai/gpt-oss-120b"
+    return "groq/openai/gpt-oss-20b"
 
 
 def call_with_fallbacks(chain: list[str], failing: set[str]) -> str:
@@ -247,13 +247,13 @@ def call_with_fallbacks(chain: list[str], failing: set[str]) -> str:
 
 
 def verify_llm_gateway() -> None:
-    assert route_model("What is RRF?") == "groq/llama-3.1-8b-instant"
-    assert route_model("Compare Vectorless PageIndex vs GraphRAG architecture trade-offs") == "groq/llama-3.3-70b-versatile"
+    assert route_model("What is RRF?") == "groq/openai/gpt-oss-20b"
+    assert route_model("Compare Vectorless PageIndex vs GraphRAG architecture trade-offs") == "groq/openai/gpt-oss-120b"
 
-    chain = ["groq/llama-3.3-70b-versatile", "groq/llama-3.1-8b-instant", "ollama/llama3.2"]
-    chosen = call_with_fallbacks(chain, failing={"groq/llama-3.3-70b-versatile"})
-    assert chosen == "groq/llama-3.1-8b-instant"
-    chosen_offline = call_with_fallbacks(chain, failing={"groq/llama-3.3-70b-versatile", "groq/llama-3.1-8b-instant"})
+    chain = ["groq/openai/gpt-oss-120b", "groq/openai/gpt-oss-20b", "ollama/llama3.2"]
+    chosen = call_with_fallbacks(chain, failing={"groq/openai/gpt-oss-120b"})
+    assert chosen == "groq/openai/gpt-oss-20b"
+    chosen_offline = call_with_fallbacks(chain, failing={"groq/openai/gpt-oss-120b", "groq/openai/gpt-oss-20b"})
     assert chosen_offline == "ollama/llama3.2"
     print(f"[PASS] 6. LLM Gateway complexity router & automatic fallback ({chosen} -> {chosen_offline})")
 

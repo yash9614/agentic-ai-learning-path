@@ -11,7 +11,7 @@ A cleaned-up version of the course `A2A_Project` (Telusko session *MCP & A2A*, 1
 | Exceptions inside an executor left the task unfinished | Failures end the task in `FAILED` | Clients see a terminal state |
 | `uv init` placeholder `main.py` | Removed | Not used |
 
-Pinned: `a2a-sdk[http-server]==1.4.1`, `crewai==1.15.54`, `langgraph==1.3.6` (see `uv.lock`). The A2A SDK 1.x API (`a2a.server.routes`, `create_client`, protobuf task states such as `TASK_STATE_COMPLETED`) differs from older 0.x tutorials, so keep the pin.
+Pinned: `a2a-sdk[http-server]==1.4.1`, `crewai==1.15.56`, `langgraph==1.3.6` (see `uv.lock`). The A2A SDK 1.x API (`a2a.server.routes`, `create_client`, protobuf task states such as `TASK_STATE_COMPLETED`) differs from older 0.x tutorials, so keep the pin.
 
 ## Run
 

@@ -231,8 +231,8 @@ flowchart LR
 |-------|------------------------|----------------------------|
 | Embeddings | `OpenAIEmbeddings("text-embedding-3-small")` | `HuggingFaceEmbeddings("BAAI/bge-small-en-v1.5")` (EN) or `intfloat/multilingual-e5-small` (multilingual) |
 | Reranker | `ChatOpenAI("gpt-4o-mini")` structured ratings | Local `CrossEncoder("BAAI/bge-reranker-base")` or `ms-marco-MiniLM-L-6-v2` |
-| Fast Router / Grader / Intent | `ChatOpenAI("gpt-4o-mini")` | `ChatGroq(model="llama-3.1-8b-instant", temperature=0)` |
-| Grounded Answer / Supervisor | `ChatOpenAI("gpt-4o-mini" / "gpt-4o")` | `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)` |
+| Fast Router / Grader / Intent | `ChatOpenAI("gpt-4o-mini")` | `ChatGroq(model="openai/gpt-oss-20b", temperature=0)` |
+| Grounded Answer / Supervisor | `ChatOpenAI("gpt-4o-mini" / "gpt-4o")` | `ChatGroq(model="openai/gpt-oss-120b", temperature=0)` |
 | Vector + FTS + RBAC Store | Chroma (local) / Postgres + pgvector (prod) | Same! Both are free & open source |
 
 ## From the Sourangshu Pal LangChain Tutorials

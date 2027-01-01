@@ -2,7 +2,7 @@
 
 Needs:  pip install crewai
 Env:    GROQ_API_KEY (CrewAI reaches Groq through LiteLLM with the "groq/" prefix)
-        CREWAI_MODEL overrides the model (default: groq/llama-3.3-70b-versatile)
+        CREWAI_MODEL overrides the model (default: groq/openai/gpt-oss-120b)
 
 Without GROQ_API_KEY the script builds the objects and prints their structure, but does not call a model.
 Run:  python crewai_crew_and_flow.py
@@ -26,7 +26,7 @@ def course_catalog(topic: str) -> str:
 
 
 def build_llm() -> LLM:
-    return LLM(model=os.getenv("CREWAI_MODEL", "groq/llama-3.3-70b-versatile"), temperature=0.2)
+    return LLM(model=os.getenv("CREWAI_MODEL", "groq/openai/gpt-oss-120b"), temperature=0.2)
 
 
 def build_crew() -> Crew:

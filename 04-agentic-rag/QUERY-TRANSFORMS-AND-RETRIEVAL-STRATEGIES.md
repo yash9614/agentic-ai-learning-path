@@ -201,7 +201,7 @@ Useful `search_kwargs`: `fetch_k` (candidates pulled before MMR selection, defau
 The project is split into `config/`, `document_ingestion/`, `vectorstore/`, `state/`, `node/`, `graph_builder/`, plus `streamlit_app.py`. Its graph is `retriever → responder`, but the responder is itself a **ReAct agent**:
 
 - `retrieve_docs` runs the classic retriever and stores `retrieved_docs`.
-- `generate_answer` lazily builds `create_react_agent(llm, tools=[retriever, wikipedia])` with the prompt *"Prefer 'retriever' for user-provided docs; use 'wikipedia' for general knowledge."*
+- `generate_answer` lazily builds the legacy prebuilt `create_react_agent(llm, tools=[retriever, wikipedia])` (current API: `create_agent`) with the prompt *"Prefer 'retriever' for user-provided docs; use 'wikipedia' for general knowledge."*
 - The retriever tool formats up to 8 docs as `[i] title\ncontent`.
 
 This is a hybrid of fixed RAG (always retrieve first) and agentic RAG (the agent can search again or fall back to Wikipedia). Watch out: the responder re-retrieves through its own tool, so the first node's `retrieved_docs` may not be what the agent finally used. Log the agent's tool calls if you need to know the real sources.

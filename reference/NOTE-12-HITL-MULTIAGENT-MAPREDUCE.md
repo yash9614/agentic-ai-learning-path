@@ -48,7 +48,7 @@ result = graph.invoke(
 
 **Related resources:**
 - Stage `05-human-in-the-loop`
-- [sourangshupal 05_human_in_the_loop_streaming.ipynb](https://github.com/sourangshupal/langraph-tutorials/blob/main/05_human_in_the_loop_streaming.ipynb)
+- [sourangshupal 05_human_in_the_loop_streaming.ipynb](https://github.com/sourangshupal/langraph-tutorials/blob/master/05_human_in_the_loop_streaming.ipynb)
 - Telusko Types of Graphs Part-2/3/4 (HITL programs 16–23)
 
 ---
@@ -105,7 +105,7 @@ def reduce_node(state):
 **Related resources:**
 - Stage `06-workflows-and-routing`
 - Telusko Advance LangGraph programs with `Send` (e.g. `38_send_map_reduce.py`)
-- [sourangshupal app/01_send_basic.py](https://github.com/sourangshupal/langraph-tutorials/blob/main/app/01_send_basic.py) and other Send demos
+- [sourangshupal app/01_send_basic.py](https://github.com/sourangshupal/langraph-tutorials/blob/master/app/01_send_basic.py) and other Send demos
 
 ---
 
@@ -155,8 +155,8 @@ The supervisor decides which specialized sub-agent (or subgraph) should handle t
 
 **Related resources:**
 - Stage `06-workflows-and-routing`
-- [sourangshupal 09_multi_agent_systems.ipynb](https://github.com/sourangshupal/langraph-tutorials/blob/main/09_multi_agent_systems.ipynb)
-- [sourangshupal app/07_multiagent.py](https://github.com/sourangshupal/langraph-tutorials/blob/main/app/07_multiagent.py)
+- [sourangshupal 09_multi_agent_systems.ipynb](https://github.com/sourangshupal/langraph-tutorials/blob/master/09_multi_agent_systems.ipynb)
+- [sourangshupal app/07_multiagent.py](https://github.com/sourangshupal/langraph-tutorials/blob/master/app/07_multiagent.py)
 - Telusko Advance LangGraph (Command + subgraphs)
 
 ---

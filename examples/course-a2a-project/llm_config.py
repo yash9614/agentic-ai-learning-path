@@ -26,7 +26,7 @@ def langchain_llm():
     if provider() == "groq":
         from langchain_groq import ChatGroq
 
-        return ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0)
+        return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0)
     from langchain_openai import ChatOpenAI
 
     return ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"), temperature=0)
@@ -34,5 +34,5 @@ def langchain_llm():
 
 def crewai_llm() -> str:
     if provider() == "groq":
-        return "groq/" + os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+        return "groq/" + os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     return os.getenv("OPENAI_MODEL", "gpt-4o-mini")

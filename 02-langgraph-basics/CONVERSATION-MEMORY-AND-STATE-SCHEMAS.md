@@ -128,7 +128,7 @@ Graph: **`query_or_respond` → (`tools_condition`) → `tools` → `generate`**
 3. `generate`: collects the most recent `ToolMessage`s by walking backwards through `state["messages"]` until a non-tool message, and answers from that context.
 
 ```python
-memory = MemorySaver()
+memory = InMemorySaver()  # MemorySaver is the legacy alias
 graph = graph_builder.compile(checkpointer=memory)
 config = {"configurable": {"thread_id": "abc123"}}
 ```
@@ -146,7 +146,7 @@ flowchart TD
     CP -.-> G
 ```
 
-The second part replaces the custom graph with `create_react_agent(llm, [retrieve], checkpointer=memory)` on `thread_id = "def234"`. The agent can call `retrieve` **several times** in one turn, which the custom three-node graph does not do: for *"What is the standard method for Task Decomposition? Once you get the answer, look up common extensions of that method."* it retrieves, reads, then retrieves again.
+The second part replaces the custom graph with the legacy prebuilt `create_react_agent(llm, [retrieve], checkpointer=memory)` (use `create_agent` in new code) on `thread_id = "def234"`. The agent can call `retrieve` **several times** in one turn, which the custom three-node graph does not do: for *"What is the standard method for Task Decomposition? Once you get the answer, look up common extensions of that method."* it retrieves, reads, then retrieves again.
 
 | | Custom RAG graph | `create_react_agent` |
 |--|------------------|------------------------|

@@ -193,7 +193,7 @@ CrewAI reaches providers through LiteLLM-style model names. For Groq, prefix the
 import os
 from crewai import LLM, Agent
 
-llm = LLM(model=os.getenv("CREWAI_MODEL", "groq/llama-3.3-70b-versatile"), temperature=0.2)
+llm = LLM(model=os.getenv("CREWAI_MODEL", "groq/openai/gpt-oss-120b"), temperature=0.2)
 agent = Agent(role="Course Researcher", goal="Find the right course.",
               backstory="You know the catalog.", llm=llm)
 

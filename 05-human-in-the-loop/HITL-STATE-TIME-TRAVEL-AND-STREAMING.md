@@ -6,7 +6,7 @@
 
 ## 1. Breakpoint-Based HITL (`interrupt_before` / `interrupt_after`)
 
-Before `interrupt()` existed, LangGraph paused graphs with **static breakpoints**:
+Before `interrupt()` existed, LangGraph paused graphs with **static breakpoints**. The snippet below is legacy: `MemorySaver` is the older alias of `InMemorySaver`, and `interrupt_before` is the older static breakpoint.
 
 ```python
 graph = builder.compile(checkpointer=MemorySaver(), interrupt_before=["tools"])

@@ -22,7 +22,7 @@ def get_llm():
     """Prefer Groq (free tier friendly); fall back to OpenAI."""
     if os.getenv("GROQ_API_KEY"):
         from langchain_groq import ChatGroq
-        return ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+        return ChatGroq(model="openai/gpt-oss-120b", temperature=0)
     if os.getenv("OPENAI_API_KEY"):
         from langchain_openai import ChatOpenAI
         return ChatOpenAI(model="gpt-4o-mini", temperature=0)

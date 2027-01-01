@@ -3,7 +3,7 @@
 Needs:  pip install openai-agents
 Env:    GROQ_API_KEY. Groq exposes an OpenAI-compatible Chat Completions endpoint, so the SDK
         can drive open-weight models through OpenAIChatCompletionsModel.
-        AGENTS_MODEL overrides the model (default: llama-3.3-70b-versatile).
+        AGENTS_MODEL overrides the model (default: openai/gpt-oss-120b).
 
 The SDK's built-in tracing exports to OpenAI's tracing backend; this example disables it
 when no OpenAI key should be used. Use a third-party tracing processor for other backends.
@@ -38,7 +38,7 @@ def groq_model() -> OpenAIChatCompletionsModel | None:
     if not os.getenv("GROQ_API_KEY"):
         return None
     client = AsyncOpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])
-    return OpenAIChatCompletionsModel(model=os.getenv("AGENTS_MODEL", "llama-3.3-70b-versatile"),
+    return OpenAIChatCompletionsModel(model=os.getenv("AGENTS_MODEL", "openai/gpt-oss-120b"),
                                       openai_client=client)
 
 

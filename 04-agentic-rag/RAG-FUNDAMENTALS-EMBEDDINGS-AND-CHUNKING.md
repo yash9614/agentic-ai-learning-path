@@ -152,7 +152,7 @@ embeddings = HuggingFaceEmbeddings(
 )
 
 # 2. Free-tier open-weight LLM via Groq (set GROQ_API_KEY in .env)
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
 class Variations(BaseModel):
     queries: list[str] = Field(description="Three alternative search phrasings")

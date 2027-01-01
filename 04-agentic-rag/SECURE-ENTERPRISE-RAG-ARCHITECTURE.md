@@ -140,7 +140,7 @@ To run this entire enterprise architecture with **zero paid LLM/embedding APIs**
 - **Database:** `pgvector/pgvector:pg17` in Docker (change `VECTOR(1536)` to `VECTOR(384)` for `BAAI/bge-small-en-v1.5` or `VECTOR(768)` for `BAAI/bge-base-en-v1.5`).
 - **Embeddings:** `HuggingFaceEmbeddings(model_name="BAAI/bge-small-en-v1.5", encode_kwargs={"normalize_embeddings": True})`.
 - **Reranker:** Local `CrossEncoder("BAAI/bge-reranker-base")` (free, fast, zero external calls).
-- **Helper / Grader / Intent / Answer LLMs:** `ChatGroq(model="llama-3.1-8b-instant", temperature=0)` for fast intent/grading and `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)` for grounded answer generation with `.with_structured_output(_Draft)`.
+- **Helper / Grader / Intent / Answer LLMs:** `ChatGroq(model="openai/gpt-oss-20b", temperature=0)` for fast intent/grading and `ChatGroq(model="openai/gpt-oss-120b", temperature=0)` for grounded answer generation with `.with_structured_output(_Draft)`.
 
 
 ---

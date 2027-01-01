@@ -57,7 +57,7 @@ class GroundedGrade(TypedDict):
     explanation: str   # reasoning first
     grounded: bool
 
-judge = ChatGroq(model="llama-3.3-70b-versatile", temperature=0).with_structured_output(GroundedGrade)
+judge = ChatGroq(model="openai/gpt-oss-120b", temperature=0).with_structured_output(GroundedGrade)
 ```
 
 ### 1.3 Judge pitfalls (interview favourites)

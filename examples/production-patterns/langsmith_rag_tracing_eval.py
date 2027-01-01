@@ -46,7 +46,7 @@ prompt = ChatPromptTemplate.from_messages([
 
 def build_chain():
     """Create the model lazily so importing this module does not need GROQ_API_KEY."""
-    llm = ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0)
+    llm = ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0)
     return (
         {"context": RunnableLambda(retrieve) | format_docs, "question": RunnablePassthrough()}
         | prompt
