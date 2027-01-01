@@ -95,6 +95,7 @@ Everything else is optional.
 - **[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Industry-focused practices and strong interview answers
 - [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) — core question list
 - [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) — answered questions and spot-the-bug scenarios
+- [08-projects-and-interview/CODEBASICS-LANGGRAPH-INTERVIEW.md](08-projects-and-interview/CODEBASICS-LANGGRAPH-INTERVIEW.md) — 8 Codebasics LangGraph questions: 3 new answers, 3 expanded answers and 2 links to existing answers, with an [offline demo](examples/langgraph-support-interview/README.md)
 
 Being able to explain *your* design matters more than reciting pre-written answers.
 

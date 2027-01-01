@@ -64,3 +64,7 @@ Simplified skeletons live in the generative path under `examples/codebasics-comp
 3. Keep CrewAI optional.
 
 Full mapping also lives in the generative path: [CODEBASICS-PRACTICAL-COMPANIONS.md](https://github.com/yash9614/generative-ai-learning-path/blob/main/04-Agents-and-LangGraph/CODEBASICS-PRACTICAL-COMPANIONS.md).
+
+## Codebasics Interview Questions
+
+[Codebasics LangGraph interview questions](../08-projects-and-interview/CODEBASICS-LANGGRAPH-INTERVIEW.md) maps the eight questions from the Codebasics LangGraph interview sheet to answers in this repo.

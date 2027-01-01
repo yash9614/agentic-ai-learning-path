@@ -41,6 +41,8 @@ Choose based on document type and retrieval quality. See [04-agentic-rag/RAG-FUN
 
 Use a typed `State` (TypedDict / Pydantic). Messages usually use an `add_messages` reducer. Persist with a checkpointer (SQLite, Postgres, Redis). Thread ID isolates conversations. See [02-langgraph-basics/CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md](../02-langgraph-basics/CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md).
 
+**Why declare state explicitly.** State is the shared data structure that every node reads; each node returns a partial update, and LangGraph merges it into the current state. By default a field is overwritten, while a reducer such as `add_messages` combines updates, including writes from parallel nodes. Declaring the fields and their update rules makes the workflow predictable, testable and inspectable, and it lets a checkpointer save and restore the workflow. For example, a support graph can keep `messages`, `intent`, `order_id` and `draft` as separate fields, so routing reads `intent` directly instead of asking the model to rediscover it from the chat history. Reset per-turn fields when a new message starts on an existing thread, and keep authenticated identity in runtime context rather than letting the model set it.
+
 ### 5. How would you implement authentication in FastAPI?
 
 - OAuth2 / JWT via `fastapi.security`.
@@ -82,6 +84,8 @@ See [04-agentic-rag/PRODUCTION-RAG-HYBRID-RERANK-AND-EVAL.md](../04-agentic-rag/
 
 - **LangChain**: chains, simple agents, quick prototypes, LCEL composition.
 - **LangGraph**: stateful workflows, cycles, branching, human-in-the-loop, multi-agent, durable execution. Prefer when control flow is non-linear or you need persistence.
+
+**Expanded answer.** A simple sequence such as `prompt | model | parser` passes the output of each step to the next. An agent loop needs to repeat steps until a condition is met, choose a branch from intermediate results, and sometimes stop for hours while a human reviews the case. LangGraph makes this control flow explicit with shared state, conditional and cyclic edges, and checkpoints that support pausing with `interrupt()` and resuming later. LCEL can express some branching with tools such as `RunnableBranch`, and a developer can write a custom loop, so the difference is mainly about building and controlling stateful workflows. In LangChain 1.x, `create_agent` itself runs on LangGraph and already provides a tool loop, checkpoints and human-in-the-loop middleware. Use a fixed pipeline for a predictable transformation, `create_agent` for a standard tool-using agent, and a custom LangGraph graph when you need control over the nodes and routing.
 
 ### 10. How do you design an Agentic AI workflow with conditional execution and loops?
 
