@@ -20,6 +20,7 @@ Everything else is optional reading.
 - `interrupt()` + durable checkpointer (SQLite)
 - Parallel interrupts, subgraphs
 - `Command` and `Send`
+- Interview practice: [Codebasics LangGraph interview questions](08-projects-and-interview/CODEBASICS-LANGGRAPH-INTERVIEW.md) — 8 questions with links to answers
 
 ## Phase 3 — Tools & ReAct
 - Tool calling loop

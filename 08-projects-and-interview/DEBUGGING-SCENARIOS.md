@@ -1495,6 +1495,8 @@ The graph used `InMemorySaver`, or a non-persistent store, so the checkpoint was
 **Q264. What is `thread_id` and how does it relate to users?**  
 It identifies one conversation or run whose checkpoints are stored and resumed together. One user can have many threads, so do not equate `thread_id` with `user_id`; store user identity separately for authorization and long-term memory.
 
+**Scenario: a customer returns after human review.** The server creates a unique `thread_id` for each conversation and stores which authenticated customer owns it. When the graph reaches `interrupt()`, a durable checkpointer (Postgres in production) saves its state, so the request can end and the process can restart. On every later request, the server looks up the conversation and checks ownership before reading or continuing it; only an authorized support reviewer may submit the review decision. A `thread_id` separates conversations but is not itself an authorization check. The reviewer resumes the original thread with `Command(resume=...)`, and the server rejects duplicate resumes and serializes concurrent requests on the same thread. Once the review has finished, the customer's next message goes to the same thread as a new turn. The [offline support demo](../examples/langgraph-support-interview/README.md) tests these access checks.
+
 #### CrewAI
 
 **Q265. What are the core CrewAI building blocks?**  

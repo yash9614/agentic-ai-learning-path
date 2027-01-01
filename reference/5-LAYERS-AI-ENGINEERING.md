@@ -14,7 +14,7 @@ Stop thinking about how AI can write your Python. Learn how to give AI access to
 
 **Build:** An AI that generates executive summaries from sales data.
 
-**In this path:** Structured outputs (Pydantic) appear early in foundations and LangGraph stages. See [12-structured-outputs](../makan_m/learning-concepts/12-structured-outputs.md) cross-link pattern and Telusko structured output sessions.
+**In this path:** Structured outputs (Pydantic) appear early in foundations and LangGraph stages. See [12-structured-outputs](https://github.com/yash9614/makan_m/blob/main/learning-concepts/12-structured-outputs.md) cross-link pattern and Telusko structured output sessions.
 
 ---
 
