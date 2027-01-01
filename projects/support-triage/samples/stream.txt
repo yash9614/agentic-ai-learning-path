@@ -1,0 +1,30 @@
+event: start
+data: {"thread_id": "demo-stream", "mode": "offline"}
+
+event: step
+data: {"node": "retrieve"}
+
+event: step
+data: {"node": "grade"}
+
+event: step
+data: {"node": "classify"}
+
+event: step
+data: {"node": "route"}
+
+event: message
+data: {"node": "suggest", "content": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase. Invoices are generated when the order ships. [KB-BIL-INV]"}
+
+event: step
+data: {"node": "suggest"}
+
+event: step
+data: {"node": "decide"}
+
+event: step
+data: {"node": "finalize"}
+
+event: final
+data: {"thread_id": "demo-stream", "status": "completed", "hitl": false, "mode": "offline", "model": null, "category": "billing", "confidence": 0.89, "priority": "medium", "queue": "billing-support", "suggestion": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase. Invoices are generated when the order ships. [KB-BIL-INV]", "citations": [{"id": "KB-BIL-INV", "kind": "policy", "title": "Download or correct an invoice", "category": "billing", "severity": "low", "score": 0.756}, {"id": "PT-006", "kind": "ticket", "title": "Resolved synthetic ticket PT-006", "category": "billing", "severity": "low", "score": 0.7187}], "needs_human": false, "escalation_reasons": [], "retrieval_attempts": 1, "final_response": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase. Invoices are generated when the order ships. [KB-BIL-INV]", "action": "simulated_reply", "review": null, "warnings": []}
+

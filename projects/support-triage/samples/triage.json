@@ -1,0 +1,46 @@
+{
+  "path": "/triage",
+  "request": {
+    "ticket_id": "demo-1",
+    "text": "My mobile app crashes every time I try to view my orders.",
+    "synthetic": true
+  },
+  "http_status": 200,
+  "response": {
+    "thread_id": "demo-1",
+    "status": "completed",
+    "hitl": false,
+    "mode": "offline",
+    "model": null,
+    "category": "technical",
+    "confidence": 0.95,
+    "priority": "medium",
+    "queue": "technical-support",
+    "suggestion": "If the mobile app crashes or freezes, update the app from the app store, restart the phone and clear the app cache. If the problem continues, reinstall the app and send the device model and app version to technical support. The website remains available while troubleshooting the mobile app. [KB-TEC-APP]",
+    "citations": [
+      {
+        "id": "KB-TEC-APP",
+        "kind": "policy",
+        "title": "Mobile app crashes or freezes",
+        "category": "technical",
+        "severity": "medium",
+        "score": 0.7341
+      },
+      {
+        "id": "PT-002",
+        "kind": "ticket",
+        "title": "Resolved synthetic ticket PT-002",
+        "category": "technical",
+        "severity": "medium",
+        "score": 0.7435
+      }
+    ],
+    "needs_human": false,
+    "escalation_reasons": [],
+    "retrieval_attempts": 1,
+    "final_response": "If the mobile app crashes or freezes, update the app from the app store, restart the phone and clear the app cache. If the problem continues, reinstall the app and send the device model and app version to technical support. The website remains available while troubleshooting the mobile app. [KB-TEC-APP]",
+    "action": "simulated_reply",
+    "review": null,
+    "warnings": []
+  }
+}
