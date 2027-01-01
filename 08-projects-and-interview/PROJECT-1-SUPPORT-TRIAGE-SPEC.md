@@ -87,3 +87,33 @@ Report the actual number in the README either way.
 3. retrieve → classify → suggest graph on `/triage`
 4. 30-ticket eval with real numbers
 5. `/triage/stream` + README with screenshots
+
+---
+
+## Definition of Done
+
+### Project 1 — Definition of Done
+
+Checked items record what has been verified in the [runnable implementation](../projects/support-triage/README.md); see its [Definition of Done](../projects/support-triage/README.md#definition-of-done) for the evidence. If you build your own version, use the same criteria and verify each one yourself.
+
+- [x] Compose with PostgreSQL + pgvector, and a Dockerfile.
+- [x] Health check.
+- [x] Ingest the knowledge base and past tickets with category and severity metadata.
+- [x] Retrieve, classify, suggest a resolution, and return citations.
+- [x] Serve `POST /triage` and `POST /triage/stream`.
+- [x] Evaluate on 20–50 labeled tickets and report real numbers.
+- [x] Reach classification accuracy ≥ 0.70 or retrieval Hit@3 ≥ 0.60 (verified in offline mode; Groq not measured).
+- [ ] LangSmith tracing of `/triage` — **not verified live**.
+- [ ] LangSmith dataset and `client.evaluate` experiment — **not verified live**.
+- [x] Use synthetic data only.
+- [x] README with architecture, setup and a sample request/response.
+- [ ] Screenshot or demo recording — **not captured**.
+- [ ] Able to explain every major design choice in an interview — **learner check**.
+
+Project 2 requirements are listed in [PROJECTS.md](../PROJECTS.md#project-2--hitl-approval-variant).
+
+### Project 2 — Definition of Done
+
+- [x] Interrupt on high-risk or low-confidence cases.
+- [x] Durable checkpointer (SQLite or PostgreSQL) and a resume endpoint for approve/reject — verified with PostgreSQL.
+- [x] Pending approvals survive a process restart.

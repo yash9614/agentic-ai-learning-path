@@ -9,40 +9,38 @@ Other sources (Krish Naik bootcamps, Codebasics, Nrish, Sourangshu Pal, d-hackmt
 
 ## Start Here
 
-1. [ROADMAP.md](ROADMAP.md) — short sequenced path (Telusko order)
-2. [PROJECTS.md](PROJECTS.md) — two priority projects only
-3. [reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md) — mental model (Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A)
-4. [reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md) — Prompt → Context → Harness → Loop → Graph progression
-5. [reference/23-AI-ENGINEERING-CONCEPTS.md](reference/23-AI-ENGINEERING-CONCEPTS.md) — 23-concept checklist (tokens through LLMOps)
-6. Work the stages below in order
+1. Complete the [setup](#setup) below.
+2. Work through the eight numbered stages in order, starting with [01 — Foundations](01-foundations-agents/README.md). The [roadmap](ROADMAP.md) maps each stage to the Telusko course phases.
+3. After each stage, check its [Done when checklist](#done-when) and answer the reflection questions before moving on.
 
----
+## Learning Path
 
-## Core Path (Telusko session order)
+About **60 hours** of focused study: 6 weeks at 10 hours a week, or 10 weeks at 6 hours a week. This covers the core guides, hands-on exercises and both projects. Optional deep dives, CrewAI and `reference/` take additional time.
 
-```mermaid
-graph LR
-    A[Foundations] --> B[LangGraph Basics → HITL]
-    B --> C[Tools & ReAct]
-    C --> D[Agentic RAG]
-    D --> E[HITL + Durable Checkpoints]
-    E --> F[Workflows & Multi-Agent]
-    F --> G[MCP]
-    G --> H[Two Priority Projects]
-```
+| Order | Stage | Focus | Hours | [ROADMAP](ROADMAP.md) |
+|---|---|---|---:|---|
+| 1 | [01 — Foundations](01-foundations-agents/README.md) | Agentic mindset, first LLM calls, structured output | 4 | Phase 1 |
+| 2 | [02 — LangGraph basics](02-langgraph-basics/README.md) | State, nodes, edges, reducers, [conversation memory](02-langgraph-basics/CONVERSATION-MEMORY-AND-STATE-SCHEMAS.md) | 8 | Phase 2 |
+| 3 | [03 — ReAct and tool calling](03-react-and-tool-calling/README.md) | Tools, ReAct, `create_agent`, middleware | 6 | Phase 3 |
+| 4 | [04 — Agentic RAG](04-agentic-rag/README.md) | Corrective / adaptive RAG, hybrid search, evaluation | 8 | Phase 4 |
+| 5 | [05 — Human-in-the-loop](05-human-in-the-loop/README.md) | Interrupts, durable checkpoints | 4 | Phase 5 |
+| 6 | [06 — Workflows and routing](06-workflows-and-routing/README.md) | Routing, subgraphs, multi-agent systems, [long-term memory](06-workflows-and-routing/MEMORY-VOICE-DATA-AGENTS.md); CrewAI optional | 6 | Phase 5 |
+| 7 | [07 — MCP integration](07-mcp-integration/README.md) | MCP tools, servers and clients; A2A overview | 4 | Phase 6 |
+| 8 | [08 — Projects and interview](08-projects-and-interview/README.md) | Project 1 (10 h), Project 2 (4 h), [interview practice](08-projects-and-interview/INTERVIEW-QUESTIONS.md) (6 h) | 20 | Phase 7 |
+| | **Total** | **40 h for stages 01–07 + 20 h for stage 08** | **60** | |
 
-| Stage | Folder | Focus |
-|-------|--------|-------|
-| 1 | [01-foundations-agents](01-foundations-agents) | Agentic mindset, first LLM calls |
-| 2 | [02-langgraph-basics](02-langgraph-basics) | State, nodes, edges, reducers, foundations → HITL |
-| 3 | [03-react-and-tool-calling](03-react-and-tool-calling) | Tools, ReAct, create_agent |
-| 4 | [04-agentic-rag](04-agentic-rag) | Corrective / adaptive RAG, hybrid search |
-| 5 | [05-human-in-the-loop](05-human-in-the-loop) | Interrupts, checkpoints |
-| 6 | [06-workflows-and-routing](06-workflows-and-routing) | Routing, subgraphs, CrewAI (optional) |
-| 7 | [07-mcp-integration](07-mcp-integration) | MCP tools |
-| 8 | [08-projects-and-interview](08-projects-and-interview) | Interview practice + project specs |
+You can start Project 1 after stage 04 and add Project 2 after stage 05, then continue with stages 06 and 07. The broader [unified learning map](reference/UNIFIED-LEARNING-MAP.md#-recommended-unified-path-aligned-to-this-repos-stages) gives a longer, week-based plan that includes external courses.
 
-**Key guide:** [02-langgraph-basics/LANGGRAPH-FOUNDATIONS-TO-HITL.md](02-langgraph-basics/LANGGRAPH-FOUNDATIONS-TO-HITL.md)
+## Priority Projects (only two)
+
+These are the **main practical outcomes** of this path. Both run from one implementation: [projects/support-triage/](projects/support-triage/README.md), offline without an API key or with open-weight models on Groq.
+
+| Project | What you build | Read and run |
+|---|---|---|
+| **1. Support-ticket triage agent** | LangGraph + RAG (pgvector) + FastAPI + Docker + eval script | [Full spec](08-projects-and-interview/PROJECT-1-SUPPORT-TRIAGE-SPEC.md) · [Definition of Done](PROJECTS.md#project-1--definition-of-done) |
+| **2. HITL approval variant** of the same agent | Human approval through interrupts, durable checkpoints, resume after a restart | [Requirements and Definition of Done](PROJECTS.md#project-2--definition-of-done) · [Demo](projects/support-triage/README.md#try-it) |
+
+To learn by building, follow [Build it yourself](projects/support-triage/README.md#build-it-yourself). See [PROJECTS.md](PROJECTS.md) and the specs in `08-projects-and-interview/`. Everything else is optional.
 
 ---
 
@@ -63,83 +61,56 @@ Never hardcode API keys.
 
 ---
 
-## Priority Projects (only two)
+## Done When
 
-See [PROJECTS.md](PROJECTS.md) and the specs in `08-projects-and-interview/`.
+**01 — Foundations.** You are done when:
 
-1. **Support-ticket triage agent** — LangGraph + RAG (pgvector) + FastAPI + Docker + eval script  
-2. **HITL approval variant** of the same agent
+- [ ] You can explain when a fixed chain is enough and when a task needs an agent loop with a stop condition.
+- [ ] You have run the [LCEL and structured-output example](01-foundations-agents/examples/01_lcel_and_structured.py) and validated a model response with Pydantic.
 
-Run both from [projects/support-triage/](projects/support-triage/README.md).
+**02 — LangGraph basics.** You are done when:
 
-Everything else is optional.
+- [ ] You have built a graph with conditional routing, a loop with a retry limit, and parallel nodes combined by a reducer.
+- [ ] You have kept two conversations separate with a checkpointer and different `thread_id` values.
+
+**03 — ReAct and tool calling.** You are done when:
+
+- [ ] You have built an agent with at least two tools that stops when the task is done or a step limit is reached.
+- [ ] You can trace a tool call from the model's request to the tool result, and handle an unknown tool or a tool error.
+
+**04 — Agentic RAG.** You are done when:
+
+- [ ] You have built a grade → rewrite → retrieve loop and compared it with one-shot RAG.
+- [ ] You have measured retrieval (Hit@K) separately from answer quality (faithfulness).
+
+**05 — Human-in-the-loop.** You are done when:
+
+- [ ] A sensitive action pauses with `interrupt()` and continues with `Command(resume=...)`.
+- [ ] The paused run survives a process restart using `SqliteSaver` and the same `thread_id`.
+
+**06 — Workflows and routing.** You are done when:
+
+- [ ] You have built a parent graph with a subgraph and implemented orchestrator-worker or evaluator-optimizer.
+- [ ] You can justify using a fixed workflow, a single agent, or several agents for the same task.
+
+**07 — MCP integration.** You are done when:
+
+- [ ] A LangGraph agent discovers and calls tools from at least one MCP server.
+- [ ] You can distinguish tools, resources and prompts, and explain which checks must run on the server.
+
+**08 — Projects and interview.** You are done when:
+
+- [ ] You have worked through the [Definition of Done for both projects](PROJECTS.md), recorded your own evaluation numbers, and noted anything still unverified.
+- [ ] You can draw the architecture and explain your main design choices and failure cases out loud.
 
 ---
 
-## Provisional / Optional
+## Examples, Projects and Resources
 
-- Optional deep dives live in `reference/` (GraphRAG, voice, and bootcamp materials).
-- **Codebasics practical companions:** [reference/CODEBASICS-PRACTICAL-COMPANIONS.md](reference/CODEBASICS-PRACTICAL-COMPANIONS.md) — progressive LangGraph crash course notebooks, CrewAI crash course, MCP exercise, and project patterns (HR Assist, Travel Assistant) from [bode_casics_aigen](https://github.com/yash9614/bode_casics_aigen). Use for hands-on practice; prefer the industrial notes and priority projects in this path for production readiness. Adapted examples also live in the generative path.
-- CrewAI has dedicated guides in [06-workflows-and-routing](06-workflows-and-routing/README.md): [CREWAI-CREWS-AND-FLOWS.md](06-workflows-and-routing/CREWAI-CREWS-AND-FLOWS.md), [CREWAI-CORE-PATTERNS-WORKED.md](06-workflows-and-routing/CREWAI-CORE-PATTERNS-WORKED.md) and [CREWAI-ADVANCED-PATTERNS-EXPANDED.md](06-workflows-and-routing/CREWAI-ADVANCED-PATTERNS-EXPANDED.md).
-- [examples/crewai-support-triage/](examples/crewai-support-triage/README.md) — CrewAI support-triage demo (`@CrewBase` + YAML, guardrail retries, Flow with `@persist` resume vs fork and `@human_feedback`, conversational `handle_turn()`, knowledge sources) and the same router in LangGraph; interview answers in [Part N](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-n--crewai-crews-flows--langgraph-comparison).
-- [JPMorgan Applied AI/ML interview set](08-projects-and-interview/JPMORGAN-APPLIED-AI-ML-INTERVIEW.md) — 19 reported interview questions with detailed answers, financial-services examples and Mermaid diagrams; runnable snippets in [examples/jpmc-interview-snippets/](examples/jpmc-interview-snippets/README.md).
-- [Wipro AI/ML interview set](08-projects-and-interview/WIPRO-AI-ML-INTERVIEW.md) — 24 reported interview questions with detailed answers, client-delivery examples and Mermaid diagrams; runnable coding answers in [examples/wipro-interview-snippets/](examples/wipro-interview-snippets/README.md).
-- A2A is covered in [07-mcp-integration](07-mcp-integration/README.md): [A2A-AND-MCP-INTEROPERABILITY.md](07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) and [MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md](07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md).
+- [examples/](examples/) — standalone runnable demos, including [CrewAI](examples/crewai-support-triage/README.md), [MCP](examples/course-mcp-project/README.md), [A2A](examples/course-a2a-project/README.md) and [production patterns](examples/production-patterns/README.md).
+- [projects/](projects/) — the two priority projects in [support-triage](projects/support-triage/README.md).
+- [scripts/](scripts/README.md) — offline verification scripts that need no API keys.
+- [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) and the [interview question bank](08-projects-and-interview/INTERVIEW-QUESTIONS.md) — interview practice.
+- [RESOURCES.md](RESOURCES.md) — the original [course-order overview](RESOURCES.md#core-path-telusko-session-order), [background reading](RESOURCES.md#start-here), optional deep dives, industry guides and further interview material.
 
----
-
-## Interview Practice
-
-- **[reference/9-AGENTIC-AI-CONCEPTS.md](reference/9-AGENTIC-AI-CONCEPTS.md)** — 9 core concepts (Harness, Memory & State, Skills, RAG, MCP, Evals, Orchestration, Multi-Agent, A2A)
-- **[reference/5-LAYERS-AI-ENGINEERING.md](reference/5-LAYERS-AI-ENGINEERING.md)** — 5 layers (Prompt, Context, Harness, Loop, Graph Engineering)
-- **[reference/23-AI-ENGINEERING-CONCEPTS.md](reference/23-AI-ENGINEERING-CONCEPTS.md)** — 23-concept checklist (tokens through LLMOps)
-- **[reference/TELUSKO-MUST-KNOW-EXAMPLES.md](reference/TELUSKO-MUST-KNOW-EXAMPLES.md)** — Must-know code patterns from Telusko (MCP server, interrupt/HITL, reducers, Send, tool calling)
-- **[reference/INDUSTRY-AGENTIC-PRACTICES.md](reference/INDUSTRY-AGENTIC-PRACTICES.md)** — Industry-focused practices and strong interview answers
-- [INTERVIEW-QUESTIONS.md](INTERVIEW-QUESTIONS.md) — core question list
-- [08-projects-and-interview/DEBUGGING-SCENARIOS.md](08-projects-and-interview/DEBUGGING-SCENARIOS.md) — answered questions and spot-the-bug scenarios
-- [08-projects-and-interview/CODEBASICS-LANGGRAPH-INTERVIEW.md](08-projects-and-interview/CODEBASICS-LANGGRAPH-INTERVIEW.md) — 8 Codebasics LangGraph questions: 3 new answers, 3 expanded answers and 2 links to existing answers, with an [offline demo](examples/langgraph-support-interview/README.md)
-
-Being able to explain *your* design matters more than reciting pre-written answers.
-
-## Industry Guides: MCP Resources & Subscriptions, A2A Security, Production Approvals
-
-- [07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md](07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) — MCP prompts, resources and subscriptions; A2A agents across frameworks; A2A API-key authentication and per-skill scopes.
-- [06-workflows-and-routing/PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md](06-workflows-and-routing/PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md) — LLM recommends, deterministic rules decide, humans approve: production approval design for agent actions with side effects.
-- Interview prep: answered questions Q163–Q192 and Spot-the-Bug scenarios S98–S109 in [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part I](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-i--mcp-prompts-resources--subscriptions-a2a-agents-a2a-authentication--production-approvals).
-
-## Industry Guides: LLM Observability & MCP/A2A Integration Debugging (Telusko Parts 33 & 34)
-
-- [06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md](06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md) — why LLM apps need tracing, project/trace/run, enabling LangSmith with Groq / Hugging Face models, monitoring dashboards, P50 vs P99, alerts, playground and model migration, trace privacy, and open-source backends.
-- [07-mcp-integration/MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md](07-mcp-integration/MCP-A2A-INTEGRATION-DEBUGGING-AND-CLIENT-PITFALLS.md) — project naming trap, MCP client discovery asymmetries, subscription debugging, A2A capabilities vs skills, executor contract, event stream handling, orchestrator grounding, auth edge cases, and reviewer-model choice.
-- Interview prep: answered questions Q193–Q222 and Spot-the-Bug scenarios S110–S119 in [08-projects-and-interview/DEBUGGING-SCENARIOS.md — Part J](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-j--llm-observability-tracing--monitoring-and-mcp--a2a-integration-debugging).
-
-## Runnable Production Examples
-
-- [examples/production-patterns/](examples/production-patterns/README.md) — MCP notes server and client with subscriptions, A2A hotel agent with API-key auth and per-skill scopes plus client, deterministic refund rules with locked idempotent approvals, LangGraph `interrupt()` approval, LangSmith-traced RAG with custom evaluators, and a LiteLLM fallback chain. Code labs are linked from the MCP/A2A, approvals and observability guides; interview prep: [Part K](08-projects-and-interview/DEBUGGING-SCENARIOS.md).
-
-## Review-Gap Guides: LangGraph Mechanics, OpenAI Agents SDK, RAGAS, pgvector & LCEL Migration
-
-- [02-langgraph-basics/LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md](02-langgraph-basics/LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md) — parallel fan-out + reducers, `Send` map-reduce, subgraphs, `Command(goto=...)`, `interrupt()`/`Command(resume=...)`, SQLite and Postgres checkpointers, sync and async streaming.
-- [06-workflows-and-routing/OPENAI-AGENTS-SDK.md](06-workflows-and-routing/OPENAI-AGENTS-SDK.md) — Agent, Runner, function tools, handoffs vs agents-as-tools, guardrails, sessions, tracing, and Groq / Hugging Face endpoints.
-- [04-agentic-rag/RAGAS-EVALUATION-RUNNABLE.md](04-agentic-rag/RAGAS-EVALUATION-RUNNABLE.md) — running RAGAS faithfulness, answer relevancy, context precision and recall with an open-weight judge, and how it fits with LangSmith.
-- [04-agentic-rag/SECURE-ENTERPRISE-RAG-ARCHITECTURE.md](04-agentic-rag/SECURE-ENTERPRISE-RAG-ARCHITECTURE.md#9-pgvector-with-langchain-langchain-postgres-pgvector) — pgvector with `langchain-postgres` `PGVector`, metadata filters and HNSW.
-- [examples/review-gaps/](examples/review-gaps/README.md) — runnable examples for the guides above plus CrewAI.
-- Interview prep: [Part L](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-l--review-gaps-langgraph-mechanics-crewai-openai-agents-sdk-ragas-pgvector--lcel-migration).
-
-## Next to Learn (Optional)
-
-- **Langfuse** — open-source, self-hostable tracing and evaluation; see the backend comparison in [LLM Observability](06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#8-tool-choices) and [Langfuse docs](https://langfuse.com/docs).
-- **DSPy** — programming and optimizing LM pipelines with signatures and optimizers instead of hand-written prompts: [dspy.ai](https://dspy.ai/).
-- **AutoGen / AG2** — Microsoft's multi-agent conversation framework; compare with CrewAI and LangGraph using the framework matrix in [DIAGRAMS-AND-DECISION-MATRICES.md](08-projects-and-interview/DIAGRAMS-AND-DECISION-MATRICES.md).
-- **Amazon Bedrock AgentCore** — managed runtime, memory, gateway and observability for deploying agents on AWS: [AWS docs](https://docs.aws.amazon.com/bedrock-agentcore/).
-
-## Course Code: MCP, A2A and LangSmith (Telusko Sessions 33–34)
-
-This repo is the **single home** for MCP, A2A and LangSmith depth; other repos link here.
-
-- [`examples/course-mcp-project/`](examples/course-mcp-project/README.md) — trimmed course `MCP_Project`: tools, prompts, resources, template and subscriptions on the low-level MCP server, over Streamable HTTP or stdio.
-- [`examples/course-a2a-project/`](examples/course-a2a-project/README.md) — trimmed course `A2A_Project`: Weather (LangGraph), Hotel (CrewAI) and Travel agents over A2A, Groq by default, offline mode.
-- [`examples/course-a2a-auth-project/`](examples/course-a2a-auth-project/README.md) — trimmed course `a2a_auth_project`: API-key authentication (401) and action-level scope authorization (`REJECTED`), locally generated keys.
-- [`examples/langsmith-rag-eval/`](examples/langsmith-rag-eval/README.md) — LangSmith RAG demo with `@traceable`, a synthetic dataset, `client.evaluate` and offline P50/P99.
-- Guides: [MCP prompts, resources, subscriptions and gaps](07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md#12-course-code-transports-and-the-mcp-features-the-session-did-not-cover) · [A2A and MCP interoperability](07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) · [LangSmith guide (canonical)](06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#14-langsmith-in-practice-the-canonical-rag-demo-datasets-experiments-studio)
-- Session map: [reference/TELUSKO-SESSION-MAP.md](reference/TELUSKO-SESSION-MAP.md#sessions-3334-course-code-guides-and-examples) · Interview: [Part M](08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-m--course-code-mcp-primitives-a2a-a2a-security--langsmith-sessions-3334)
+Structure inspired by [harsh-aranga/ai-engineering-bootcamp](https://github.com/harsh-aranga/ai-engineering-bootcamp) (ordered stages with time estimates, completion checklists and reflection questions).

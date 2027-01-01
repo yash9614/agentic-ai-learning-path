@@ -1,6 +1,6 @@
 # Support Triage Agent
 
-Runnable implementation of the two priority projects: [Project 1](../../08-projects-and-interview/PROJECT-1-SUPPORT-TRIAGE-SPEC.md), a LangGraph + RAG support-ticket triage agent, and [Project 2](../../PROJECTS.md), the same agent with durable human approval.
+Runnable implementation of the two priority projects: [Project 1 — full spec](../../08-projects-and-interview/PROJECT-1-SUPPORT-TRIAGE-SPEC.md), a LangGraph + RAG support-ticket triage agent, and [Project 2 — HITL requirements](../../PROJECTS.md#project-2--hitl-approval-variant), the same agent with durable human approval.
 
 All bundled data belongs to **Lumen Cart, a fictional store**, and is entirely synthetic. Replies, refunds and other actions are simulated: nothing is sent to a customer and no payment is made. The API has no authentication, so the published Docker ports bind to localhost only.
 
@@ -145,6 +145,18 @@ Set `DATABASE_URL` to use your own PostgreSQL server. The database user must be 
 | Groq call fails or returns invalid citations | `groq_fallback` | Falls back to offline reasoning, adds a warning and escalates the ticket |
 
 Embeddings always run locally on CPU with the open-weight `BAAI/bge-small-en-v1.5` model (384 dimensions) via FastEmbed.
+
+## Build it yourself
+
+Use this project as a starter: run it once with the steps above, then work on your own branch and rewrite one part at a time, following the spec's order of build.
+
+1. **Start the stack:** read [docker-compose.yml](docker-compose.yml), [Dockerfile](Dockerfile), [.env.example](.env.example) and the health check in [triage/api.py](triage/api.py). Confirm that `/health` responds.
+2. **Load data:** inspect [data/](data/), then rewrite part of [ingest.py](ingest.py) or add a synthetic article. See [triage/store.py](triage/store.py) for embeddings, storage and filtered search.
+3. **Build the graph:** read [triage/graph.py](triage/graph.py) and [triage/reasoning.py](triage/reasoning.py). Try reimplementing retrieve → classify → suggest, then compare with the existing grading, routing and retry steps.
+4. **Serve it:** read [triage/api.py](triage/api.py), [triage/models.py](triage/models.py) and [triage/service.py](triage/service.py). Change a response field and check both `/triage` and `/triage/stream`.
+5. **Evaluate:** run [eval.py](eval.py) on [data/eval_tickets.json](data/eval_tickets.json) with `--output-dir` so the committed baseline stays unchanged. Compare your numbers with the spec targets.
+6. **Add Project 2:** read the approval node in [triage/graph.py](triage/graph.py), the checkpointer setup in [triage/runtime.py](triage/runtime.py), and `/resume` in [triage/api.py](triage/api.py). Restart the app while a ticket is pending and resume it.
+7. **Check your work:** run the [tests](#tests) after each step and complete the [Definition of Done](#definition-of-done).
 
 ## Architecture
 

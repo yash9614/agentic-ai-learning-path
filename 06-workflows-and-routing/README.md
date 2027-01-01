@@ -112,3 +112,54 @@ The guide now also covers `@CrewBase` + YAML project structure, task context and
 ## LangSmith (canonical guide)
 
 - [LLM Observability section 14](LLM-OBSERVABILITY-TRACING-AND-MONITORING.md#14-langsmith-in-practice-the-canonical-rag-demo-datasets-experiments-studio) — setup, `@traceable`, trace/run tree, datasets, experiments, `client.evaluate`, P50 vs P99, privacy, Studio via `langgraph dev`. Demo: [examples/langsmith-rag-eval](../examples/langsmith-rag-eval/README.md).
+
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. Three independent checks (fraud, inventory and delivery) can run on every ticket, but a final decision needs all three results. Which workflow pattern would you use, and how would it change if only one of several departments must handle the ticket?**
+
+<details>
+<summary>Show answer</summary>
+
+Run the three checks in parallel and join their results with reducers to reduce latency. If exactly one department should handle the ticket, use routing so only that path runs. Give routing a fallback for uncertain or unknown intents.
+
+</details>
+
+**2. A reviewer sees a refund amount suggested by an LLM and approves it an hour later. Meanwhile, the order has been refunded elsewhere. What must happen before issuing the refund?**
+
+<details>
+<summary>Show answer</summary>
+
+Re-check the deterministic business rules and the current order state at approval time, and use locking and idempotency so two concurrent approvals cannot both issue a refund. The LLM's suggestion is only a recommendation. See [production approvals](PRODUCTION-APPROVALS-AND-DETERMINISTIC-BUSINESS-RULES.md).
+
+</details>
+
+**3. A restored CrewAI flow with `@persist` sends the same notification again. You only wanted to continue where it stopped. What happened?**
+
+<details>
+<summary>Show answer</summary>
+
+In the version tested in this repo, restoring a persisted flow still starts again from `@start` with the restored state. Make steps with side effects idempotent, for example by recording that the notification was sent. Use `restore_from_state_id` for a separate fork that leaves the original history unchanged; passing the old `id` in `inputs` to resume is deprecated. See [CrewAI persistence](CREWAI-CREWS-AND-FLOWS.md#persist-resume-vs-new-run-fork).
+
+</details>
+
+**4. You need a quick prototype with a researcher, a writer and an editor, each defined by role. Another project needs custom paused approvals and precise control over parallel branches. Which framework would you pick for each?**
+
+<details>
+<summary>Show answer</summary>
+
+CrewAI fits the role-based prototype because agents, tasks and crews are high-level abstractions. LangGraph fits the second project because it gives explicit control over state, branches, checkpoints and interrupts. Both can express more than one pattern, so compare them against the specific control and maintenance needs.
+
+</details>
+
+**5. A specialist agent should answer a user directly for the rest of the conversation. In another case, a central assistant needs a short research result and should keep control. Would you use a handoff or an agent-as-a-tool?**
+
+<details>
+<summary>Show answer</summary>
+
+Use a handoff when the specialist should take over the conversation. Use an agent-as-a-tool, or a supervisor that calls a worker, when the caller should receive the result and remain in control. In both cases, limit the context and tools exposed to each specialist.
+
+</details>
+
+More practice: [Multi-agent and frameworks](../08-projects-and-interview/INTERVIEW-QUESTIONS.md#multi-agent--frameworks) · [CrewAI, Part N](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-n--crewai-crews-flows--langgraph-comparison) · [Long-term memory checks](MEMORY-VOICE-DATA-AGENTS.md#check-your-understanding).

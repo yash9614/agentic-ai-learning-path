@@ -107,3 +107,45 @@ A FastAPI app calls a local Ollama model (`gemma:2b`) at `http://localhost:11434
 3. How do you isolate memory per user?
 4. Describe the voice agent pipeline and its latency challenges.
 5. When would you run an agent on a local model?
+
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. A user tells an assistant their preferred language, then opens a new conversation the next day and the assistant has forgotten it. Would a PostgreSQL checkpointer have fixed this?**
+
+<details>
+<summary>Show answer</summary>
+
+Not by itself if the new conversation uses a new `thread_id`: checkpoints scope memory to one thread. Save the preference in a cross-thread store, such as mem0 or a LangGraph store, under the user's ID, and load it into new conversations.
+
+</details>
+
+**2. The assistant stored an incorrect preference extracted from a joke, and now uses it in every conversation. What controls would you add?**
+
+<details>
+<summary>Show answer</summary>
+
+Review or filter what is written, let users view, correct and delete their memories, and update or remove the incorrect entry. Avoid storing secrets and sensitive personal data. Treat retrieved memories as context that may be stale rather than as unquestionable facts.
+
+</details>
+
+**3. A FastAPI endpoint uses whatever `thread_id` the client sends. Telegram and Chainlit versions of the same assistant keep history in a module-level list. Where do these fail?**
+
+<details>
+<summary>Show answer</summary>
+
+The API must verify that the authenticated caller owns the requested thread; knowing a thread ID is not authorization. A module-level list mixes users' conversations. Use per-chat history keyed by Telegram chat ID and per-session storage in Chainlit.
+
+</details>
+
+**4. A long voice call gets slower and more expensive on every turn, and occasionally the user says something the speech recognizer cannot understand. How would you handle both?**
+
+<details>
+<summary>Show answer</summary>
+
+Bound the conversation history with a window, token trimming or summarization, and stream the spoken response. Handle unrecognized speech explicitly by asking the user to repeat, instead of passing an empty or failed transcription to the agent.
+
+</details>
+
+More practice: [Memory](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#memory) · [Production session state](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-a--interview-questions-with-answers).

@@ -77,3 +77,53 @@ Build a ReAct agent with at least two tools. Add conditional routing so it stops
 
 - [examples/01_manual_tool_loop.py](examples/01_manual_tool_loop.py) — Manual tool-calling loop (the pattern LangGraph formalizes)
 
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. A model calls `lookup_orders`, but your registry only contains `lookup_order`. Should the agent crash, or silently invent an answer?**
+
+<details>
+<summary>Show answer</summary>
+
+Neither. Look up the tool safely and return an error observation listing the valid tools, so the model can correct itself. Cap the number of steps in case it repeats the mistake. See [the from-scratch agent](FROM-SCRATCH-TOOL-AGENT.md#3-lessons-and-pitfalls-from-the-reference).
+
+</details>
+
+**2. A search tool and a refund tool both time out occasionally. Would you apply the same automatic retry policy to both?**
+
+<details>
+<summary>Show answer</summary>
+
+No. A read-only search can usually be retried a limited number of times with backoff. A refund may already have succeeded before the timeout, so retrying can pay twice. Give write operations an idempotency key, or check the result before retrying, and set timeouts on both. Middleware such as `ToolRetryMiddleware` should be configured for the tools where retries are safe.
+
+</details>
+
+**3. Your team is building a new tool-calling agent. When would you choose `create_agent`, and when would you write a custom LangGraph graph?**
+
+<details>
+<summary>Show answer</summary>
+
+Use `create_agent` for the standard model-and-tools loop, adding middleware for concerns such as summarization, retries, personal data or approvals. Write a custom graph when the flow needs specific stages, several branches or tightly controlled state transitions. Older examples using `create_react_agent` or `AgentExecutor` are legacy.
+
+</details>
+
+**4. An agent solves arithmetic with `eval` because the expression comes from the model. Why is it still unsafe if the system prompt says to use only numbers?**
+
+<details>
+<summary>Show answer</summary>
+
+The model can produce or be tricked into producing other expressions, and a prompt does not restrict what `eval` executes. Use a calculator that accepts only an allowlist of arithmetic syntax, or a dedicated tool with validated arguments. See [agents from ReAct to deep agents](LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md).
+
+</details>
+
+**5. You switch an agent from a hosted model to a smaller local model. Which behavior would you test before relying on it?**
+
+<details>
+<summary>Show answer</summary>
+
+Check that it selects the right tools, produces valid tool arguments, pairs results correctly, and stops when finished. Test with a multi-step task and a failing tool. Smaller models can be less reliable at tool calling and structured output, so compare against the original model on the same tasks.
+
+</details>
+
+More practice: [Tool calling and RAG](../08-projects-and-interview/INTERVIEW-QUESTIONS.md#tool-calling--rag) · [Spot-the-bug agent scenarios](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-b--spot-the-bug-agent-debugging-scenarios).

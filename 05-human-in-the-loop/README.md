@@ -52,3 +52,53 @@ Add an approval interrupt to a sensitive tool, then make the same graph survive 
 ## Runnable example
 - [examples/14_hitl_sqlite.py](examples/14_hitl_sqlite.py) — interrupt + durable SqliteSaver
 
+## Check Your Understanding
+
+Answer each question before opening the suggested answer.
+
+**1. An approval node generates a request ID with a random value before calling `interrupt()`, then shows a different ID after the reviewer answers. Why?**
+
+<details>
+<summary>Show answer</summary>
+
+On resume, LangGraph reruns the interrupted node from its beginning, so the random value is generated again. Create the ID in an earlier node and store it in state, and keep the approval node focused on `interrupt()`. Put side effects after the interrupt or in a later node, and make them idempotent.
+
+</details>
+
+**2. Several app processes will serve approvals that may arrive days later. Which checkpointer would you choose for local testing and for that deployment?**
+
+<details>
+<summary>Show answer</summary>
+
+`InMemorySaver` is fine for quick tests but loses paused runs on restart. `SqliteSaver` is suitable for a local, single-process app. Use `PostgresSaver` (or `AsyncPostgresSaver` in an async server) so multiple workers share durable checkpoints. See [checkpointers](../02-langgraph-basics/LANGGRAPH-MECHANICS-SEND-SUBGRAPHS-CHECKPOINTS-STREAMING.md#6-checkpointers-in-memory-sqlite-postgres).
+
+</details>
+
+**3. You want every run to stop before the tools node while debugging. In production, only refunds above a limit should need approval. Would you use the same mechanism?**
+
+<details>
+<summary>Show answer</summary>
+
+A static `interrupt_before=["tools"]` breakpoint is useful for debugging or any point that must always pause; continue it with `None` on the same thread. Use a conditional `interrupt()` inside the relevant node when the pause depends on the request, and continue with `Command(resume=value)`.
+
+</details>
+
+**4. A reviewer corrects a paused message with `update_state`, but the original message is still in the conversation. Another developer changes state and the graph then follows an unexpected branch. What should they check?**
+
+<details>
+<summary>Show answer</summary>
+
+With `add_messages`, a new message is appended; to replace an existing message, send the corrected message with the same message ID. Plain fields without a reducer are overwritten. Check `as_node`: it records the update as coming from a particular node and affects which edges run next.
+
+</details>
+
+**5. You replay an earlier checkpoint to debug a run that already sent a customer email. Does time travel undo that email?**
+
+<details>
+<summary>Show answer</summary>
+
+No. Time travel restores graph state, not external systems, and replaying later nodes can send the email again. Make side-effecting tools idempotent or block them during debugging replays, and require fresh approval if the new path changes the action.
+
+</details>
+
+More practice: [Production and advanced interview questions](../08-projects-and-interview/INTERVIEW-QUESTIONS.md#production--advanced) · [HITL state and workflows, Part G](../08-projects-and-interview/DEBUGGING-SCENARIOS.md#part-g--bootcamp-evaluation-hitl-state-workflows-vector-stores--agent-harness-questions).
