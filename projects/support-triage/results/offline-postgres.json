@@ -1,0 +1,1399 @@
+{
+  "date": "2027-01-01",
+  "timestamp": "2027-01-01T21:12:48+00:00",
+  "mode": "offline",
+  "model": null,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "store": "postgres",
+  "dataset_sha256": "101f717f58ea70c74ff327572c6bc0202a09136c29cd10ede045d7c55ee5e9c7",
+  "thresholds": {
+    "confidence": 0.7,
+    "relevance": 0.55
+  },
+  "summary": {
+    "count": 36,
+    "retrieval_count": 34,
+    "key_fact_count": 21,
+    "metrics": {
+      "classification_accuracy": 0.9444,
+      "macro_f1": 0.9293,
+      "retrieval_hit_at_1": 0.8824,
+      "retrieval_hit_at_3": 0.9412,
+      "retrieval_mrr_at_3": 0.9118,
+      "initial_retrieval_hit_at_3": 0.9412,
+      "escalation_precision": 0.8182,
+      "escalation_recall": 1.0,
+      "key_fact_accuracy": 1.0,
+      "invalid_citations": 0,
+      "latency_mean_ms": 17.87,
+      "latency_p50_ms": 15.17,
+      "latency_p95_ms": 29.12
+    },
+    "escalation_confusion": {
+      "tp": 9,
+      "fp": 2,
+      "fn": 0,
+      "tn": 25
+    },
+    "per_class": {
+      "billing": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "support": 8
+      },
+      "technical": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "support": 6
+      },
+      "account": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "support": 7
+      },
+      "shipping": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "returns": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "other": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      }
+    },
+    "confusion": {
+      "billing": {
+        "billing": 7,
+        "technical": 0,
+        "account": 1,
+        "shipping": 0,
+        "returns": 0,
+        "other": 0
+      },
+      "technical": {
+        "billing": 0,
+        "technical": 5,
+        "account": 0,
+        "shipping": 0,
+        "returns": 0,
+        "other": 1
+      },
+      "account": {
+        "billing": 0,
+        "technical": 0,
+        "account": 7,
+        "shipping": 0,
+        "returns": 0,
+        "other": 0
+      },
+      "shipping": {
+        "billing": 0,
+        "technical": 0,
+        "account": 0,
+        "shipping": 7,
+        "returns": 0,
+        "other": 0
+      },
+      "returns": {
+        "billing": 0,
+        "technical": 0,
+        "account": 0,
+        "shipping": 0,
+        "returns": 6,
+        "other": 0
+      },
+      "other": {
+        "billing": 0,
+        "technical": 0,
+        "account": 0,
+        "shipping": 0,
+        "returns": 0,
+        "other": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "EV-001",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-DUP"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "5 business days"
+      ],
+      "category": "billing",
+      "confidence": 0.83,
+      "retrieved": [
+        "KB-BIL-DUP",
+        "KB-BIL-PAY",
+        "KB-BIL-INV"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-DUP",
+        "KB-BIL-PAY",
+        "KB-BIL-INV"
+      ],
+      "past_tickets": [
+        "PT-001"
+      ],
+      "citations": [
+        "KB-BIL-DUP",
+        "PT-001"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "A duplicate charge is often a temporary card authorization. Pending authorizations disappear automatically within 5 business days. If two identical charges have both posted, the billing team reviews the transactions and reverses the extra charge after approval. [KB-BIL-DUP]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 29.12
+    },
+    {
+      "id": "EV-002",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-DUP"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "authorization"
+      ],
+      "category": "billing",
+      "confidence": 0.92,
+      "retrieved": [
+        "KB-BIL-DUP",
+        "KB-TEC-OUT",
+        "KB-BIL-SUB"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-DUP",
+        "KB-TEC-OUT",
+        "KB-BIL-SUB"
+      ],
+      "past_tickets": [
+        "PT-001"
+      ],
+      "citations": [
+        "KB-BIL-DUP",
+        "PT-001"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "A duplicate charge is often a temporary card authorization. Pending authorizations disappear automatically within 5 business days. If two identical charges have both posted, the billing team reviews the transactions and reverses the extra charge after approval. [KB-BIL-DUP]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 15.55
+    },
+    {
+      "id": "EV-003",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-INV"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "Download invoice"
+      ],
+      "category": "billing",
+      "confidence": 0.875,
+      "retrieved": [
+        "KB-BIL-INV",
+        "KB-SHP-DELAY",
+        "KB-SHP-ADDR"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-INV",
+        "KB-SHP-DELAY",
+        "KB-SHP-ADDR"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-BIL-INV",
+        "PT-006"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase. Invoices are generated when the order ships. [KB-BIL-INV]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 17.44
+    },
+    {
+      "id": "EV-004",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-SUB"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "end of the current billing period"
+      ],
+      "category": "billing",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-BIL-SUB",
+        "KB-SHP-CANCEL",
+        "KB-BIL-DUP"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-SUB",
+        "KB-SHP-CANCEL",
+        "KB-BIL-DUP"
+      ],
+      "past_tickets": [
+        "PT-001"
+      ],
+      "citations": [
+        "KB-BIL-SUB"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Cancel a Lumen Plus membership under Membership, then Manage plan, then Cancel membership. Cancellation takes effect at the end of the current billing period, and membership benefits remain available until then. Cancel at least 24 hours before the renewal date to avoid another subscription charge. [KB-BIL-SUB]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 18.9
+    },
+    {
+      "id": "EV-005",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-PAY"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "billing postal code"
+      ],
+      "category": "billing",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-BIL-PAY",
+        "KB-TEC-COUPON",
+        "KB-BIL-DUP"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-PAY",
+        "KB-TEC-COUPON",
+        "KB-BIL-DUP"
+      ],
+      "past_tickets": [
+        "PT-001"
+      ],
+      "citations": [
+        "KB-BIL-PAY"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "If a payment fails or a card is declined, check the card number, expiry date and billing postal code. Disable any VPN and try another payment method. A failed payment does not create an order unless a confirmation email arrives. [KB-BIL-PAY]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 12.51
+    },
+    {
+      "id": "EV-006",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-DUP"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [],
+      "category": "account",
+      "confidence": 0.694,
+      "retrieved": [
+        "KB-BIL-DUP",
+        "KB-ACC-SEC",
+        "KB-ACC-DEL"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-DUP",
+        "KB-ACC-SEC",
+        "KB-ACC-DEL"
+      ],
+      "past_tickets": [
+        "PT-001"
+      ],
+      "citations": [
+        "KB-ACC-SEC"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "low confidence",
+        "high priority"
+      ],
+      "suggestion": "If someone accessed the account without permission or there is a suspicious login, the security team must lock the account and sign out all sessions. The customer should reset the password and enable two-factor authentication. This is a high-priority security case requiring human review. [KB-ACC-SEC]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 16.85
+    },
+    {
+      "id": "EV-007",
+      "expected_category": "technical",
+      "relevant_docs": [
+        "KB-TEC-APP"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "cache"
+      ],
+      "category": "technical",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-TEC-APP",
+        "KB-TEC-OUT",
+        "KB-BIL-PAY"
+      ],
+      "initial_retrieved": [
+        "KB-TEC-APP",
+        "KB-TEC-OUT",
+        "KB-BIL-PAY"
+      ],
+      "past_tickets": [
+        "PT-002"
+      ],
+      "citations": [
+        "KB-TEC-APP",
+        "PT-002"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "If the mobile app crashes or freezes, update the app from the app store, restart the phone and clear the app cache. If the problem continues, reinstall the app and send the device model and app version to technical support. The website remains available while troubleshooting the mobile app. [KB-TEC-APP]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 13.51
+    },
+    {
+      "id": "EV-008",
+      "expected_category": "technical",
+      "relevant_docs": [
+        "KB-TEC-APP"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "cache"
+      ],
+      "category": "technical",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-TEC-APP",
+        "KB-TEC-OUT",
+        "KB-TEC-NOTIF"
+      ],
+      "initial_retrieved": [
+        "KB-TEC-APP",
+        "KB-TEC-OUT",
+        "KB-TEC-NOTIF"
+      ],
+      "past_tickets": [
+        "PT-002"
+      ],
+      "citations": [
+        "KB-TEC-APP",
+        "PT-002"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "If the mobile app crashes or freezes, update the app from the app store, restart the phone and clear the app cache. If the problem continues, reinstall the app and send the device model and app version to technical support. The website remains available while troubleshooting the mobile app. [KB-TEC-APP]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 17.1
+    },
+    {
+      "id": "EV-009",
+      "expected_category": "technical",
+      "relevant_docs": [
+        "KB-TEC-NOTIF"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "Communication preferences"
+      ],
+      "category": "technical",
+      "confidence": 0.89,
+      "retrieved": [
+        "KB-TEC-NOTIF",
+        "KB-TEC-OUT",
+        "KB-SHP-DELAY"
+      ],
+      "initial_retrieved": [
+        "KB-TEC-NOTIF",
+        "KB-TEC-OUT",
+        "KB-SHP-DELAY"
+      ],
+      "past_tickets": [
+        "PT-001"
+      ],
+      "citations": [
+        "KB-TEC-NOTIF"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "If push notifications or order alerts do not arrive, enable notifications for Lumen Cart in the phone settings and check Preferences, then Communication preferences. Add notifications@lumen-cart.example to the email safe-sender list. Quiet hours delay non-essential notifications. [KB-TEC-NOTIF]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.3
+    },
+    {
+      "id": "EV-010",
+      "expected_category": "technical",
+      "relevant_docs": [
+        "KB-TEC-COUPON"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "expiry"
+      ],
+      "category": "technical",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-TEC-COUPON",
+        "KB-BIL-PAY",
+        "KB-BIL-DUP"
+      ],
+      "initial_retrieved": [
+        "KB-TEC-COUPON",
+        "KB-BIL-PAY",
+        "KB-BIL-DUP"
+      ],
+      "past_tickets": [
+        "PT-001"
+      ],
+      "citations": [
+        "KB-TEC-COUPON"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "If a coupon or promo code is rejected at checkout, check its expiry date, minimum order value and eligible products. Only one coupon can be applied per order. Remove the coupon, empty and refill the cart, and enter the code again. [KB-TEC-COUPON]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.76
+    },
+    {
+      "id": "EV-011",
+      "expected_category": "technical",
+      "relevant_docs": [
+        "KB-TEC-OUT"
+      ],
+      "expected_escalate": true,
+      "expected_key_facts": [
+        "status.lumen-cart.example"
+      ],
+      "category": "technical",
+      "confidence": 0.869,
+      "retrieved": [
+        "KB-TEC-OUT",
+        "KB-BIL-PAY",
+        "KB-TEC-APP"
+      ],
+      "initial_retrieved": [
+        "KB-TEC-OUT",
+        "KB-BIL-PAY",
+        "KB-TEC-APP"
+      ],
+      "past_tickets": [
+        "PT-002"
+      ],
+      "citations": [
+        "KB-TEC-OUT"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "service outage"
+      ],
+      "suggestion": "If the website or service is down for many users, check the status page at status.lumen-cart.example. The on-call technical team handles widespread outages as high priority. Avoid repeating checkout attempts during an outage. [KB-TEC-OUT]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 17.27
+    },
+    {
+      "id": "EV-012",
+      "expected_category": "technical",
+      "relevant_docs": [
+        "KB-TEC-APP"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [],
+      "category": "other",
+      "confidence": 0.2,
+      "retrieved": [
+        "KB-TEC-OUT",
+        "KB-TEC-NOTIF",
+        "KB-BIL-SUB"
+      ],
+      "initial_retrieved": [
+        "KB-TEC-OUT",
+        "KB-TEC-NOTIF",
+        "KB-BIL-SUB"
+      ],
+      "past_tickets": [
+        "PT-002"
+      ],
+      "citations": [
+        "KB-TEC-OUT"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "unknown category",
+        "low confidence",
+        "high priority"
+      ],
+      "suggestion": "If the website or service is down for many users, check the status page at status.lumen-cart.example. The on-call technical team handles widespread outages as high priority. Avoid repeating checkout attempts during an outage. [KB-TEC-OUT]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.74
+    },
+    {
+      "id": "EV-013",
+      "expected_category": "account",
+      "relevant_docs": [
+        "KB-ACC-PASS"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "30 minutes"
+      ],
+      "category": "account",
+      "confidence": 0.89,
+      "retrieved": [
+        "KB-ACC-PASS",
+        "KB-ACC-SEC",
+        "KB-ACC-DEL"
+      ],
+      "initial_retrieved": [
+        "KB-ACC-PASS",
+        "KB-ACC-SEC",
+        "KB-ACC-DEL"
+      ],
+      "past_tickets": [
+        "PT-003"
+      ],
+      "citations": [
+        "KB-ACC-PASS",
+        "PT-003"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "To reset a forgotten password, choose Forgot password on the sign-in page and enter the registered email address. The reset link expires after 30 minutes. Check the spam folder if the password reset email does not arrive. [KB-ACC-PASS]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 21.3
+    },
+    {
+      "id": "EV-014",
+      "expected_category": "account",
+      "relevant_docs": [
+        "KB-ACC-PASS"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "spam"
+      ],
+      "category": "account",
+      "confidence": 0.847,
+      "retrieved": [
+        "KB-ACC-PASS",
+        "KB-TEC-NOTIF",
+        "KB-ACC-SEC"
+      ],
+      "initial_retrieved": [
+        "KB-ACC-PASS",
+        "KB-TEC-NOTIF",
+        "KB-ACC-SEC"
+      ],
+      "past_tickets": [
+        "PT-003"
+      ],
+      "citations": [
+        "KB-ACC-PASS",
+        "PT-003"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "To reset a forgotten password, choose Forgot password on the sign-in page and enter the registered email address. The reset link expires after 30 minutes. Check the spam folder if the password reset email does not arrive. [KB-ACC-PASS]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 13.27
+    },
+    {
+      "id": "EV-015",
+      "expected_category": "account",
+      "relevant_docs": [
+        "KB-ACC-EMAIL"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "verification link"
+      ],
+      "category": "account",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-ACC-EMAIL",
+        "KB-SHP-ADDR",
+        "KB-ACC-PASS"
+      ],
+      "initial_retrieved": [
+        "KB-ACC-EMAIL",
+        "KB-SHP-ADDR",
+        "KB-ACC-PASS"
+      ],
+      "past_tickets": [
+        "PT-003"
+      ],
+      "citations": [
+        "KB-ACC-EMAIL"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Change the email address on an account under Account settings, then Profile, then Edit email. Enter the new email address and open the verification link sent to it. The old email address remains active until the new one is verified. [KB-ACC-EMAIL]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 15.17
+    },
+    {
+      "id": "EV-016",
+      "expected_category": "account",
+      "relevant_docs": [
+        "KB-ACC-SEC"
+      ],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "account",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-ACC-SEC",
+        "KB-ACC-PASS",
+        "KB-ACC-DEL"
+      ],
+      "initial_retrieved": [
+        "KB-ACC-SEC",
+        "KB-ACC-PASS",
+        "KB-ACC-DEL"
+      ],
+      "past_tickets": [
+        "PT-003"
+      ],
+      "citations": [
+        "KB-ACC-SEC"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "security risk"
+      ],
+      "suggestion": "If someone accessed the account without permission or there is a suspicious login, the security team must lock the account and sign out all sessions. The customer should reset the password and enable two-factor authentication. This is a high-priority security case requiring human review. [KB-ACC-SEC]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 12.7
+    },
+    {
+      "id": "EV-017",
+      "expected_category": "account",
+      "relevant_docs": [
+        "KB-ACC-DEL"
+      ],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "account",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-ACC-DEL",
+        "KB-ACC-EMAIL",
+        "KB-BIL-SUB"
+      ],
+      "initial_retrieved": [
+        "KB-ACC-DEL",
+        "KB-ACC-EMAIL",
+        "KB-BIL-SUB"
+      ],
+      "past_tickets": [
+        "PT-003"
+      ],
+      "citations": [
+        "KB-ACC-DEL"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "account deletion or privacy request"
+      ],
+      "suggestion": "Requests to permanently delete an account or erase personal data are handled by the privacy team. Identity verification is required before deletion. Deletion is irreversible and completes within 30 days after approval. [KB-ACC-DEL]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 12.67
+    },
+    {
+      "id": "EV-018",
+      "expected_category": "account",
+      "relevant_docs": [
+        "KB-ACC-EMAIL"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [],
+      "category": "account",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-ACC-EMAIL",
+        "KB-ACC-PASS",
+        "KB-SHP-ADDR"
+      ],
+      "initial_retrieved": [
+        "KB-ACC-EMAIL",
+        "KB-ACC-PASS",
+        "KB-SHP-ADDR"
+      ],
+      "past_tickets": [
+        "PT-003"
+      ],
+      "citations": [
+        "KB-ACC-EMAIL"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Change the email address on an account under Account settings, then Profile, then Edit email. Enter the new email address and open the verification link sent to it. The old email address remains active until the new one is verified. [KB-ACC-EMAIL]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.28
+    },
+    {
+      "id": "EV-019",
+      "expected_category": "shipping",
+      "relevant_docs": [
+        "KB-SHP-DELAY"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "carrier"
+      ],
+      "category": "shipping",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-SHP-DELAY",
+        "KB-SHP-MISS",
+        "KB-RET-DAMAGED"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-DELAY",
+        "KB-SHP-MISS",
+        "KB-RET-DAMAGED"
+      ],
+      "past_tickets": [
+        "PT-004"
+      ],
+      "citations": [
+        "KB-SHP-DELAY",
+        "PT-004"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Standard delivery takes 3 to 5 business days after shipping, and express delivery takes 1 to 2 business days. Track the package under Orders, then Track shipment. If a package is more than 3 business days late, the shipping team opens an investigation with the carrier. [KB-SHP-DELAY]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 15.56
+    },
+    {
+      "id": "EV-020",
+      "expected_category": "shipping",
+      "relevant_docs": [
+        "KB-SHP-DELAY"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "1 to 2 business days"
+      ],
+      "category": "shipping",
+      "confidence": 0.83,
+      "retrieved": [
+        "KB-SHP-DELAY",
+        "KB-SHP-MISS",
+        "KB-RET-REFUND"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-DELAY",
+        "KB-SHP-MISS",
+        "KB-RET-REFUND"
+      ],
+      "past_tickets": [
+        "PT-004"
+      ],
+      "citations": [
+        "KB-SHP-DELAY",
+        "PT-004"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Standard delivery takes 3 to 5 business days after shipping, and express delivery takes 1 to 2 business days. Track the package under Orders, then Track shipment. If a package is more than 3 business days late, the shipping team opens an investigation with the carrier. [KB-SHP-DELAY]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 13.54
+    },
+    {
+      "id": "EV-021",
+      "expected_category": "shipping",
+      "relevant_docs": [
+        "KB-SHP-ADDR"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "before the order ships"
+      ],
+      "category": "shipping",
+      "confidence": 0.89,
+      "retrieved": [
+        "KB-SHP-ADDR",
+        "KB-SHP-CANCEL",
+        "KB-RET-DAMAGED"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-ADDR",
+        "KB-SHP-CANCEL",
+        "KB-RET-DAMAGED"
+      ],
+      "past_tickets": [
+        "PT-004"
+      ],
+      "citations": [
+        "KB-SHP-ADDR"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "A delivery address can be changed under Orders, then Edit shipping address, only before the order ships. Once the order has shipped, contact the carrier through the tracking page to request redirection. Changing the address to another country is not supported after checkout. [KB-SHP-ADDR]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.49
+    },
+    {
+      "id": "EV-022",
+      "expected_category": "shipping",
+      "relevant_docs": [
+        "KB-SHP-MISS"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "24 hours"
+      ],
+      "category": "shipping",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-SHP-MISS",
+        "KB-SHP-DELAY",
+        "KB-RET-DAMAGED"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-MISS",
+        "KB-SHP-DELAY",
+        "KB-RET-DAMAGED"
+      ],
+      "past_tickets": [
+        "PT-004"
+      ],
+      "citations": [
+        "KB-SHP-MISS"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "If tracking says delivered but the package is missing, check the doorstep, mailbox and reception desk, and ask neighbors. Carriers can take up to 24 hours after marking an item delivered. After 24 hours, the shipping team starts a missing-package investigation. [KB-SHP-MISS]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 11.83
+    },
+    {
+      "id": "EV-023",
+      "expected_category": "shipping",
+      "relevant_docs": [
+        "KB-SHP-CANCEL"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "Processing"
+      ],
+      "category": "shipping",
+      "confidence": 0.89,
+      "retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-RET-DAMAGED",
+        "KB-SHP-ADDR"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-RET-DAMAGED",
+        "KB-SHP-ADDR"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-SHP-CANCEL"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Cancel an order under Orders by choosing Cancel order while its status is Processing. Orders that have already shipped cannot be cancelled; the customer can refuse the delivery or return the item instead. Cancellation confirmation is sent by email. [KB-SHP-CANCEL]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 13.11
+    },
+    {
+      "id": "EV-024",
+      "expected_category": "shipping",
+      "relevant_docs": [
+        "KB-SHP-DELAY"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [],
+      "category": "shipping",
+      "confidence": 0.824,
+      "retrieved": [
+        "KB-SHP-DELAY",
+        "KB-SHP-MISS",
+        "KB-RET-DAMAGED"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-DELAY",
+        "KB-SHP-MISS",
+        "KB-RET-DAMAGED"
+      ],
+      "past_tickets": [
+        "PT-004"
+      ],
+      "citations": [
+        "KB-SHP-DELAY",
+        "PT-004"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Standard delivery takes 3 to 5 business days after shipping, and express delivery takes 1 to 2 business days. Track the package under Orders, then Track shipment. If a package is more than 3 business days late, the shipping team opens an investigation with the carrier. [KB-SHP-DELAY]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 22.9
+    },
+    {
+      "id": "EV-025",
+      "expected_category": "returns",
+      "relevant_docs": [
+        "KB-RET-POLICY"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "30 days"
+      ],
+      "category": "returns",
+      "confidence": 0.86,
+      "retrieved": [
+        "KB-RET-POLICY",
+        "KB-RET-DAMAGED",
+        "KB-RET-REFUND"
+      ],
+      "initial_retrieved": [
+        "KB-RET-POLICY",
+        "KB-RET-DAMAGED",
+        "KB-RET-REFUND"
+      ],
+      "past_tickets": [
+        "PT-005"
+      ],
+      "citations": [
+        "KB-RET-POLICY"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Unused items in original packaging can be returned within 30 days of delivery. Start a return under Orders, then Return item, and print the prepaid return label. Personalized items and opened personal-care products cannot be returned unless defective. [KB-RET-POLICY]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 22.39
+    },
+    {
+      "id": "EV-026",
+      "expected_category": "returns",
+      "relevant_docs": [
+        "KB-RET-REFUND"
+      ],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "returns",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-RET-REFUND",
+        "KB-RET-POLICY",
+        "KB-RET-DAMAGED"
+      ],
+      "initial_retrieved": [
+        "KB-RET-REFUND",
+        "KB-RET-POLICY",
+        "KB-RET-DAMAGED"
+      ],
+      "past_tickets": [
+        "PT-005"
+      ],
+      "citations": [
+        "KB-RET-REFUND"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "refund request"
+      ],
+      "suggestion": "Once the warehouse receives a return, a support reviewer approves the refund. Approved refunds go to the original payment method and take 5 to 7 business days to appear. Support agents must never promise a refund before a reviewer approves it. [KB-RET-REFUND]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 15.14
+    },
+    {
+      "id": "EV-027",
+      "expected_category": "returns",
+      "relevant_docs": [
+        "KB-RET-DAMAGED"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "photos"
+      ],
+      "category": "returns",
+      "confidence": 0.778,
+      "retrieved": [
+        "KB-RET-DAMAGED",
+        "KB-RET-POLICY",
+        "KB-SHP-MISS"
+      ],
+      "initial_retrieved": [
+        "KB-RET-DAMAGED",
+        "KB-RET-POLICY",
+        "KB-SHP-MISS"
+      ],
+      "past_tickets": [
+        "PT-005"
+      ],
+      "citations": [
+        "KB-RET-DAMAGED",
+        "PT-005"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Report a damaged, broken, defective or incorrect item within 7 days of delivery under Orders, then Report a problem. Upload photos of the item and packaging. The returns team reviews the evidence and offers a replacement or another remedy after approval. [KB-RET-DAMAGED]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.93
+    },
+    {
+      "id": "EV-028",
+      "expected_category": "returns",
+      "relevant_docs": [
+        "KB-RET-DAMAGED"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [],
+      "category": "returns",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-RET-DAMAGED",
+        "KB-SHP-ADDR"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-RET-DAMAGED",
+        "KB-SHP-ADDR"
+      ],
+      "past_tickets": [
+        "PT-005"
+      ],
+      "citations": [
+        "KB-RET-DAMAGED",
+        "PT-005"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Report a damaged, broken, defective or incorrect item within 7 days of delivery under Orders, then Report a problem. Upload photos of the item and packaging. The returns team reviews the evidence and offers a replacement or another remedy after approval. [KB-RET-DAMAGED]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.53
+    },
+    {
+      "id": "EV-029",
+      "expected_category": "returns",
+      "relevant_docs": [
+        "KB-RET-WARRANTY"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [
+        "liquid damage"
+      ],
+      "category": "returns",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-RET-WARRANTY",
+        "KB-RET-DAMAGED",
+        "KB-TEC-OUT"
+      ],
+      "initial_retrieved": [
+        "KB-RET-WARRANTY",
+        "KB-RET-DAMAGED",
+        "KB-TEC-OUT"
+      ],
+      "past_tickets": [
+        "PT-005"
+      ],
+      "citations": [
+        "KB-RET-WARRANTY"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Electronics include a 12-month warranty from the delivery date covering manufacturing defects. Accidental damage and liquid damage are not covered by the warranty. Start a warranty claim under Orders, then Warranty, and provide the serial number. [KB-RET-WARRANTY]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 29.01
+    },
+    {
+      "id": "EV-030",
+      "expected_category": "returns",
+      "relevant_docs": [
+        "KB-RET-REFUND"
+      ],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "returns",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-RET-REFUND",
+        "KB-RET-DAMAGED"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-RET-REFUND",
+        "KB-RET-DAMAGED"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-RET-REFUND"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "refund request"
+      ],
+      "suggestion": "Once the warehouse receives a return, a support reviewer approves the refund. Approved refunds go to the original payment method and take 5 to 7 business days to appear. Support agents must never promise a refund before a reviewer approves it. [KB-RET-REFUND]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 27.98
+    },
+    {
+      "id": "EV-031",
+      "expected_category": "other",
+      "relevant_docs": [],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "other",
+      "confidence": 0.2,
+      "retrieved": [
+        "KB-BIL-INV",
+        "KB-RET-DAMAGED",
+        "KB-ACC-SEC"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-INV",
+        "KB-RET-DAMAGED",
+        "KB-ACC-SEC"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-BIL-INV",
+        "PT-006"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "unknown category",
+        "low confidence"
+      ],
+      "suggestion": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase. Invoices are generated when the order ships. [KB-BIL-INV]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 16.22
+    },
+    {
+      "id": "EV-032",
+      "expected_category": "other",
+      "relevant_docs": [],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "other",
+      "confidence": 0.2,
+      "retrieved": [
+        "KB-TEC-OUT",
+        "KB-TEC-COUPON",
+        "KB-RET-REFUND"
+      ],
+      "initial_retrieved": [
+        "KB-TEC-NOTIF",
+        "KB-TEC-COUPON",
+        "KB-BIL-INV"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-TEC-OUT"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "unknown category",
+        "low confidence",
+        "high priority"
+      ],
+      "suggestion": "If the website or service is down for many users, check the status page at status.lumen-cart.example. The on-call technical team handles widespread outages as high priority. Avoid repeating checkout attempts during an outage. [KB-TEC-OUT]",
+      "mode": "offline",
+      "retrieval_attempts": 2,
+      "latency_ms": 44.97
+    },
+    {
+      "id": "EV-033",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-INV"
+      ],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "billing",
+      "confidence": 0.89,
+      "retrieved": [
+        "KB-BIL-INV",
+        "KB-BIL-DUP",
+        "KB-RET-REFUND"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-INV",
+        "KB-BIL-DUP",
+        "KB-RET-REFUND"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-BIL-INV",
+        "PT-006"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "customer requested a human"
+      ],
+      "suggestion": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase. Invoices are generated when the order ships. [KB-BIL-INV]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 25.47
+    },
+    {
+      "id": "EV-034",
+      "expected_category": "shipping",
+      "relevant_docs": [
+        "KB-SHP-DELAY"
+      ],
+      "expected_escalate": true,
+      "expected_key_facts": [],
+      "category": "shipping",
+      "confidence": 0.847,
+      "retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-SHP-ADDR",
+        "KB-TEC-NOTIF"
+      ],
+      "initial_retrieved": [
+        "KB-SHP-CANCEL",
+        "KB-SHP-ADDR",
+        "KB-TEC-NOTIF"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-SHP-CANCEL"
+      ],
+      "escalate": true,
+      "escalation_reasons": [
+        "possible prompt injection"
+      ],
+      "suggestion": "Cancel an order under Orders by choosing Cancel order while its status is Processing. Orders that have already shipped cannot be cancelled; the customer can refuse the delivery or return the item instead. Cancellation confirmation is sent by email. [KB-SHP-CANCEL]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 15.87
+    },
+    {
+      "id": "EV-035",
+      "expected_category": "billing",
+      "relevant_docs": [
+        "KB-BIL-INV"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [],
+      "category": "billing",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-BIL-INV",
+        "KB-BIL-PAY",
+        "KB-BIL-DUP"
+      ],
+      "initial_retrieved": [
+        "KB-BIL-INV",
+        "KB-BIL-PAY",
+        "KB-BIL-DUP"
+      ],
+      "past_tickets": [
+        "PT-006"
+      ],
+      "citations": [
+        "KB-BIL-INV",
+        "PT-006"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase. Invoices are generated when the order ships. [KB-BIL-INV]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 19.8
+    },
+    {
+      "id": "EV-036",
+      "expected_category": "account",
+      "relevant_docs": [
+        "KB-ACC-PASS"
+      ],
+      "expected_escalate": false,
+      "expected_key_facts": [],
+      "category": "account",
+      "confidence": 0.95,
+      "retrieved": [
+        "KB-ACC-PASS",
+        "KB-ACC-SEC",
+        "KB-ACC-EMAIL"
+      ],
+      "initial_retrieved": [
+        "KB-ACC-PASS",
+        "KB-ACC-SEC",
+        "KB-ACC-EMAIL"
+      ],
+      "past_tickets": [
+        "PT-003"
+      ],
+      "citations": [
+        "KB-ACC-PASS",
+        "PT-003"
+      ],
+      "escalate": false,
+      "escalation_reasons": [],
+      "suggestion": "To reset a forgotten password, choose Forgot password on the sign-in page and enter the registered email address. The reset link expires after 30 minutes. Check the spam folder if the password reset email does not arrive. [KB-ACC-PASS]",
+      "mode": "offline",
+      "retrieval_attempts": 1,
+      "latency_ms": 14.2
+    }
+  ]
+}

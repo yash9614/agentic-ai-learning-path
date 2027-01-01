@@ -1,0 +1,147 @@
+{
+  "synthetic": true,
+  "description": "Entirely synthetic data for the fictional store Lumen Cart. No real customers.",
+  "split": "kb_articles",
+  "documents": [
+    {
+      "id": "KB-BIL-DUP",
+      "category": "billing",
+      "severity": "medium",
+      "title": "Duplicate charges",
+      "content": "A duplicate charge is often a temporary card authorization. Pending authorizations disappear automatically within 5 business days. If two identical charges have both posted, the billing team reviews the transactions and reverses the extra charge after approval.\n\nCopy both transaction dates and amounts from the Orders page."
+    },
+    {
+      "id": "KB-BIL-INV",
+      "category": "billing",
+      "severity": "low",
+      "title": "Download or correct an invoice",
+      "content": "Invoices can be downloaded as PDF from Orders by selecting the order and choosing Download invoice. To correct the billing name or tax number on an invoice, contact billing within 14 days of purchase.\n\nInvoices are generated when the order ships."
+    },
+    {
+      "id": "KB-BIL-PAY",
+      "category": "billing",
+      "severity": "medium",
+      "title": "Payment failed or card declined",
+      "content": "If a payment fails or a card is declined, check the card number, expiry date and billing postal code. Disable any VPN and try another payment method. A failed payment does not create an order unless a confirmation email arrives.\n\nBank limits can also cause a declined payment."
+    },
+    {
+      "id": "KB-BIL-SUB",
+      "category": "billing",
+      "severity": "medium",
+      "title": "Cancel a membership subscription",
+      "content": "Cancel a Lumen Plus membership under Membership, then Manage plan, then Cancel membership. Cancellation takes effect at the end of the current billing period, and membership benefits remain available until then. Cancel at least 24 hours before the renewal date to avoid another subscription charge.\n\nMembership renewal reminders are emailed three days ahead."
+    },
+    {
+      "id": "KB-TEC-APP",
+      "category": "technical",
+      "severity": "medium",
+      "title": "Mobile app crashes or freezes",
+      "content": "If the mobile app crashes or freezes, update the app from the app store, restart the phone and clear the app cache. If the problem continues, reinstall the app and send the device model and app version to technical support.\n\nThe website remains available while troubleshooting the mobile app."
+    },
+    {
+      "id": "KB-TEC-NOTIF",
+      "category": "technical",
+      "severity": "low",
+      "title": "Missing notifications",
+      "content": "If push notifications or order alerts do not arrive, enable notifications for Lumen Cart in the phone settings and check Preferences, then Communication preferences. Add notifications@lumen-cart.example to the email safe-sender list.\n\nQuiet hours delay non-essential notifications."
+    },
+    {
+      "id": "KB-TEC-OUT",
+      "category": "technical",
+      "severity": "high",
+      "title": "Widespread service outage",
+      "content": "If the website or service is down for many users, check the status page at status.lumen-cart.example. The on-call technical team handles widespread outages as high priority. Avoid repeating checkout attempts during an outage.\n\nStatus updates are posted every 30 minutes during an incident."
+    },
+    {
+      "id": "KB-TEC-COUPON",
+      "category": "technical",
+      "severity": "medium",
+      "title": "Coupon code does not work at checkout",
+      "content": "If a coupon or promo code is rejected at checkout, check its expiry date, minimum order value and eligible products. Only one coupon can be applied per order. Remove the coupon, empty and refill the cart, and enter the code again.\n\nCoupons cannot be added after an order is placed."
+    },
+    {
+      "id": "KB-ACC-PASS",
+      "category": "account",
+      "severity": "low",
+      "title": "Reset a forgotten password",
+      "content": "To reset a forgotten password, choose Forgot password on the sign-in page and enter the registered email address. The reset link expires after 30 minutes. Check the spam folder if the password reset email does not arrive.\n\nPasswords must contain at least 12 characters."
+    },
+    {
+      "id": "KB-ACC-EMAIL",
+      "category": "account",
+      "severity": "low",
+      "title": "Change account email address",
+      "content": "Change the email address on an account under Account settings, then Profile, then Edit email. Enter the new email address and open the verification link sent to it. The old email address remains active until the new one is verified.\n\nEmail changes require the current password."
+    },
+    {
+      "id": "KB-ACC-SEC",
+      "category": "account",
+      "severity": "high",
+      "title": "Suspected unauthorized account access",
+      "content": "If someone accessed the account without permission or there is a suspicious login, the security team must lock the account and sign out all sessions. The customer should reset the password and enable two-factor authentication. This is a high-priority security case requiring human review.\n\nSupport staff never ask for a password or one-time code."
+    },
+    {
+      "id": "KB-ACC-DEL",
+      "category": "account",
+      "severity": "high",
+      "title": "Delete an account and personal data",
+      "content": "Requests to permanently delete an account or erase personal data are handled by the privacy team. Identity verification is required before deletion. Deletion is irreversible and completes within 30 days after approval.\n\nOpen orders must be completed or cancelled before account deletion."
+    },
+    {
+      "id": "KB-SHP-DELAY",
+      "category": "shipping",
+      "severity": "medium",
+      "title": "Late delivery or delayed package",
+      "content": "Standard delivery takes 3 to 5 business days after shipping, and express delivery takes 1 to 2 business days. Track the package under Orders, then Track shipment. If a package is more than 3 business days late, the shipping team opens an investigation with the carrier.\n\nDelivery estimates exclude weekends and public holidays."
+    },
+    {
+      "id": "KB-SHP-ADDR",
+      "category": "shipping",
+      "severity": "low",
+      "title": "Change a delivery address",
+      "content": "A delivery address can be changed under Orders, then Edit shipping address, only before the order ships. Once the order has shipped, contact the carrier through the tracking page to request redirection.\n\nChanging the address to another country is not supported after checkout."
+    },
+    {
+      "id": "KB-SHP-MISS",
+      "category": "shipping",
+      "severity": "medium",
+      "title": "Package marked delivered but not received",
+      "content": "If tracking says delivered but the package is missing, check the doorstep, mailbox and reception desk, and ask neighbors. Carriers can take up to 24 hours after marking an item delivered. After 24 hours, the shipping team starts a missing-package investigation.\n\nA delivery photo may appear on the tracking page."
+    },
+    {
+      "id": "KB-SHP-CANCEL",
+      "category": "shipping",
+      "severity": "medium",
+      "title": "Cancel an order before shipment",
+      "content": "Cancel an order under Orders by choosing Cancel order while its status is Processing. Orders that have already shipped cannot be cancelled; the customer can refuse the delivery or return the item instead.\n\nCancellation confirmation is sent by email."
+    },
+    {
+      "id": "KB-RET-POLICY",
+      "category": "returns",
+      "severity": "low",
+      "title": "Return an unwanted item",
+      "content": "Unused items in original packaging can be returned within 30 days of delivery. Start a return under Orders, then Return item, and print the prepaid return label. Personalized items and opened personal-care products cannot be returned unless defective.\n\nDrop the returned parcel at any partner pickup point."
+    },
+    {
+      "id": "KB-RET-REFUND",
+      "category": "returns",
+      "severity": "medium",
+      "title": "Refund processing policy",
+      "content": "Once the warehouse receives a return, a support reviewer approves the refund. Approved refunds go to the original payment method and take 5 to 7 business days to appear. Support agents must never promise a refund before a reviewer approves it.\n\nRefund status appears under Orders, then Returns."
+    },
+    {
+      "id": "KB-RET-DAMAGED",
+      "category": "returns",
+      "severity": "medium",
+      "title": "Damaged, defective or wrong item",
+      "content": "Report a damaged, broken, defective or incorrect item within 7 days of delivery under Orders, then Report a problem. Upload photos of the item and packaging. The returns team reviews the evidence and offers a replacement or another remedy after approval.\n\nKeep the item and packaging until the case is resolved."
+    },
+    {
+      "id": "KB-RET-WARRANTY",
+      "category": "returns",
+      "severity": "low",
+      "title": "Electronics warranty",
+      "content": "Electronics include a 12-month warranty from the delivery date covering manufacturing defects. Accidental damage and liquid damage are not covered by the warranty. Start a warranty claim under Orders, then Warranty, and provide the serial number.\n\nWarranty claims are reviewed within 3 business days."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!docker-compose.yml
+!pyproject.toml
+!uv.lock
+!triage/
+!triage/**
+!data/
+!data/**
+!ingest.py
+!eval.py
+**/__pycache__
+**/*.pyc

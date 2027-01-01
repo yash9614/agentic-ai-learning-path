@@ -1,0 +1,41 @@
+{
+  "path": "/triage",
+  "request": {
+    "ticket_id": "demo-refund",
+    "text": "The warehouse received my returned headphones. When will I receive a refund?",
+    "hitl": true,
+    "synthetic": true
+  },
+  "http_status": 200,
+  "response": {
+    "thread_id": "demo-refund",
+    "status": "pending_approval",
+    "hitl": true,
+    "mode": "offline",
+    "model": null,
+    "category": "returns",
+    "confidence": 0.95,
+    "priority": "medium",
+    "queue": "returns-support",
+    "suggestion": "Once the warehouse receives a return, a support reviewer approves the refund. Approved refunds go to the original payment method and take 5 to 7 business days to appear. Support agents must never promise a refund before a reviewer approves it. [KB-RET-REFUND]",
+    "citations": [
+      {
+        "id": "KB-RET-REFUND",
+        "kind": "policy",
+        "title": "Refund processing policy",
+        "category": "returns",
+        "severity": "medium",
+        "score": 0.7553
+      }
+    ],
+    "needs_human": true,
+    "escalation_reasons": [
+      "refund request"
+    ],
+    "retrieval_attempts": 1,
+    "final_response": null,
+    "action": null,
+    "review": null,
+    "warnings": []
+  }
+}
