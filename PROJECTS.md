@@ -23,6 +23,24 @@ Cut from ~28 “must-do” items. These two are the ones that move the 6-month c
 
 **Spec:** [08-projects-and-interview/PROJECT-1-SUPPORT-TRIAGE-SPEC.md](08-projects-and-interview/PROJECT-1-SUPPORT-TRIAGE-SPEC.md)
 
+### Project 1 — Definition of Done
+
+Checked items record what has been verified in the [runnable implementation](projects/support-triage/README.md); see its [Definition of Done](projects/support-triage/README.md#definition-of-done) for the evidence. If you build your own version, use the same criteria and verify each one yourself.
+
+- [x] Compose with PostgreSQL + pgvector, and a Dockerfile.
+- [x] Health check.
+- [x] Ingest the knowledge base and past tickets with category and severity metadata.
+- [x] Retrieve, classify, suggest a resolution, and return citations.
+- [x] Serve `POST /triage` and `POST /triage/stream`.
+- [x] Evaluate on 20–50 labeled tickets and report real numbers.
+- [x] Reach classification accuracy ≥ 0.70 or retrieval Hit@3 ≥ 0.60 (verified in offline mode; Groq not measured).
+- [ ] LangSmith tracing of `/triage` — **not verified live**.
+- [ ] LangSmith dataset and `client.evaluate` experiment — **not verified live**.
+- [x] Use synthetic data only.
+- [x] README with architecture, setup and a sample request/response.
+- [ ] Screenshot or demo recording — **not captured**.
+- [ ] Able to explain every major design choice in an interview — **learner check**.
+
 ---
 
 ## Project 2 — HITL Approval Variant
@@ -32,6 +50,12 @@ Same agent as Project 1, plus:
 - Durable checkpointer (SQLite or Postgres)
 - Resume endpoint so a human can approve / reject and the graph continues
 - Proof that it survives a process restart
+
+### Project 2 — Definition of Done
+
+- [x] Interrupt on high-risk or low-confidence cases.
+- [x] Durable checkpointer (SQLite or PostgreSQL) and a resume endpoint for approve/reject — verified with PostgreSQL.
+- [x] Pending approvals survive a process restart.
 
 ---
 
