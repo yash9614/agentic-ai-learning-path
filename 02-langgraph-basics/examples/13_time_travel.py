@@ -11,7 +11,7 @@ from typing import Annotated, TypedDict
 import operator
 
 from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 
 
 class State(TypedDict):
@@ -40,7 +40,7 @@ builder.add_edge("step_one", "step_two")
 builder.add_edge("step_two", "step_three")
 builder.add_edge("step_three", END)
 
-graph = builder.compile(checkpointer=MemorySaver())
+graph = builder.compile(checkpointer=InMemorySaver())
 
 
 if __name__ == "__main__":

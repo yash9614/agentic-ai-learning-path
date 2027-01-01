@@ -26,7 +26,7 @@ With a key, the crew and the conversational flow use Groq:
 
 ```bash
 export GROQ_API_KEY=...                       # open-weight model on Groq
-export CREWAI_MODEL=groq/llama-3.3-70b-versatile   # optional
+export CREWAI_MODEL=groq/openai/gpt-oss-120b   # optional
 export CREWAI_INTERACTIVE_REVIEW=1            # optional: ask for the review answer on the console
 uv run support_flow.py
 ```

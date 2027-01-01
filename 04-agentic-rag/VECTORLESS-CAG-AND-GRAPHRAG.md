@@ -49,7 +49,7 @@ import json
 from pydantic import BaseModel, Field
 from langchain_groq import ChatGroq
 
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
 class TreeSelection(BaseModel):
     reasoning: str = Field(description="Why these sections contain the answer")
@@ -121,7 +121,7 @@ graph = Neo4jGraph(
     username="neo4j",
     password="<from-env-never-hardcode>",
 )
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
 examples = [
     {

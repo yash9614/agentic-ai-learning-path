@@ -56,7 +56,7 @@ The client is a LangChain `MultiServerMCPClient` over `streamable_http` with fou
 | `use_resources()` | `client.get_resources()` lists resources, `session.list_resource_templates()` lists templates, `client.get_resources("notes", uris=["notes://1"])` reads one |
 | `subscribe_unsubscribe()` | Subscribes to `notes://all`, watches for update notifications, then unsubscribes |
 
-Open-weight swap: the demos use `ChatOpenAI(model="gpt-4o-mini")`. Replace it with `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)` from `langchain-groq` (free tier, strong tool calling), or serve an open-weight model locally with Ollama / vLLM and use `ChatOllama`. The MCP server and client code does not change.
+Open-weight swap: the demos use `ChatOpenAI(model="gpt-4o-mini")`. Replace it with `ChatGroq(model="openai/gpt-oss-120b", temperature=0)` from `langchain-groq` (free tier, strong tool calling), or serve an open-weight model locally with Ollama / vLLM and use `ChatOllama`. The MCP server and client code does not change.
 
 ---
 
@@ -322,7 +322,7 @@ Even though the 20-12-2026 folder is named for evaluation, the code covers A2A s
 - [ ] Wrap a LangGraph agent and a CrewAI agent as A2A servers and call both from an orchestrator through tools.
 - [ ] Add API-key authentication with hashed keys, keep the card public, and enforce per-skill scopes with `REJECTED`.
 - [ ] Replace text-prefix skill detection with an explicit skill ID and enforce the scope at the booking action.
-- [ ] Swap the proprietary chat model for Groq `llama-3.3-70b-versatile`.
+- [ ] Swap the proprietary chat model for Groq `openai/gpt-oss-120b`.
 
 ## 8. Interview questions
 
@@ -434,7 +434,7 @@ client = MultiServerMCPClient({
 })
 async def main():
     tools = await client.get_tools()                 # MCP tools become LangChain tools
-    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)   # free-tier open-weight model
+    llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)   # free-tier open-weight model
     agent = create_agent(llm, tools)
     result = await agent.ainvoke({"messages": [{"role": "user", "content": "Save a note: read MCP docs"}]})
     print(result["messages"][-1].content)

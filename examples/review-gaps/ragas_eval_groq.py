@@ -2,7 +2,7 @@
 
 Needs:  pip install ragas openai langchain-huggingface sentence-transformers
 Env:    GROQ_API_KEY (judge LLM through Groq's OpenAI-compatible endpoint)
-        RAGAS_JUDGE_MODEL overrides the judge (default: llama-3.3-70b-versatile)
+        RAGAS_JUDGE_MODEL overrides the judge (default: openai/gpt-oss-120b)
 
 Metrics:
   Faithfulness       answer claims supported by retrieved context   (no reference needed)
@@ -45,7 +45,7 @@ def main():
     from ragas.metrics.collections import ContextPrecisionWithReference as ContextPrecision
 
     client = AsyncOpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])
-    judge = llm_factory(os.getenv("RAGAS_JUDGE_MODEL", "llama-3.3-70b-versatile"),
+    judge = llm_factory(os.getenv("RAGAS_JUDGE_MODEL", "openai/gpt-oss-120b"),
                         provider="openai", client=client)
     embeddings = HuggingFaceEmbeddings(model="BAAI/bge-small-en-v1.5")  # local open-weight embeddings
 

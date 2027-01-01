@@ -71,8 +71,8 @@ CLIP struggles with fine-grained numbers inside dense financial tables. For nume
 
 ## 3. Open-Weight Drop-In Stack (Groq + Hugging Face)
 
-- **Autonomous Planning / Reflection / Synthesis LLM:** `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)`
-- **Fast Sub-Query Router:** `ChatGroq(model="llama-3.1-8b-instant", temperature=0)`
+- **Autonomous Planning / Reflection / Synthesis LLM:** `ChatGroq(model="openai/gpt-oss-120b", temperature=0)`
+- **Fast Sub-Query Router:** `ChatGroq(model="openai/gpt-oss-20b", temperature=0)`
 - **Text Embeddings:** `HuggingFaceEmbeddings(model_name="BAAI/bge-small-en-v1.5", encode_kwargs={"normalize_embeddings": True})`
 - **Cross-Modal Image+Text Embeddings:** Local Hugging Face `CLIPModel.from_pretrained("openai/clip-vit-base-patch32")` (100% free, runs offline)
 - **Multimodal Vision Answerer:** Groq Vision (`meta-llama/llama-4-scout-17b-16e-instruct`) or local Ollama `qwen2.5vl` / `llava`

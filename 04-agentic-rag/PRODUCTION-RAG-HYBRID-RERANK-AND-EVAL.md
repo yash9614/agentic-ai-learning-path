@@ -52,7 +52,7 @@ class SearchPlan(BaseModel):
         description="Department metadata filter, or 'any' if unclear"
     )
 
-# Works with ChatGroq(model="llama-3.3-70b-versatile", temperature=0).with_structured_output(SearchPlan)
+# Works with ChatGroq(model="openai/gpt-oss-120b", temperature=0).with_structured_output(SearchPlan)
 # where = None if plan.team == "any" else {"team": plan.team}
 # hits = store.similarity_search(plan.query, k=4, filter=where)
 ```
@@ -78,7 +78,7 @@ Why rerank at all?
 |-----------------|---------------|----------|
 | **Local Cross-Encoder** (`BAAI/bge-reranker-base` or `cross-encoder/ms-marco-MiniLM-L-6-v2` via `sentence-transformers`) | Free, ~20–80 ms on CPU/GPU, private | Production open-weight stack (recommended default!) |
 | **FlashRank** (`ms-marco-MiniLM-L-12-v2` ONNX) | Free, ultra-lightweight CPU | Fast local / container deployments without PyTorch GPU |
-| **Structured LLM Reranker** (Groq `llama-3.1-8b-instant` or `gpt-4o-mini` with `Ratings` schema) | Fast on Groq free tier; ~200–500 ms | Complex reasoning/policy relevance where instructions matter |
+| **Structured LLM Reranker** (Groq `openai/gpt-oss-20b` or `gpt-4o-mini` with `Ratings` schema) | Fast on Groq free tier; ~200–500 ms | Complex reasoning/policy relevance where instructions matter |
 
 ```python
 # Free local cross-encoder drop-in (no paid API)
@@ -176,7 +176,7 @@ Always benchmark configuration changes against the exact same `TEST_SET`:
 - **Config A (`weak`)**: fixed `CharacterTextSplitter`, `k=1`
 - **Config B (`better`)**: `RecursiveCharacterTextSplitter`, `k=4`
 - Track 3 numbers side-by-side: `relevance = X/N`, `grounded = Y/N`, `citation = Z/N`.
-- Run your judge model at `temperature=0` with a strict Pydantic `Judgement` schema (works cleanly with Groq `llama-3.3-70b-versatile`!).
+- Run your judge model at `temperature=0` with a strict Pydantic `Judgement` schema (works cleanly with Groq `openai/gpt-oss-120b`!).
 
 ---
 

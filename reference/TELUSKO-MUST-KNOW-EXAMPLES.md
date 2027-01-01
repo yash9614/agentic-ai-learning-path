@@ -36,7 +36,7 @@ if __name__ == "__main__":
 
 ```python
 from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
 from typing import TypedDict
 
@@ -60,7 +60,7 @@ graph.add_edge(START, "approve")
 graph.add_edge("approve", "execute")
 graph.add_edge("execute", END)
 
-app = graph.compile(checkpointer=MemorySaver())
+app = graph.compile(checkpointer=InMemorySaver())
 
 # First call pauses at interrupt
 config = {"configurable": {"thread_id": "1"}}
@@ -118,15 +118,15 @@ def worker(state):
 ## 5. Simple Tool-Calling Agent Pattern
 
 ```python
+from langchain.agents import create_agent
 from langchain_core.tools import tool
-from langgraph.prebuilt import create_react_agent
 
 @tool
 def search_policy(query: str) -> str:
     """Search internal policy documents."""
     return "Policy: returns accepted within 30 days."
 
-agent = create_react_agent(model, tools=[search_policy])
+agent = create_agent(model, tools=[search_policy])
 result = agent.invoke({"messages": [("user", "Can I return this?")]})
 ```
 

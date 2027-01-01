@@ -15,7 +15,7 @@ import operator
 
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 
 
 class State(TypedDict):
@@ -48,7 +48,7 @@ builder.add_edge("review_a", "finish")
 builder.add_edge("review_b", "finish")
 builder.add_edge("finish", END)
 
-graph = builder.compile(checkpointer=MemorySaver())
+graph = builder.compile(checkpointer=InMemorySaver())
 
 
 if __name__ == "__main__":

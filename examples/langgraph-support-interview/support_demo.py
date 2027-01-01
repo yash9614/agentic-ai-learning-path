@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
@@ -17,6 +18,7 @@ from typing import Annotated, Any, Literal, TypedDict
 
 from langchain.agents import create_agent
 from langchain.tools import ToolRuntime, tool
+from langchain_core.documents import Document
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
@@ -162,12 +164,27 @@ def classify_keywords(question: str) -> tuple[str, float]:
     return "unknown", 0.2
 
 
+
+def _valid_confidence(confidence: object) -> bool:
+    """True only for a finite number in the closed interval 0 to 1."""
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
+        return False
+    value = float(confidence)
+    return math.isfinite(value) and 0.0 <= value <= 1.0
+
+
 def make_support_graph(checkpointer=None, classifier=classify_keywords):
     def classify(state: SupportState) -> dict:
         try:
             intent, confidence = classifier(state["question"])
         except Exception:
             return {"intent": "unknown", "confidence": 0.0, "escalate_reason": "classification failed"}
+        if not _valid_confidence(confidence):
+            return {
+                "intent": intent if isinstance(intent, str) else "unknown",
+                "confidence": 0.0,
+                "escalate_reason": "invalid classifier confidence",
+            }
         if intent == "human":
             return {"intent": intent, "confidence": confidence, "escalate_reason": "customer asked for a human"}
         if confidence < 0.7 or intent not in {"faq", "order"}:
@@ -180,11 +197,14 @@ def make_support_graph(checkpointer=None, classifier=classify_keywords):
         return "faq" if state["intent"] == "faq" else "order"
 
     @traceable(name="search_faq", run_type="retriever")
-    def retrieve_faq(question: str) -> str:
-        return FAQ if "return" in question.lower() else ""
+    def retrieve_faq(question: str) -> list[Document]:
+        if "return" in question.lower():
+            return [Document(page_content=FAQ, metadata={"source": "support-faq"})]
+        return []
 
     def faq(state: SupportState) -> dict:
-        evidence = retrieve_faq(state["question"])
+        docs = retrieve_faq(state["question"])
+        evidence = docs[0].page_content if docs else ""
         if not evidence:
             return {"draft": "", "grounded": False, "escalate_reason": "no supporting FAQ"}
         return {"draft": evidence, "grounded": True}
@@ -276,6 +296,10 @@ class SupportService:
         config = self._config(thread_id)
         if not self.graph.get_state(config).next:
             raise RuntimeError("No pending review.")
+        # An empty or whitespace-only reply is not an answer. Reject it before
+        # resuming so the interrupt stays pending and the case remains escalated.
+        if not isinstance(reply, str) or not reply.strip():
+            raise ValueError("Reviewer reply is empty. The case stays escalated.")
         context = UserContext(customer=self.owners[thread_id])
         return self.graph.invoke(Command(resume=reply), config, context=context)
 

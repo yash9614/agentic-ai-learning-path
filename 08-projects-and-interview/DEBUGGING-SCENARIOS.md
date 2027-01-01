@@ -352,7 +352,7 @@ Matryoshka-trained embedding models pack core semantic information into earlier 
 Wrap retrieved chunks in explicit data delimiters, instruct the system prompt to treat retrieved text strictly as untrusted data (never instructions), never allow document text to trigger privileged tool calls, enforce RBAC in SQL, and scrub PII/secrets before indexing and audit logging.
 
 **Q54. How can you run a full Telusko-style Enterprise RAG stack using free / open-weight models instead of paid APIs?**  
-Use **PostgreSQL + pgvector** in Docker, local **Hugging Face** embeddings (`BAAI/bge-small-en-v1.5`, 384 dims) and local cross-encoder reranker (`BAAI/bge-reranker-base`), plus **Groq** (`llama-3.1-8b-instant` for intent/grading and `llama-3.3-70b-versatile` for grounded structured answers).
+Use **PostgreSQL + pgvector** in Docker, local **Hugging Face** embeddings (`BAAI/bge-small-en-v1.5`, 384 dims) and local cross-encoder reranker (`BAAI/bge-reranker-base`), plus **Groq** (`openai/gpt-oss-20b` for intent/grading and `openai/gpt-oss-120b` for grounded structured answers).
 
 ---
 
@@ -583,7 +583,7 @@ It exposes your compiled LangGraph app to LangGraph Studio and LangSmith so you 
 
 **S49 — Single-Provider Hard Dependency Without Fallbacks:**  
 *Bug:* Hardcoding one hosted model endpoint directly in every LangGraph node; a single 429 rate-limit spike takes down the whole app.  
-*Fix:* Route calls through a LiteLLM Gateway with a fallback chain (e.g., `groq/llama-3.3-70b-versatile -> groq/llama-3.1-8b-instant -> ollama/llama3.2`).
+*Fix:* Route calls through a LiteLLM Gateway with a fallback chain (e.g., `groq/openai/gpt-oss-120b -> groq/openai/gpt-oss-20b -> ollama/llama3.2`).
 
 ---
 
@@ -878,7 +878,7 @@ Disconnected clients remain in the list, duplicate subscriptions cause duplicate
 `client.get_tools()` loads the MCP tools, `llm.bind_tools(tools)` lets the model request calls, the code runs each requested tool with `tool.ainvoke(args)`, appends a `ToolMessage` with the matching `tool_call_id`, and calls the model again to produce the final answer. An agent such as `create_agent` automates this loop.
 
 **Q171. How would you run the MCP and A2A demos with open-weight models?**  
-Replace `ChatOpenAI(model="gpt-4o-mini")` with `ChatGroq(model="llama-3.3-70b-versatile", temperature=0)`, or a local open-weight model served by Ollama or vLLM. MCP and A2A are protocol layers, so servers, clients, cards and subscriptions stay the same.
+Replace `ChatOpenAI(model="gpt-4o-mini")` with `ChatGroq(model="openai/gpt-oss-120b", temperature=0)`, or a local open-weight model served by Ollama or vLLM. MCP and A2A are protocol layers, so servers, clients, cards and subscriptions stay the same.
 
 #### A2A agents
 
@@ -1037,7 +1037,7 @@ Each turn re-sends earlier turns, so the input grows roughly linearly with turn 
 Cost against a budget, error rate, P99 latency against an SLO, and feedback score drops. Deliver alerts to a channel the team watches, and alert on rates or percentiles over a window rather than single traces to avoid noise. Feedback-based alerts catch quality drops that error rates miss.
 
 **Q202. How do you use observability when migrating to a different or open-weight model?**  
-Compare the current and candidate models on real prompts in a playground, then confirm with a dataset evaluation (LLM-as-judge plus task-specific checks) rather than a few examples. After rollout, watch traces and monitoring for changes in latency, token usage, tool-call behaviour and feedback. For example, compare a proprietary model with Groq `llama-3.3-70b-versatile` or a self-hosted Hugging Face model.
+Compare the current and candidate models on real prompts in a playground, then confirm with a dataset evaluation (LLM-as-judge plus task-specific checks) rather than a few examples. After rollout, watch traces and monitoring for changes in latency, token usage, tool-call behaviour and feedback. For example, compare a proprietary model with Groq `openai/gpt-oss-120b` or a self-hosted Hugging Face model.
 
 **Q203. What data does a tracing service receive, and how do you protect sensitive data?**  
 Whatever the application sends to or receives from the model: prompts, retrieved documents, tool results and answers. Decide what may leave your system before enabling tracing. Redact or mask PII (for example with `hide_inputs` / `hide_outputs` masking in the LangSmith client), separate projects per environment, set retention and access controls, and self-host an open-source option such as Langfuse or Arize Phoenix when data residency requires it.
@@ -1084,7 +1084,7 @@ Having tools does not make a model use them. Add a system instruction stating wh
 Not necessarily. In key-based authentication the key is the credential and the client name is only a label, so authorization follows the key's scopes. It becomes a problem if the system relies on the self-declared name for quotas, audit or tenant isolation. Derive identity from the verified credential on the server and never trust client-supplied identity.
 
 **Q217. Why use a different model for a reviewer agent than for the generator?**  
-A model is poorly placed to find its own mistakes, and models of the same family share blind spots. A different reviewer model, or at least a different role and prompt, reduces correlated errors. Open-weight models make this cheap, for example generating with Groq `llama-3.3-70b-versatile` and reviewing with a Qwen or Gemma model served locally. Deterministic checks remain the final gate.
+A model is poorly placed to find its own mistakes, and models of the same family share blind spots. A different reviewer model, or at least a different role and prompt, reduces correlated errors. Open-weight models make this cheap, for example generating with Groq `openai/gpt-oss-120b` and reviewing with a Qwen or Gemma model served locally. Deterministic checks remain the final gate.
 
 **Q218. What risk comes from building subscriptions on `mcp._mcp_server`?**  
 It is a private attribute of FastMCP, used because FastMCP has no subscribe/unsubscribe decorator. It can change between versions. Pin the SDK version, isolate the dependency in one module, and cover subscribe/notify behaviour with tests.
@@ -1508,7 +1508,7 @@ Sequential runs tasks in the order listed, passing outputs forward. Hierarchical
 **Q267. How do you configure CrewAI to use Groq?**
 
 ```python
-llm = LLM(model="groq/llama-3.3-70b-versatile", temperature=0.2)
+llm = LLM(model="groq/openai/gpt-oss-120b", temperature=0.2)
 ```
 
 Use the `groq/` provider prefix and set `GROQ_API_KEY`. For local models, point at an Ollama or vLLM server, for example `LLM(model="ollama/llama3.1", base_url="http://localhost:11434")`.
@@ -1553,7 +1553,7 @@ Context precision (ranking) and context recall (coverage) diagnose retrieval. Fa
 Context recall and answer correctness need references; context precision with reference does too. Faithfulness and answer relevancy can run without a reference, so they can monitor live traffic.
 
 **Q278. How do you use an open-weight judge with RAGAS 0.4?**  
-Create an OpenAI-compatible client for Groq and wrap it: `judge = llm_factory("llama-3.3-70b-versatile", provider="openai", client=client)`. Use local Hugging Face embeddings for relevancy. Then call `Faithfulness(llm=judge).score(...)`.
+Create an OpenAI-compatible client for Groq and wrap it: `judge = llm_factory("openai/gpt-oss-120b", provider="openai", client=client)`. Use local Hugging Face embeddings for relevancy. Then call `Faithfulness(llm=judge).score(...)`.
 
 **Q279. Low context recall but high faithfulness. What does that suggest?**  
 Retrieval missed relevant information, but the answer stayed within what was retrieved. Improve retrieval coverage (chunking, larger k, query rewriting, hybrid search) rather than the generator.
@@ -1682,7 +1682,7 @@ LANGCHAIN_API_KEY=...
 **S140 — Agents SDK pointed at the wrong endpoint for Groq:**
 
 ```python
-model = OpenAIChatCompletionsModel(model="llama-3.3-70b-versatile", openai_client=AsyncOpenAI())
+model = OpenAIChatCompletionsModel(model="openai/gpt-oss-120b", openai_client=AsyncOpenAI())
 ```
 
 *Bug:* `AsyncOpenAI()` without `base_url` calls OpenAI, which does not serve the Groq model, and needs an OpenAI key.  
@@ -1691,11 +1691,11 @@ model = OpenAIChatCompletionsModel(model="llama-3.3-70b-versatile", openai_clien
 **S141 — CrewAI model without provider prefix:**
 
 ```python
-llm = LLM(model="llama-3.3-70b-versatile")   # intending Groq
+llm = LLM(model="openai/gpt-oss-120b")   # intending Groq
 ```
 
 *Bug:* Without the `groq/` prefix CrewAI cannot route to Groq.  
-*Fix:* `LLM(model="groq/llama-3.3-70b-versatile")` and set `GROQ_API_KEY`.
+*Fix:* `LLM(model="groq/openai/gpt-oss-120b")` and set `GROQ_API_KEY`.
 
 **S142 — RAGAS faithfulness treated as retrieval quality:**
 

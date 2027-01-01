@@ -35,7 +35,7 @@ class SupportChatFlow(Flow):
             from crewai import LLM
 
             history = [{"role": m.role, "content": m.content} for m in messages]
-            answer = LLM(model=os.getenv("CREWAI_MODEL", "groq/llama-3.3-70b-versatile"), temperature=0).call(
+            answer = LLM(model=os.getenv("CREWAI_MODEL", "groq/openai/gpt-oss-120b"), temperature=0).call(
                 [{"role": "system", "content": "You are a concise customer-support assistant."}] + history
             )
         else:

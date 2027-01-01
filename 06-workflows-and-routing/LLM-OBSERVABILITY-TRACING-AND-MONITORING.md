@@ -94,7 +94,7 @@ from langchain_core.output_parsers import StrOutputParser
 load_dotenv()  # loads LANGSMITH_* from .env
 
 # Free-tier open-weight model on Groq
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
 # Local alternative: Hugging Face Transformers pipeline, or Ollama / vLLM behind ChatOllama / ChatOpenAI(base_url=...)
 # from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
@@ -179,7 +179,7 @@ Alert on rates and percentiles over a window, not single traces, to avoid noise.
 | **Datasets and experiments** | Hold examples and run them against candidate versions |
 | **Sharing** | Share dashboards by link for team review |
 
-The playground matters most for **model migration**. An application is usually tuned around one model; before moving to a cheaper or open-weight model (for example from a proprietary API to Groq `llama-3.3-70b-versatile` or a self-hosted Hugging Face model), compare outputs on real prompts, then confirm with a dataset evaluation rather than a handful of examples. A retired model name fails in the playground instead of in production, which is a cheap way to find it.
+The playground matters most for **model migration**. An application is usually tuned around one model; before moving to a cheaper or open-weight model (for example from a proprietary API to Groq `openai/gpt-oss-120b` or a self-hosted Hugging Face model), compare outputs on real prompts, then confirm with a dataset evaluation rather than a handful of examples. A retired model name fails in the playground instead of in production, which is a cheap way to find it.
 
 ---
 
@@ -255,7 +255,7 @@ flowchart LR
 - [ ] Break something on purpose (remove a chain step) and find the failed run.
 - [ ] Compare P50 and P99 latency for a RAG app under concurrent load.
 - [ ] Add redaction for emails and phone numbers before traces are uploaded.
-- [ ] Compare a proprietary model and Groq `llama-3.3-70b-versatile` on the same prompts, then confirm with a dataset evaluation.
+- [ ] Compare a proprietary model and Groq `openai/gpt-oss-120b` on the same prompts, then confirm with a dataset evaluation.
 
 ## 10. Interview questions
 
@@ -265,7 +265,7 @@ See [Part J of the debugging scenarios](../08-projects-and-interview/DEBUGGING-S
 
 ## 11. Code lab: tracing and evaluating a RAG pipeline
 
-Full file: [`langsmith_rag_tracing_eval.py`](../examples/production-patterns/langsmith_rag_tracing_eval.py). The retriever is a small in-memory keyword retriever so no vector database is needed; the model is Groq `llama-3.3-70b-versatile`.
+Full file: [`langsmith_rag_tracing_eval.py`](../examples/production-patterns/langsmith_rag_tracing_eval.py). The retriever is a small in-memory keyword retriever so no vector database is needed; the model is Groq `openai/gpt-oss-120b`.
 
 ### 11.1 Trace custom steps with `@traceable`
 
@@ -296,7 +296,7 @@ prompt = ChatPromptTemplate.from_messages([
 ])
 
 def build_chain():
-    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)   # GROQ_API_KEY from env
+    llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)   # GROQ_API_KEY from env
     return (
         {"context": RunnableLambda(retrieve) | format_docs, "question": RunnablePassthrough()}
         | prompt | llm | StrOutputParser()
@@ -355,9 +355,9 @@ from litellm import Router
 
 router = Router(
     model_list=[
-        {"model_name": "primary", "litellm_params": {"model": "groq/llama-3.3-70b-versatile",
+        {"model_name": "primary", "litellm_params": {"model": "groq/openai/gpt-oss-120b",
                                                      "api_key": os.getenv("GROQ_API_KEY")}},
-        {"model_name": "fallback-small", "litellm_params": {"model": "groq/llama-3.1-8b-instant",
+        {"model_name": "fallback-small", "litellm_params": {"model": "groq/openai/gpt-oss-20b",
                                                             "api_key": os.getenv("GROQ_API_KEY")}},
         {"model_name": "fallback-local", "litellm_params": {"model": "ollama/llama3.1",
                                                             "api_base": "http://localhost:11434"}},

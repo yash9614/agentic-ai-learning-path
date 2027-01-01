@@ -162,7 +162,7 @@ A new `CustomerSupportFlow()` instance is created per request, so concurrent req
 
 The project configures `OPENAI_MODEL`. For open-weight models:
 
-- **Groq:** `llm="groq/llama-3.3-70b-versatile"` (LiteLLM-style provider prefix used by CrewAI) with `GROQ_API_KEY`; good structured-output support for classification and recommendations.
+- **Groq:** `llm="groq/openai/gpt-oss-120b"` (LiteLLM-style provider prefix used by CrewAI) with `GROQ_API_KEY`; good structured-output support for classification and recommendations.
 - **Local / Hugging Face:** serve an open-weight instruct model with Ollama or vLLM and point CrewAI at the OpenAI-compatible endpoint (`llm=LLM(model="ollama/llama3.1", base_url="http://localhost:11434")`).
 - **Embeddings for the knowledge base:** `BAAI/bge-small-en-v1.5` or `sentence-transformers/all-MiniLM-L6-v2` from Hugging Face instead of paid embedding APIs.
 

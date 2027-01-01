@@ -11,7 +11,7 @@ Production AI systems never rely on a single prompt instruction for safety. Comb
 | Layer | Examples | Latency & Cost | Best For |
 |-------|----------|----------------|----------|
 | **Deterministic Guardrails** | Regex PII & API-key scrubbing, banned keyword lists (`ContentFilterMiddleware`), JSON/Pydantic schema validation, max token/length limits, tool allowlists | < 1 ms, $0, 100% predictable | PII/secrets, compliance blocklists, SQL/tool safety, output format enforcement |
-| **Model-Based Guardrails** | Lightweight judge LLM (`llama-3.1-8b-instant` / `Llama-Guard-3`) checking toxicity, prompt injection, off-topic drift, or groundedness | 50–300 ms, low token cost | Nuanced semantic policy violations, jailbreak attempts, hallucination checks |
+| **Model-Based Guardrails** | Lightweight judge LLM (`openai/gpt-oss-20b` / `Llama-Guard-3`) checking toxicity, prompt injection, off-topic drift, or groundedness | 50–300 ms, low token cost | Nuanced semantic policy violations, jailbreak attempts, hallucination checks |
 | **Human-in-the-Loop (HITL)** | Interrupt before destructive or external tools (`send_email`, `delete_records`) | Human latency | Irreversible actions, financial approvals, external comms |
 
 ### LangChain Agent Middleware Stack
@@ -29,8 +29,8 @@ Calling provider SDKs directly scatters API keys, retry logic, cost tracking, an
 ```mermaid
 flowchart LR
     APP["Agents / RAG Apps<br/>(LangGraph, FastAPI, CLI)"] --> GW["LLM Gateway (LiteLLM)<br/>1. PII Input Guardrail<br/>2. Task Complexity Router<br/>3. Rate Limit & Budget Cap<br/>4. Observability Callbacks"]
-    GW -- "Simple / Fast" --> P1["Groq: llama-3.1-8b-instant"]
-    GW -- "Complex / Reasoning" --> P2["Groq: llama-3.3-70b-versatile"]
+    GW -- "Simple / Fast" --> P1["Groq: openai/gpt-oss-20b"]
+    GW -- "Complex / Reasoning" --> P2["Groq: openai/gpt-oss-120b"]
     GW -- "Fallback 1 (Outage / 429)" --> P3["Hugging Face / OpenRouter"]
     GW -- "Fallback 2 (Offline)" --> P4["Local Ollama: llama3.2"]
     GW --> LOG[("Success/Failure Logs<br/>Latency, Tokens, Cost")]
@@ -38,8 +38,8 @@ flowchart LR
 
 ### Four Core Gateway Patterns from `llm_gateway_tutorial.ipynb`
 
-1. **Unified Provider Interface:** Call `litellm.completion(model="groq/llama-3.3-70b-versatile", messages=...)` or `model="ollama/llama3.2"` with identical request/response shapes.
-2. **Automatic Fallback Chains (`call_with_fallbacks`):** If the primary provider returns HTTP 429 (rate limit) or 503 (outage), automatically fall through `["groq/llama-3.3-70b-versatile", "groq/llama-3.1-8b-instant", "ollama/llama3.2"]`.
+1. **Unified Provider Interface:** Call `litellm.completion(model="groq/openai/gpt-oss-120b", messages=...)` or `model="ollama/llama3.2"` with identical request/response shapes.
+2. **Automatic Fallback Chains (`call_with_fallbacks`):** If the primary provider returns HTTP 429 (rate limit) or 503 (outage), automatically fall through `["groq/openai/gpt-oss-120b", "groq/openai/gpt-oss-20b", "ollama/llama3.2"]`.
 3. **Complexity-Based Routing (`classify_task` $\to$ `smart_chat`):** Route simple FAQs/classification to a small fast model (~10$\times$ cheaper & faster) and reserve large reasoning models for complex synthesis.
 4. **Centralized Guardrails & Observability:** Attach `pii_input_guardrail` (raising `GuardrailViolation` on secrets/SSNs) plus `log_success` / `log_failure` callbacks to measure P95 latency, token burn, and error rates in one place.
 

@@ -97,7 +97,7 @@ def generate(question: str, docs: list[dict]) -> str:
     if kind == "groq":
         from langchain_groq import ChatGroq
 
-        llm = ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0)
+        llm = ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0)
     else:
         from langchain_openai import ChatOpenAI
 
