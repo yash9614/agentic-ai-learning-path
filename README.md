@@ -61,39 +61,45 @@ Never hardcode API keys.
 
 ---
 
----
-
 ## Done When
 
 **01 — Foundations.** You are done when:
+
 - [ ] You can explain when a fixed chain is enough and when a task needs an agent loop with a stop condition.
 - [ ] You have run the [LCEL and structured-output example](01-foundations-agents/examples/01_lcel_and_structured.py) and validated a model response with Pydantic.
 
 **02 — LangGraph basics.** You are done when:
+
 - [ ] You have built a graph with conditional routing, a loop with a retry limit, and parallel nodes combined by a reducer.
 - [ ] You have kept two conversations separate with a checkpointer and different `thread_id` values.
 
 **03 — ReAct and tool calling.** You are done when:
+
 - [ ] You have built an agent with at least two tools that stops when the task is done or a step limit is reached.
 - [ ] You can trace a tool call from the model's request to the tool result, and handle an unknown tool or a tool error.
 
 **04 — Agentic RAG.** You are done when:
+
 - [ ] You have built a grade → rewrite → retrieve loop and compared it with one-shot RAG.
 - [ ] You have measured retrieval (Hit@K) separately from answer quality (faithfulness).
 
 **05 — Human-in-the-loop.** You are done when:
+
 - [ ] A sensitive action pauses with `interrupt()` and continues with `Command(resume=...)`.
 - [ ] The paused run survives a process restart using `SqliteSaver` and the same `thread_id`.
 
 **06 — Workflows and routing.** You are done when:
+
 - [ ] You have built a parent graph with a subgraph and implemented orchestrator-worker or evaluator-optimizer.
 - [ ] You can justify using a fixed workflow, a single agent, or several agents for the same task.
 
 **07 — MCP integration.** You are done when:
+
 - [ ] A LangGraph agent discovers and calls tools from at least one MCP server.
 - [ ] You can distinguish tools, resources and prompts, and explain which checks must run on the server.
 
 **08 — Projects and interview.** You are done when:
+
 - [ ] You have worked through the [Definition of Done for both projects](PROJECTS.md), recorded your own evaluation numbers, and noted anything still unverified.
 - [ ] You can draw the architecture and explain your main design choices and failure cases out loud.
 
